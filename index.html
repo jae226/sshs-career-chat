@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hi, I'm James Eschner — From Saratoga High to Software Engineer</title>
+
+<!-- Fonts (Google Fonts). If offline, the deck falls back to system fonts and still works. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+/* ===========================================
+   THEME: dark terminal / neon
+   Change these variables to restyle the whole deck.
+   =========================================== */
+:root {
+  --stage-bg: #05060a;
+  --slide-bg: #0a0c14;
+  --panel: #11141f;
+  --panel-2: #171b2b;
+  --line: #262b40;
+  --text: #eef0f7;
+  --dim: #8b91a8;
+  --coral: #ff7b54;   /* "Claude" accent */
+  --cyan: #3ef0d0;
+  --pink: #ff4fa3;
+  --yellow: #ffd166;
+  --green: #4ade80;
+  --red: #ff5f57;
+
+  --font-display: 'Bricolage Grotesque', 'Avenir Next', 'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===========================================
+   FIXED 16:9 STAGE (from frontend-slides viewport-base.css)
+   =========================================== */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--slide-bg, #fff); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: block; visibility: hidden; opacity: 0; pointer-events: none; background: var(--slide-bg, #fff); }
+.slide.active, .slide.visible { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+img, video, canvas, svg { max-width: 100%; max-height: 100%; }
+.deck-controls { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 1000; }
+@media print {
+  html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+  .deck-viewport { position: static; overflow: visible; background: #fff; }
+  .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+  .slide { position: relative; display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; width: 1920px; height: 1080px; break-after: page; page-break-after: always; }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  .deck-controls { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+}
+
+/* ===========================================
+   BASE TYPE + BACKGROUND ATMOSPHERE
+   =========================================== */
+body { font-family: var(--font-mono); color: var(--text); }
+.slide { transition: opacity .5s ease, visibility .5s; }
+
+/* faint grid + two glows behind every slide */
+.slide::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(700px 500px at 88% 8%, rgba(255,123,84,.13), transparent 70%),
+    radial-gradient(800px 600px at 5% 100%, rgba(62,240,208,.09), transparent 70%),
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 60px 60px;
+}
+.wrap { position: absolute; inset: 0; padding: 96px 140px 160px; z-index: 1; }
+
+.kicker { font-family: var(--font-mono); font-size: 26px; color: var(--coral); letter-spacing: .04em; margin-bottom: 18px; }
+.kicker b { color: var(--dim); font-weight: 400; }
+h2.title { font-family: var(--font-display); font-weight: 800; font-size: 92px; line-height: 1.0; letter-spacing: -0.02em; }
+h2.title em { font-style: normal; color: var(--cyan); }
+.src { position: absolute; left: 140px; bottom: 116px; z-index: 2; font-size: 17px; color: #5d6380; max-width: 1180px; line-height: 1.4; }
+.src a { color: #7d84a3; }
+
+/* reveal-on-enter helper: set --d for stagger */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0s); }
+.slide.visible .reveal { opacity: 1; transform: none; }
+
+/* sequenced steps (driven by JS timeline): hidden until .on */
+.pop { opacity: 0; transform: translateY(14px) scale(.98); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.pop.on { opacity: 1; transform: none; }
+
+/* ===========================================
+   PROGRESS BAR (top of stage)
+   =========================================== */
+/* slide number, top-right of every slide */
+.slide-num { position: absolute; top: 40px; right: 60px; z-index: 25; font-family: var(--font-mono); font-size: 24px; color: #5d6380; letter-spacing: .06em; }
+.slide-num b { color: var(--coral); font-weight: 800; }
+
+.progress { position: absolute; left: 0; top: 0; height: 5px; background: linear-gradient(90deg, var(--coral), var(--pink)); z-index: 20; transition: width .6s var(--ease); box-shadow: 0 0 18px var(--coral); }
+
+/* ===========================================
+   BUILD HUD: simulated token / cost / model status line
+   Values computed in JS from each slide's data-in / data-out / data-model.
+   =========================================== */
+.hud {
+  position: absolute; left: 60px; right: 60px; bottom: 30px; height: 70px; z-index: 30;
+  display: flex; align-items: center; gap: 0;
+  background: rgba(17,20,31,.92); border: 1px solid var(--line); border-radius: 14px;
+  font-size: 22px; backdrop-filter: blur(6px);
+  transition: opacity .5s ease, transform .5s var(--ease);
+}
+.hud.hidden { opacity: 0; transform: translateY(40px); pointer-events: none; }
+.hud.intro { animation: hudIntro 2.2s ease; }
+@keyframes hudIntro { 0% { box-shadow: 0 0 0 rgba(255,209,102,0); } 35% { box-shadow: 0 0 0 3px var(--yellow), 0 0 60px rgba(255,209,102,.45); } 100% { box-shadow: 0 0 0 rgba(255,209,102,0); } }
+.hud-cell { display: flex; align-items: baseline; gap: 14px; padding: 0 30px; height: 100%; align-items: center; border-right: 1px solid var(--line); white-space: nowrap; }
+.hud-k { color: var(--dim); font-size: 17px; text-transform: uppercase; letter-spacing: .12em; }
+.hud-v { font-weight: 800; }
+#hudModel { color: var(--coral); }
+#hudTok { color: var(--cyan); min-width: 120px; }
+#hudCost { color: var(--green); min-width: 100px; }
+.hud-io { color: var(--dim); font-size: 17px; }
+.hud-meter { flex: 1; margin: 0 28px; height: 10px; border-radius: 6px; background: #1d2236; overflow: hidden; }
+#hudBar { height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), var(--green)); border-radius: 6px; transition: width .9s var(--ease); }
+.hud-tag { padding: 0 26px; color: #5d6380; font-size: 17px; }
+.hud .flash { animation: flash 1.2s ease; }
+@keyframes flash { 0%,100% { background: transparent; } 20% { background: rgba(255,123,84,.25); } }
+.hud-cell.hud-model.flash::after { content: "switched!"; margin-left: 6px; color: var(--yellow); font-size: 16px; }
+
+/* ===========================================
+   COMPONENT: fake terminal window
+   =========================================== */
+.term { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+  box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(255,123,84,.06), 0 0 80px rgba(255,123,84,.07); }
+.term-bar { height: 54px; display: flex; align-items: center; gap: 11px; padding: 0 22px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+.dot { width: 15px; height: 15px; border-radius: 50%; }
+.dot.r { background: var(--red); } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
+.term-title { margin-left: 18px; color: var(--dim); font-size: 19px; }
+.term-body { padding: 34px 44px; font-size: 29px; line-height: 1.55; }
+.welcome { display: inline-block; border: 2px solid var(--coral); border-radius: 12px; padding: 14px 26px; margin-bottom: 26px; }
+.welcome .star { color: var(--coral); }
+.welcome .cwd { color: var(--dim); font-size: 22px; }
+.you { color: var(--coral); font-weight: 800; }
+.claude { color: var(--text); }
+.claude .bullet { color: var(--cyan); }
+.muted { color: var(--dim); }
+.hl-y { color: var(--yellow); } .hl-c { color: var(--cyan); } .hl-p { color: var(--pink); } .hl-g { color: var(--green); }
+
+/* blinking caret while typing */
+.typing::after, .caret::after { content: "▍"; color: var(--coral); animation: blink 1s steps(1) infinite; margin-left: 2px; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* spinner glyph used for "Thinking…" */
+.spin { display: inline-block; color: var(--coral); animation: spin 1.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===========================================
+   COMPONENT: fake browser window
+   =========================================== */
+.browser { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+.browser-bar { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 18px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+.url { margin-left: 16px; flex: 1; height: 30px; border-radius: 8px; background: #0b0d16; color: var(--dim); font-size: 16px; display: flex; align-items: center; padding: 0 14px; }
+
+/* ===========================================
+   SLIDE: TITLE
+   =========================================== */
+.s-title .wrap { display: flex; flex-direction: column; justify-content: center; padding-bottom: 96px; }
+.s-title .hello { font-size: 40px; color: var(--dim); margin-bottom: 10px; }
+.s-title h1 { font-family: var(--font-display); font-weight: 800; font-size: 190px; line-height: .95; letter-spacing: -0.035em; }
+.s-title h1 .wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.4s ease-in-out 1s infinite; }
+@keyframes wave { 0%,60%,100% { transform: rotate(0); } 10%,30% { transform: rotate(16deg); } 20%,40% { transform: rotate(-8deg); } }
+.s-title h1 .name { color: var(--coral); text-shadow: 0 0 60px rgba(255,123,84,.35); }
+.s-title .sub { margin-top: 48px; font-size: 34px; color: var(--text); display: flex; gap: 22px; align-items: center; }
+.s-title .sub .sep { color: var(--coral); }
+.s-title .date { margin-top: 22px; font-size: 26px; color: var(--dim); }
+.glyphs { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.glyphs span { position: absolute; font-family: var(--font-mono); color: rgba(62,240,208,.16); animation: drift linear infinite; }
+@keyframes drift { from { transform: translateY(1150px); } to { transform: translateY(-120px); } }
+
+/* ===========================================
+   SLIDE: THE PROMPT
+   =========================================== */
+.s-prompt .term { position: absolute; left: 140px; right: 140px; top: 300px; height: 590px; }
+
+/* ===========================================
+   SLIDE: CLAUDE CODE IS A WRAPPER AROUND A MODEL
+   my computer (Claude Code + tools + files)  <->  cloud (the model)
+   =========================================== */
+.wrapper-diagram { position: absolute; left: 140px; right: 140px; top: 300px; height: 520px; display: flex; align-items: center; }
+.laptop { width: 860px; height: 500px; border: 2px dashed #3a4060; border-radius: 26px; padding: 26px 34px; position: relative; }
+.zone-label { font-size: 22px; color: var(--dim); letter-spacing: .08em; text-transform: uppercase; }
+.cc { margin-top: 16px; background: var(--panel); border: 2px solid var(--coral); border-radius: 20px; padding: 24px 30px; box-shadow: 0 0 50px rgba(255,123,84,.15); }
+.cc-name { font-family: var(--font-display); font-weight: 800; font-size: 46px; }
+.cc-name .star { color: var(--coral); }
+.cc-sub { font-size: 21px; color: var(--dim); margin-top: 2px; }
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+.tool { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; font-size: 24px; }
+.files { margin-top: 18px; font-size: 24px; color: var(--dim); }
+.files b { color: var(--text); font-weight: 600; }
+
+.pipes { width: 260px; display: flex; flex-direction: column; gap: 70px; padding: 0 16px; }
+.pipe { position: relative; height: 4px; background: #262b40; border-radius: 4px; }
+.pipe .lbl { position: absolute; left: 0; right: 0; top: -40px; text-align: center; font-size: 19px; color: var(--dim); white-space: nowrap; }
+.pipe.back .lbl { top: 16px; }
+.pipe::after { content: ""; position: absolute; top: -9px; border: 11px solid transparent; }
+.pipe.out::after { right: -14px; border-left-color: #3a4060; }
+.pipe.back::after { left: -14px; border-right-color: #3a4060; }
+.pipe .pkt { position: absolute; top: -6px; width: 16px; height: 16px; border-radius: 50%; opacity: 0; }
+.pipe.out .pkt { background: var(--cyan); box-shadow: 0 0 16px var(--cyan); }
+.pipe.back .pkt { background: var(--coral); box-shadow: 0 0 16px var(--coral); }
+.pipe.on .pkt { animation: pktR 1.8s linear infinite; }
+.pipe.back.on .pkt { animation-name: pktL; }
+.pipe .pkt:nth-child(3) { animation-delay: .6s !important; } .pipe .pkt:nth-child(4) { animation-delay: 1.2s !important; }
+@keyframes pktR { 0% { left: 0; opacity: 0; } 10%,90% { opacity: 1; } 100% { left: calc(100% - 16px); opacity: 0; } }
+@keyframes pktL { 0% { left: calc(100% - 16px); opacity: 0; } 10%,90% { opacity: 1; } 100% { left: 0; opacity: 0; } }
+
+.cloud { flex: 1; height: 500px; border: 2px dashed #3a4060; border-radius: 26px; padding: 26px 30px; display: flex; flex-direction: column; }
+.brain { flex: 1; margin-top: 16px; position: relative; background: radial-gradient(circle at 50% 40%, rgba(255,79,163,.18), transparent 70%), var(--panel); border: 2px solid var(--pink); border-radius: 20px; box-shadow: 0 0 60px rgba(255,79,163,.18); }
+.brain .cap { position: absolute; left: 0; right: 0; top: 22px; text-align: center; font-size: 21px; color: var(--dim); }
+.mlist { position: absolute; left: 40px; right: 40px; top: 70px; bottom: 60px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.mrow { display: flex; align-items: center; gap: 22px; background: rgba(10,12,20,.55); border: 1px solid var(--line); border-radius: 14px; padding: 12px 24px; }
+.mrow .e { font-size: 46px; line-height: 1; }
+.mrow .n { font-family: var(--font-display); font-weight: 800; font-size: 44px; }
+.brain .swap { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; font-size: 20px; color: var(--yellow); }
+
+.wrapper-caption { position: absolute; left: 0; right: 0; bottom: 140px; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 52px; z-index: 2; }
+.wrapper-caption .b { color: var(--pink); } .wrapper-caption .h { color: var(--coral); }
+
+/* ===========================================
+   SLIDE: WHAT'S A TOKEN?
+   =========================================== */
+.tok-row { display: flex; align-items: flex-start; margin-top: 90px; height: 190px; }
+.tok.sp { margin-left: .6em; }
+.s-token.split .tok.sp { margin-left: 0; }
+.tok { position: relative; font-size: 50px; font-weight: 800; padding: 14px 6px; border-radius: 14px;
+  border: 3px solid transparent; transition: all .8s var(--ease); white-space: pre; }
+.tok .id { position: absolute; left: 50%; top: 100px; transform: translateX(-50%); font-size: 21px; font-weight: 400; color: var(--dim); opacity: 0; transition: opacity .6s ease .3s; }
+.s-token.split .tok { margin-right: 18px; padding: 14px 18px; }
+.s-token.split .tok:nth-child(5n+1) { background: rgba(255,123,84,.15); border-color: var(--coral); }
+.s-token.split .tok:nth-child(5n+2) { background: rgba(62,240,208,.13); border-color: var(--cyan); }
+.s-token.split .tok:nth-child(5n+3) { background: rgba(255,79,163,.13); border-color: var(--pink); }
+.s-token.split .tok:nth-child(5n+4) { background: rgba(255,209,102,.13); border-color: var(--yellow); }
+.s-token.split .tok:nth-child(5n+5) { background: rgba(74,222,128,.13); border-color: var(--green); }
+.s-token.numbers .tok .id { opacity: 1; }
+.tok-facts { display: flex; gap: 40px; margin-top: 70px; }
+.fact { flex: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 34px 40px; }
+.fact .big { font-family: var(--font-display); font-weight: 800; font-size: 64px; line-height: 1.05; }
+.fact .small { margin-top: 12px; font-size: 25px; color: var(--dim); line-height: 1.4; }
+.fact.money .big { color: var(--green); }
+.fact.size .big { color: var(--cyan); }
+.point-down { position: absolute; right: 260px; bottom: 118px; z-index: 31; font-size: 26px; color: var(--yellow); }
+.point-down .arrow { display: inline-block; animation: bob 1.2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(10px); } }
+
+/* ===========================================
+   SLIDE: GUARDRAILS
+   =========================================== */
+.guard { display: grid; grid-template-columns: 1.15fr 1fr; gap: 70px; margin-top: 48px; align-items: start; }
+.guard .term-body { font-size: 30px; line-height: 1.65; }
+.rail { transition: background .5s ease, color .5s ease, box-shadow .5s ease; border-radius: 6px; padding: 0 4px; }
+.rail.on { color: #0a0c14; font-weight: 800; }
+.rail.on.c1 { background: var(--coral); box-shadow: 0 0 24px rgba(255,123,84,.6); }
+.rail.on.c2 { background: var(--cyan); box-shadow: 0 0 24px rgba(62,240,208,.5); }
+.rail.on.c3 { background: var(--pink); box-shadow: 0 0 24px rgba(255,79,163,.5); }
+.rail.on.c4 { background: var(--yellow); box-shadow: 0 0 24px rgba(255,209,102,.5); }
+.rail.on.c5 { background: var(--green); box-shadow: 0 0 24px rgba(74,222,128,.5); }
+.callouts { display: flex; flex-direction: column; gap: 16px; }
+.callout { display: flex; gap: 24px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-left: 8px solid var(--c); border-radius: 16px; padding: 13px 26px; }
+.callout .ico { font-size: 42px; }
+.callout .t { font-family: var(--font-display); font-weight: 700; font-size: 34px; }
+.callout .d { font-size: 22px; color: var(--dim); margin-top: 2px; }
+
+/* ===========================================
+   SLIDE: PICKING A MODEL
+   =========================================== */
+.models { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; margin-top: 64px; }
+.model { position: relative; background: var(--panel); border: 2px solid var(--line); border-radius: 24px; padding: 36px 40px 32px; transition: border-color .5s, box-shadow .5s, transform .5s var(--ease); }
+.model .emoji { font-size: 76px; line-height: 1; }
+.model .name { font-family: var(--font-display); font-weight: 800; font-size: 60px; margin-top: 22px; }
+.model .role { font-size: 27px; color: var(--dim); margin-top: 8px; }
+.model .meters { margin-top: 24px; display: flex; flex-direction: column; gap: 16px; font-size: 21px; color: var(--dim); }
+.model .bar { height: 14px; background: #1d2236; border-radius: 8px; overflow: hidden; margin-top: 8px; }
+.model .bar i { display: block; height: 100%; width: 0; border-radius: 8px; transition: width 1.2s var(--ease) .4s; }
+.slide.visible .model .bar i { width: var(--w); }
+.model .bar.smart i { background: var(--pink); }
+.model .bar.fast i { background: var(--cyan); }
+.model .price { margin-top: 20px; font-size: 22px; color: var(--green); }
+.model.pick { border-color: var(--coral); box-shadow: 0 0 60px rgba(255,123,84,.25); transform: translateY(-12px); }
+.model .badge { position: absolute; top: -22px; right: 30px; background: var(--coral); color: #0a0c14; font-weight: 800; font-size: 20px; padding: 6px 16px; border-radius: 30px; }
+.analogy { margin-top: 36px; font-size: 32px; color: var(--dim); text-align: center; }
+.analogy b { color: var(--text); }
+
+/* ===========================================
+   SLIDE: PLAN FIRST
+   =========================================== */
+.s-plan .term { position: absolute; left: 140px; width: 1100px; top: 280px; height: 640px; }
+.s-plan .term-body { font-size: 26px; line-height: 1.5; padding: 28px 40px; }
+.planmode { display: inline-block; background: rgba(62,240,208,.14); color: var(--cyan); border: 1px solid var(--cyan); border-radius: 8px; padding: 2px 12px; font-size: 21px; margin-bottom: 10px; }
+.opt.sel { color: var(--coral); font-weight: 800; }
+.loop { position: absolute; right: 140px; top: 300px; width: 520px; display: flex; flex-direction: column; gap: 22px; }
+.loop .stage { display: flex; align-items: center; gap: 22px; background: var(--panel); border: 2px solid var(--line); border-radius: 18px; padding: 22px 30px; font-family: var(--font-display); font-size: 44px; font-weight: 700; transition: all .5s var(--ease); }
+.loop .stage .n { font-family: var(--font-mono); font-size: 22px; color: var(--dim); width: 36px; }
+.loop .stage.on { border-color: var(--coral); background: rgba(255,123,84,.12); box-shadow: 0 0 40px rgba(255,123,84,.2); transform: translateX(-14px); }
+.loop .again { font-size: 24px; color: var(--dim); text-align: center; }
+
+/* ===========================================
+   SLIDE: DRAFTS (v1 = boring, v2 = better)
+   =========================================== */
+.draft-stamp { position: absolute; font-family: var(--font-display); font-weight: 800; font-size: 54px; padding: 8px 26px; border: 6px solid; border-radius: 12px; transform: rotate(-8deg); z-index: 5; }
+.stamp-bad { color: var(--red); border-color: var(--red); background: rgba(10,12,20,.85); }
+.stamp-good { color: var(--green); border-color: var(--green); background: rgba(10,12,20,.85); }
+
+/* the intentionally boring v1 slide */
+.v1 { background: #fff; color: #222; font-family: 'Times New Roman', Times, serif; padding: 40px 54px; height: 100%; }
+.v1 h3 { font-size: 40px; font-weight: 700; text-decoration: underline; margin-bottom: 18px; }
+.v1 ul { padding-left: 30px; font-size: 21px; line-height: 1.38; }
+.v1 li { margin-bottom: 6px; }
+.v1 .foot { margin-top: 16px; font-size: 15px; color: #888; }
+
+.s-v1 .browser { position: absolute; left: 140px; width: 860px; top: 290px; height: 600px; }
+.s-v1 .browser .content { height: 552px; overflow: hidden; }
+.s-v1 .draft-stamp { left: 690px; top: 790px; }
+.s-v1 .v1 ul { font-size: 18px; }
+.s-v1 .v1 h3 { font-size: 34px; }
+.yawn { position: absolute; left: 90px; bottom: 150px; font-size: 110px; z-index: 6; }
+
+/* ===========================================
+   SLIDE: CRITIQUE
+   =========================================== */
+.crit-term { position: absolute; left: 1060px; right: 140px; top: 290px; height: 600px; }
+.crit-term .term-body { font-size: 25px; padding: 28px 34px; }
+.check { color: var(--green); }
+
+/* ===========================================
+   SLIDE: ABOUT ME (draft v2)
+   =========================================== */
+.about-area { position: relative; margin-top: 50px; height: 600px; }
+.about-area .v1 { position: absolute; inset: 0 160px 60px; height: auto; border-radius: 16px; z-index: 2; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.dissolve { transition: opacity .9s ease, transform .9s var(--ease), filter .9s ease; }
+.dissolve.on { opacity: 0; transform: scale(.9) rotate(-2deg); filter: blur(10px); pointer-events: none; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: 22px; padding: 30px 34px; height: 268px; }
+.tile .e { font-size: 84px; line-height: 1; }
+.tile .t { font-family: var(--font-display); font-weight: 800; font-size: 46px; margin-top: 18px; }
+.tile .d { font-size: 22px; color: var(--dim); margin-top: 6px; }
+.about-stamp { right: 150px; top: 120px; transform: rotate(6deg); font-size: 44px; }
+.about-stamp.pop.on { transform: rotate(6deg); }
+
+/* ===========================================
+   SLIDE: WHY HTML?
+   =========================================== */
+.html-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; margin-top: 60px; }
+.code { font-size: 28px; line-height: 1.6; font-variant-ligatures: none; }
+.code .tag { color: var(--pink); } .code .attr { color: var(--yellow); } .code .str { color: var(--green); } .code .cm { color: #5d6380; }
+.reasons { display: flex; flex-direction: column; gap: 24px; }
+.reason { display: flex; align-items: center; gap: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 28px; }
+.reason .ico { font-size: 52px; width: 70px; text-align: center; }
+.reason .t { font-family: var(--font-display); font-size: 40px; font-weight: 700; }
+.reason .d { font-size: 22px; color: var(--dim); }
+.mindblown { position: absolute; left: 0; right: 0; bottom: 140px; text-align: center; font-family: var(--font-display); font-size: 56px; font-weight: 800; z-index: 2; }
+.mindblown span { color: var(--cyan); }
+
+/* ===========================================
+   PART 2: MY STORY
+   =========================================== */
+
+/* --- callback: mini terminal pop-in (top-right) showing the prompt behind a slide --- */
+.callback { position: absolute; top: 96px; right: 140px; width: 600px; z-index: 6; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.5); font-size: 21px; }
+.callback .cb-bar { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+.callback .cb-bar .dot { width: 11px; height: 11px; }
+.callback .cb-body { padding: 14px 20px; line-height: 1.5; }
+.callback .cb-model { display: inline-block; margin-top: 8px; font-size: 18px; color: var(--yellow); border: 1px solid var(--yellow); border-radius: 8px; padding: 2px 10px; }
+
+/* --- timeline --- */
+.map { position: absolute; left: 140px; top: 300px; width: 1640px; height: 560px; }
+.map svg { position: absolute; inset: 0; width: 1640px; height: 560px; overflow: visible; }
+.map .road { fill: none; stroke: #262b40; stroke-width: 14; stroke-linecap: round; }
+.map .road-lit { fill: none; stroke: url(#roadGrad); stroke-width: 14; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 4s ease-in-out; filter: drop-shadow(0 0 10px rgba(62,240,208,.5)); }
+.map .road-lit.on { stroke-dashoffset: 0; }
+.map .node { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: var(--panel); border: 5px solid var(--c); box-shadow: 0 0 30px var(--c); }
+.map .lbl { position: absolute; width: 300px; margin-left: -150px; text-align: center; }
+.map .lbl .e { font-size: 54px; line-height: 1; }
+.map .lbl .t { font-family: var(--font-display); font-weight: 800; font-size: 36px; margin-top: 6px; }
+.map .lbl .d { font-size: 20px; color: var(--dim); margin-top: 2px; }
+.map .here { position: absolute; left: 80px; top: 575px; transform: translateX(-50%); background: var(--yellow); color: #0a0c14; font-weight: 800; font-size: 22px; padding: 6px 16px; border-radius: 30px; white-space: nowrap; }
+.map .traveler { position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 30px var(--coral), 0 0 0 6px rgba(255,123,84,.25);
+  offset-path: path('M80 380 C 250 380 250 150 420 150 C 590 150 630 380 800 380 C 970 380 1010 150 1180 150 C 1350 150 1390 330 1560 330');
+  offset-distance: 0%; opacity: 0; }
+.map .traveler.on { opacity: 1; animation: travel 4s ease-in-out forwards; }
+@keyframes travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+
+/* --- Saratoga High --- */
+.hs-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 70px; margin-top: 56px; }
+.classes { display: flex; flex-direction: column; gap: 22px; }
+.klass { background: var(--panel); border: 1px solid var(--line); border-left: 8px solid var(--c); border-radius: 18px; padding: 26px 32px; }
+.klass .t { font-family: var(--font-display); font-weight: 800; font-size: 46px; }
+.klass .d { font-size: 23px; color: var(--dim); margin-top: 4px; }
+.klass-arrow { font-size: 40px; color: var(--dim); padding-left: 30px; line-height: 1; }
+.java { font-size: 25px; line-height: 1.6; font-variant-ligatures: none; }
+.java .kw { color: var(--pink); } .java .ty { color: var(--yellow); } .java .str { color: var(--green); } .java .out { color: var(--cyan); }
+.you-here { position: absolute; left: 140px; bottom: 140px; font-family: var(--font-display); font-weight: 800; font-size: 54px; z-index: 2; }
+.you-here span { color: var(--yellow); }
+
+/* --- Valogix --- */
+.intern { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 80px; }
+.chip { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 44px 40px; height: 380px; }
+.chip .ico { font-size: 110px; line-height: 1; }
+.chip .t { font-family: var(--font-display); font-weight: 800; font-size: 52px; margin-top: 34px; }
+.chip .d { font-size: 25px; color: var(--dim); margin-top: 8px; }
+
+/* --- Cornell fork --- */
+.fork { position: absolute; left: 140px; right: 140px; top: 290px; height: 560px; }
+.fork svg { position: absolute; inset: 0; width: 1640px; height: 560px; }
+.fork .ln { fill: none; stroke: #2e3450; stroke-width: 6; stroke-linecap: round; transition: stroke .6s, opacity .6s; }
+.fork .ln.win.on { stroke: var(--cyan); filter: drop-shadow(0 0 8px rgba(62,240,208,.6)); }
+.fork .ln.lose.on { opacity: .3; }
+.fork .box { position: absolute; background: var(--panel); border: 2px solid var(--line); border-radius: 20px; padding: 22px 30px; text-align: center; transition: all .6s var(--ease); }
+.fork .box .e { font-size: 50px; line-height: 1; }
+.fork .box .t { font-family: var(--font-display); font-weight: 800; font-size: 38px; margin-top: 8px; }
+.fork .box .d { font-size: 21px; color: var(--dim); margin-top: 2px; }
+.fork .top { left: 420px; top: -20px; width: 800px; border-color: var(--coral); }
+.fork .top.photo { height: 290px; padding: 0 30px 24px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;
+  background: linear-gradient(180deg, rgba(10,12,20,0) 30%, rgba(10,12,20,.92) 100%), url("assets/cornell-gates-hall.jpg") 40% 40% / cover no-repeat; }
+.fork .top.photo .t { margin-top: 0; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+.fork .top.photo .d { color: #c9cde0; }
+.fork .credit { position: absolute; right: 12px; top: 10px; font-size: 14px; color: rgba(255,255,255,.75); background: rgba(10,12,20,.55); padding: 2px 8px; border-radius: 6px; text-decoration: none; }
+.fork .left { left: 60px; top: 300px; width: 520px; }
+.fork .right { left: 1060px; top: 300px; width: 520px; }
+.fork .left.on { opacity: .35; transform: scale(.95); }
+.fork .right.on { border-color: var(--cyan); box-shadow: 0 0 60px rgba(62,240,208,.3); transform: scale(1.04); }
+.fork .trigger { position: absolute; left: 820px; top: 360px; transform: translateX(-50%); background: var(--yellow); color: #0a0c14; font-weight: 800; font-size: 24px; padding: 10px 22px; border-radius: 30px; white-space: nowrap; }
+
+/* --- Broadway Technology --- */
+.startup { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 70px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: 20px; padding: 30px 30px; height: 250px; }
+.stat .e { font-size: 70px; line-height: 1; }
+.stat .t { font-family: var(--font-display); font-weight: 800; font-size: 44px; margin-top: 18px; }
+.stat .d { font-size: 22px; color: var(--dim); margin-top: 6px; }
+.friends { margin-top: 40px; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 44px; }
+.friends span { color: var(--coral); }
+
+/* --- Apple --- */
+.apple { display: grid; grid-template-columns: 640px 1fr; gap: 80px; margin-top: 46px; align-items: center; }
+.phone { position: relative; width: 340px; height: 600px; margin: 0 auto; border: 6px solid #3a4060; border-radius: 54px; background: #0c0e17; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.phone::before { content: ""; position: absolute; top: 16px; left: 50%; transform: translateX(-50%); width: 110px; height: 30px; border-radius: 20px; background: #000; }
+.wcard { position: absolute; left: 24px; right: 24px; height: 180px; border-radius: 18px; padding: 18px 22px; font-weight: 800; font-size: 22px; color: #0a0c14; box-shadow: 0 -6px 20px rgba(0,0,0,.35); transition: transform .8s var(--ease), opacity .6s; opacity: 0; transform: translateY(80px); }
+.wcard .e { font-size: 30px; margin-right: 10px; vertical-align: middle; }
+.wcard.on { opacity: 1; transform: none; }
+.wcard.c1 { top: 80px;  background: linear-gradient(135deg, #3ef0d0, #2bb3a0); }
+.wcard.c2 { top: 170px; background: linear-gradient(135deg, #ffd166, #f4a93b); }
+.wcard.c3 { top: 260px; background: linear-gradient(135deg, #ff7b54, #e2553a); }
+.wcard.c4 { top: 350px; background: linear-gradient(135deg, #ff4fa3, #c93a80); }
+.apple-facts { display: flex; flex-direction: column; gap: 24px; }
+.afact { display: flex; gap: 24px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px 30px; }
+.afact .ico { font-size: 52px; }
+.afact .t { font-family: var(--font-display); font-weight: 800; font-size: 38px; }
+.afact .d { font-size: 22px; color: var(--dim); margin-top: 2px; }
+/* ===========================================
+   SLIDE: IT STARTS WITH A TOOL
+   =========================================== */
+.s-tool .term { position: absolute; left: 140px; width: 900px; top: 300px; height: 420px; }
+.s-tool .term-body { font-size: 40px; }
+.tool-facts { position: absolute; left: 1100px; right: 140px; top: 300px; display: flex; flex-direction: column; gap: 26px; }
+.tfact { display: flex; align-items: center; gap: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px 30px; }
+.tfact .ico { font-size: 54px; }
+.tfact .t { font-family: var(--font-display); font-weight: 800; font-size: 38px; }
+.tfact .d { font-size: 22px; color: var(--dim); margin-top: 2px; }
+
+.others { position: absolute; left: 140px; right: 140px; top: 760px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.others .lbl { flex-basis: 100%; font-size: 24px; color: var(--dim); margin-bottom: 4px; }
+.tool-pill { display: inline-flex; align-items: baseline; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 40px; padding: 12px 22px; font-size: 18px; color: var(--dim); }
+.tool-pill b { font-family: var(--font-display); font-size: 28px; color: var(--text); }
+.tool-pill.mine { border: 2px solid var(--coral); box-shadow: 0 0 30px rgba(255,123,84,.25); }
+.tool-pill.mine i { font-style: normal; color: var(--coral); }
+
+.tool-link { position: absolute; left: 140px; top: 935px; font-size: 28px; color: var(--dim); text-decoration: none; }
+.tool-link u { color: var(--coral); text-decoration: none; border-bottom: 2px solid rgba(255,123,84,.5); }
+.tool-link:hover u { border-bottom-color: var(--coral); }
+
+</style>
+</head>
+
+<body>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+  <div class="progress" id="progress"></div>
+  <div class="slide-num" id="slideNum"></div>
+
+  <!-- =====================================================
+       SLIDE: TITLE (kept thin on purpose)
+       ===================================================== -->
+  <section class="slide s-title" data-hud="off">
+    <div class="glyphs" id="glyphs"></div>
+    <div class="wrap">
+      <div class="hello reveal" style="--d:.1s">$ whoami</div>
+      <h1 class="reveal" style="--d:.25s">Hi, I'm <span class="wave">👋</span><br><span class="name">James Eschner</span></h1>
+      <div class="sub reveal" style="--d:.5s">Software Engineer <span class="sep">/</span> Saratoga High alum</div>
+      <div class="date reveal caret" style="--d:.7s" id="talkDate"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       SLIDE: IT STARTS WITH A TOOL (Claude Code)
+       Notes: "Before any prompt, you need a tool. Mine is Claude Code, an AI
+       coding assistant made by Anthropic that runs in the terminal on my computer."
+       ===================================================== -->
+  <section class="slide s-tool" data-hud="off">
+    <div class="wrap">
+      <div class="kicker reveal">// let's build the deck <b>· step 1</b></div>
+      <h2 class="title reveal" style="--d:.1s">It starts with a <em>tool.</em></h2>
+    </div>
+    <div class="term reveal" style="--d:.25s">
+      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">Terminal — ~/Code/hs-cs-talk</span></div>
+      <div class="term-body">
+        <div><span class="muted">$ </span><span data-step="type" data-delay="800" data-speed="90" data-text="claude"></span></div>
+        <div class="welcome pop" data-step="show" data-delay="500" style="margin-top:22px"><span class="star">✻</span> Welcome to Claude Code<br><span class="cwd">cwd: ~/Code/hs-cs-talk</span></div>
+      </div>
+    </div>
+    <div class="tool-facts">
+      <div class="tfact pop" data-step="show" data-delay="500"><span class="ico">🤖</span><div><div class="t">An AI coding assistant</div><div class="d">made by Anthropic</div></div></div>
+      <div class="tfact pop" data-step="show" data-delay="300"><span class="ico">⌨️</span><div><div class="t">Lives in my terminal</div><div class="d">right on my computer</div></div></div>
+      <div class="tfact pop" data-step="show" data-delay="300"><span class="ico">💬</span><div><div class="t">I talk, it builds</div><div class="d">plain English in, code out</div></div></div>
+    </div>
+    <div class="others">
+      <span class="lbl pop" data-step="show" data-delay="700">Lots of tools out there:</span>
+      <span class="tool-pill mine pop" data-step="show" data-delay="200"><b>Claude Code</b> Anthropic <i>← my pick</i></span>
+      <span class="tool-pill pop" data-step="show" data-delay="200"><b>GitHub Copilot</b> GitHub</span>
+      <span class="tool-pill pop" data-step="show" data-delay="200"><b>Codex</b> OpenAI</span>
+      <span class="tool-pill pop" data-step="show" data-delay="200"><b>Cursor</b> Anysphere</span>
+      <span class="tool-pill pop" data-step="show" data-delay="200"><b>Gemini CLI</b> Google</span>
+    </div>
+    <a class="tool-link pop" data-step="show" data-delay="400" href="https://claude.com/claude-code" target="_blank">✻ Try it: <u>claude.com/claude-code</u> ↗</a>
+  </section>
+
+  <!-- =====================================================
+       SLIDE: CLAUDE CODE = WRAPPER AROUND A MODEL
+       Notes: The model (Opus/Sonnet/Haiku) runs on Anthropic's servers and only
+       reads text & writes text. Claude Code runs on my computer: it sends my prompt
+       (plus file contents) to the model, and when the model asks to "read this
+       file" or "run this command", Claude Code actually does it and sends back
+       the result. You can swap which model it uses.
+       ===================================================== -->
+  <section class="slide s-wrapper" data-hud="off" data-in="1500" data-out="300">
+    <div class="wrap">
+      <div class="kicker reveal">// let's build the deck <b>· how it works</b></div>
+      <h2 class="title reveal" style="--d:.1s">The app is a <em>wrapper</em> around a model.</h2>
+    </div>
+    <div class="wrapper-diagram">
+      <div class="laptop reveal" style="--d:.2s">
+        <div class="zone-label">🖥️ my computer</div>
+        <div class="cc">
+          <div class="cc-name"><span class="star">✻</span> Claude Code</div>
+          <div class="cc-sub">the app I type into</div>
+          <div class="tools">
+            <div class="tool pop" data-step="show" data-delay="700">📂 read files</div>
+            <div class="tool pop" data-step="show" data-delay="250">✏️ write code</div>
+            <div class="tool pop" data-step="show" data-delay="250">▶️ run commands</div>
+            <div class="tool pop" data-step="show" data-delay="250">🌐 search the web</div>
+          </div>
+        </div>
+        <div class="files pop" data-step="show" data-delay="250">📁 <b>hs-cs-talk/</b> index.html, …</div>
+      </div>
+      <div class="pipes">
+        <div class="pipe out pop" data-step="show" data-delay="500"><span class="lbl">prompt + files →</span><span class="pkt"></span><span class="pkt"></span><span class="pkt"></span></div>
+        <div class="pipe back pop" data-step="show" data-delay="300"><span class="lbl">← answer / "run this"</span><span class="pkt"></span><span class="pkt"></span><span class="pkt"></span></div>
+      </div>
+      <div class="cloud reveal" style="--d:.35s">
+        <div class="zone-label">☁️ Anthropic's servers</div>
+        <div class="brain">
+          <div class="cap">the model</div>
+          <div class="mlist">
+            <div class="mrow pop" data-step="show" data-delay="300"><span class="e">🧠</span><span class="n">Opus</span></div>
+            <div class="mrow pop" data-step="show" data-delay="200"><span class="e">🛠️</span><span class="n">Sonnet</span></div>
+            <div class="mrow pop" data-step="show" data-delay="200"><span class="e">⚡</span><span class="n">Haiku</span></div>
+          </div>
+          <div class="swap">pick one (more on that next)</div>
+        </div>
+      </div>
+    </div>
+    <div class="wrapper-caption pop" data-step="show" data-delay="900">The <span class="b">model</span> never touches my files. <span class="h">Claude Code</span> does.</div>
+  </section>
+
+  <!-- =====================================================
+       SLIDE: PICKING A MODEL
+       ===================================================== -->
+  <section class="slide s-model" data-hud="off" data-in="4000" data-out="800" data-model="claude-opus-5-5">
+    <div class="wrap">
+      <div class="kicker reveal">// let's build the deck <b>· step 2</b></div>
+      <h2 class="title reveal" style="--d:.1s">Pick the right <em>model.</em></h2>
+      <div class="models">
+        <div class="model pick reveal" style="--d:.2s">
+          <span class="badge">planning</span>
+          <div class="emoji">🧠</div><div class="name">Opus</div><div class="role">The deep thinker</div>
+          <div class="meters"><div>smarts<div class="bar smart"><i style="--w:96%"></i></div></div><div>speed<div class="bar fast"><i style="--w:45%"></i></div></div></div>
+          <div class="price">$20 / million tokens out</div>
+        </div>
+        <div class="model reveal" style="--d:.35s">
+          <div class="emoji">🛠️</div><div class="name">Sonnet</div><div class="role">The everyday builder</div>
+          <div class="meters"><div>smarts<div class="bar smart"><i style="--w:80%"></i></div></div><div>speed<div class="bar fast"><i style="--w:70%"></i></div></div></div>
+          <div class="price">$10 / million tokens out</div>
+        </div>
+        <div class="model reveal" style="--d:.5s">
+          <div class="emoji">⚡</div><div class="name">Haiku</div><div class="role">The speedy helper</div>
+          <div class="meters"><div>smarts<div class="bar smart"><i style="--w:58%"></i></div></div><div>speed<div class="bar fast"><i style="--w:96%"></i></div></div></div>
+          <div class="price">$0.50 / million tokens out</div>
+        </div>
+      </div>
+      <div class="analogy reveal" style="--d:.8s">Like picking a tool: <b>big job → big tool. Quick fix → fast tool.</b></div>
+    </div>
+    <div class="src">Prices: Anthropic, <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank">platform.claude.com/docs/en/about-claude/pricing</a> (Claude Opus 5.5, Sonnet 5.5, Haiku 5.5). Smarts/speed bars are a rough illustration, not benchmarks.</div>
+  </section>
+
+  <!-- =====================================================
+       SLIDE: IT STARTS WITH A PROMPT
+       Notes: "Let's build this presentation together with an AI coding tool called Claude Code."
+       ===================================================== -->
+  <section class="slide s-prompt" data-hud="off" data-in="2400" data-out="600" data-model="claude-opus-5-5">
+    <div class="wrap">
+      <div class="kicker reveal">// let's build the deck <b>· step 3</b></div>
+      <h2 class="title reveal" style="--d:.1s">Then I give it a <em>prompt.</em></h2>
+    </div>
+    <div class="term reveal" style="--d:.25s">
+      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">claude — ~/Code/hs-cs-talk</span></div>
+      <div class="term-body">
+        <div class="welcome"><span class="star">✻</span> Welcome to Claude Code<br><span class="cwd">cwd: ~/Code/hs-cs-talk</span></div>
+        <div><span class="you">&gt; </span><span data-step="type" data-delay="900" data-speed="28" data-text="I'm visiting a high school CS class. Help me build a fun, visual slide deck about how I became a software engineer. Make it a website, not a PowerPoint. Fewer words, more animations."></span></div>
+        <div class="pop muted" data-step="show" data-delay="500" style="margin-top:22px"><span class="spin">✻</span> Thinking…</div>
+        <div class="pop claude" data-step="show" data-delay="1400"><span class="bullet">⏺</span> Fun idea! Before I build anything, let's make a <span class="hl-c">plan</span>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       SLIDE: GUARDRAILS
+       ===================================================== -->
+  <section class="slide s-guard" data-hud="off" data-in="3500" data-out="500">
+    <div class="wrap">
+      <div class="kicker reveal">// let's build the deck <b>· step 4</b></div>
+      <h2 class="title reveal" style="--d:.1s">Give it <em>guardrails.</em></h2>
+      <div class="guard">
+        <div class="term reveal" style="--d:.2s">
+          <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">my prompt (the important bits)</span></div>
+          <div class="term-body">
+            <span class="you">&gt; </span>The audience is <span class="rail c1" data-step="show" data-delay="700">high school students</span>.
+            Only use images that are <span class="rail c2" data-step="show" data-delay="900">free to use</span>.
+            <span class="rail c3" data-step="show" data-delay="900">Cite sources</span> for any facts.
+            <span class="rail c4" data-step="show" data-delay="900">Fewer words, more visuals</span>.
+            <span class="rail c5" data-step="show" data-delay="900">Nothing confidential</span> about my job.
+          </div>
+        </div>
+        <div class="callouts">
+          <div class="callout pop" style="--c:var(--coral)" data-step="show" data-delay="0"><span class="ico">🎯</span><div><div class="t">Who's it for?</div><div class="d">changes everything it writes</div></div></div>
+          <div class="callout pop" style="--c:var(--cyan)" data-step="show" data-delay="300"><span class="ico">🖼️</span><div><div class="t">No stolen pictures</div><div class="d">respect copyright</div></div></div>
+          <div class="callout pop" style="--c:var(--pink)" data-step="show" data-delay="300"><span class="ico">📚</span><div><div class="t">Show your work</div><div class="d">AI can be confidently wrong</div></div></div>
+          <div class="callout pop" style="--c:var(--yellow)" data-step="show" data-delay="300"><span class="ico">✂️</span><div><div class="t">Keep it short</div><div class="d">nobody likes a wall of text</div></div></div>
+          <div class="callout pop" style="--c:var(--green)" data-step="show" data-delay="300"><span class="ico">🔒</span><div><div class="t">Stay safe</div><div class="d">no secrets in, no secrets out</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       SLIDE: PLAN FIRST
+       ===================================================== -->
+  <section class="slide s-plan" data-hud="off" data-in="18000" data-out="6000">
+    <div class="wrap">
+      <div class="kicker reveal">// let's build the deck <b>· step 5</b></div>
+      <h2 class="title reveal" style="--d:.1s">Plan <em>before</em> you build.</h2>
+    </div>
+    <div class="term reveal" style="--d:.2s">
+      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">claude — plan mode</span></div>
+      <div class="term-body">
+        <div class="planmode">⏸ plan mode on</div>
+        <div class="pop claude" data-step="show" data-delay="500"><span class="bullet">⏺</span> Here's my plan:</div>
+        <div class="pop" data-step="show" data-delay="350">&nbsp;&nbsp;<span class="hl-y">1.</span> Title slide: just your name</div>
+        <div class="pop" data-step="show" data-delay="350">&nbsp;&nbsp;<span class="hl-y">2.</span> About you: your background</div>
+        <div class="pop" data-step="show" data-delay="350">&nbsp;&nbsp;<span class="hl-y">3.</span> Your path: Saratoga High → Cornell → Apple</div>
+        <div class="pop" data-step="show" data-delay="350">&nbsp;&nbsp;<span class="hl-y">4.</span> What happens when you tap a card</div>
+        <div class="pop" data-step="show" data-delay="350">&nbsp;&nbsp;<span class="hl-y">5.</span> AI: what it is &amp; how engineers use it</div>
+        <div class="pop hl-p" data-step="show" data-delay="900" style="margin-top:14px">? Which visual style do you want?</div>
+        <div class="pop opt" data-step="show" data-delay="250">&nbsp;&nbsp;&nbsp;&nbsp;Bright &amp; playful</div>
+        <div class="pop opt" data-step="show" data-delay="250">&nbsp;&nbsp;&nbsp;&nbsp;Clean &amp; minimal</div>
+        <div class="pop opt sel" data-step="show" data-delay="250">&nbsp;&nbsp;❯ Dark terminal / neon</div>
+        <div class="pop claude" data-step="show" data-delay="900" style="margin-top:10px"><span class="bullet">⏺</span> Great. Starting with <span class="hl-c">your background</span>…</div>
+      </div>
+    </div>
+    <div class="loop">
+      <div class="stage reveal" style="--d:.3s"><span class="n">01</span>🤔 Think</div>
+      <div class="stage on reveal" style="--d:.4s"><span class="n">02</span>🗺️ Plan</div>
+      <div class="stage reveal" style="--d:.5s"><span class="n">03</span>🔨 Build</div>
+      <div class="stage reveal" style="--d:.6s"><span class="n">04</span>🔍 Review</div>
+      <div class="again reveal" style="--d:.7s">↻ then do it again</div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       SLIDE: DRAFT v1 (deliberately bad)
+       ===================================================== -->
+  <section class="slide s-v1" data-hud="off" data-in="55000" data-out="15200">
+    <div class="wrap">
+      <div class="kicker reveal">// let's build the deck <b>· step 6</b></div>
+      <h2 class="title reveal" style="--d:.1s">First draft? <em>Critique it.</em></h2>
+    </div>
+    <div class="browser reveal" style="--d:.25s">
+      <div class="browser-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><div class="url">index.html · slide 2 (about me) · draft v1</div></div>
+      <div class="content">
+        <div class="v1">
+          <h3>Slide 2: About Me</h3>
+          <ul>
+            <li>My name is James Eschner and I am a Software Engineer who currently works at Apple on the Wallet, Payments and Commerce team in the New York City office, although I recently moved back to Saratoga Springs, New York.</li>
+            <li>I grew up in Saratoga Springs and attended Saratoga Springs High School where I took Introduction to Computer Science and then AP Computer Science, which was taught in the Java programming language.</li>
+            <li>During high school I had a software engineering internship at a company called Valogix, after which I attended Cornell University's College of Engineering and minored in Operations Research.</li>
+            <li>After graduating I worked at a startup called Broadway Technology writing trading platforms in C++ before joining Apple in 2020.</li>
+            <li>In my free time I enjoy traveling, eating at restaurants, watching the New York Yankees, and playing tennis.</li>
+          </ul>
+          <div class="foot">Slide 2 of 47</div>
+        </div>
+      </div>
+    </div>
+    <div class="draft-stamp stamp-bad pop" data-step="show" data-delay="1600">DRAFT v1</div>
+    <div class="yawn pop" data-step="show" data-delay="900">🥱</div>
+    <div class="term crit-term reveal" style="--d:.3s">
+      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">claude — ~/Code/hs-cs-talk</span></div>
+      <div class="term-body">
+        <div><span class="you">&gt; </span><span data-step="type" data-delay="700" data-speed="30" data-text="Way too many words. Nobody is reading that. Use big icons instead of sentences, one idea per tile."></span></div>
+        <div class="pop claude" data-step="show" data-delay="600" style="margin-top:24px"><span class="bullet">⏺</span> Got it. Rebuilding the slide:</div>
+        <div class="pop" data-step="show" data-delay="300">&nbsp;&nbsp;<span class="check">✓</span> Sentences → big icons</div>
+        <div class="pop" data-step="show" data-delay="300">&nbsp;&nbsp;<span class="check">✓</span> One idea per tile</div>
+        <div class="pop" data-step="show" data-delay="300">&nbsp;&nbsp;<span class="check">✓</span> Keep each tile to a few words</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       SLIDE: v2 = THE REAL "ABOUT ME" SLIDE
+       The v1 wall of text dissolves and the tiles build in.
+       ===================================================== -->
+  <section class="slide s-about" data-hud="off" data-in="40000" data-out="16000">
+    <div class="wrap">
+      <div class="kicker reveal">// let's build the deck <b>· step 7 · draft v2</b></div>
+      <h2 class="title reveal" style="--d:.1s">Hi, I'm <em>James.</em></h2>
+      <div class="about-area">
+        <div class="v1 dissolve" data-step="show" data-delay="1100">
+          <h3>Slide 2: About Me</h3>
+          <ul>
+            <li>My name is James Eschner and I am a Software Engineer who currently works at Apple on the Wallet, Payments and Commerce team in the New York City office, although I recently moved back to Saratoga Springs, New York.</li>
+            <li>I grew up in Saratoga Springs and attended Saratoga Springs High School where I took Introduction to Computer Science and then AP Computer Science…</li>
+          </ul>
+        </div>
+        <div class="tiles">
+          <div class="tile pop" style="--c:var(--coral)" data-step="show" data-delay="500"><div class="e">💻</div><div class="t">Software engineer</div><div class="d">at Apple</div></div>
+          <div class="tile pop" style="--c:var(--cyan)" data-step="show" data-delay="200"><div class="e">🏠</div><div class="t">Saratoga Springs</div><div class="d">home again after 8 years in NYC</div></div>
+          <div class="tile pop" style="--c:var(--pink)" data-step="show" data-delay="200"><div class="e">⚾</div><div class="t">Yankees fan</div><div class="d">always</div></div>
+          <div class="tile pop" style="--c:var(--yellow)" data-step="show" data-delay="200"><div class="e">✈️</div><div class="t">Traveling</div><div class="d">new places, every chance I get</div></div>
+          <div class="tile pop" style="--c:var(--green)" data-step="show" data-delay="200"><div class="e">🍜</div><div class="t">Cool restaurants</div><div class="d">always hunting for the next one</div></div>
+          <div class="tile pop" style="--c:var(--coral)" data-step="show" data-delay="200"><div class="e">🎾</div><div class="t">Tennis</div><div class="d">play as much as I can</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="draft-stamp stamp-good about-stamp pop" data-step="show" data-delay="400">v2 ✓</div>
+  </section>
+
+  <!-- =====================================================
+       SLIDE: WHAT'S A TOKEN?
+       ===================================================== -->
+  <section class="slide s-token" data-hud="late" data-in="3000" data-out="400">
+    <div class="wrap">
+      <div class="kicker reveal">// quick detour <b>· tokens</b></div>
+      <h2 class="title reveal" style="--d:.1s">AI doesn't read words. It reads <em>tokens.</em></h2>
+
+      <!-- Illustration only: exact token splits vary by model/tokenizer -->
+      <div class="tok-row" id="tokRow">
+        <span class="tok">Sar<span class="id">#5821</span></span><span class="tok">atoga<span class="id">#9014</span></span><span class="tok sp">Springs<span class="id">#3307</span></span><span class="tok sp">High<span class="id">#1288</span></span><span class="tok sp">School<span class="id">#4410</span></span><span class="tok sp">Computer<span class="id">#7362</span></span><span class="tok sp">Science<span class="id">#2954</span></span>
+      </div>
+
+      <div class="tok-facts">
+        <div class="fact size pop" data-step="show" data-delay="300">
+          <div class="big">1 token ≈ a few letters</div>
+          <div class="small">Text gets chopped into chunks, and each chunk becomes a number.</div>
+        </div>
+        <div class="fact money pop" data-step="show" data-delay="600">
+          <div class="big">You pay per token</div>
+          <div class="small">Claude Opus 5.5: $4 per million tokens in, $20 per million out.</div>
+        </div>
+      </div>
+    </div>
+    <i data-step="hud" data-delay="900" hidden></i>
+    <div class="point-down pop" data-step="show" data-delay="900">watch this meter <span class="arrow">👇</span></div>
+    <div class="src">Illustrative split; real splits vary by model. Sources: Anthropic, <a href="https://platform.claude.com/docs/en/about-claude/glossary" target="_blank">Glossary: Tokens</a> (≈3.5 English characters/token on earlier Claude models; newer models use ~30% more tokens) · <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank">Pricing</a></div>
+  </section>
+
+  <!-- =====================================================
+       SLIDE: WHY HTML INSTEAD OF POWERPOINT?
+       ===================================================== -->
+  <section class="slide s-html" data-in="12000" data-out="2000" data-model="claude-opus-5-5">
+    <div class="wrap">
+      <div class="kicker reveal">// let's build the deck <b>· why a website?</b></div>
+      <h2 class="title reveal" style="--d:.1s">Why not just use <em>PowerPoint?</em></h2>
+      <div class="html-grid">
+        <div class="term reveal" style="--d:.2s">
+          <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">index.html</span></div>
+          <div class="term-body code">
+<span class="cm">&lt;!-- this is slide 1 --&gt;</span><br>
+<span class="tag">&lt;section</span> <span class="attr">class</span>=<span class="str">"slide"</span><span class="tag">&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;h1&gt;</span>Hi, I'm James 👋<span class="tag">&lt;/h1&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;p&gt;</span>Software Engineer<span class="tag">&lt;/p&gt;</span><br>
+<span class="tag">&lt;/section&gt;</span><br><br>
+<span class="cm">/* make it glow */</span><br>
+<span class="attr">.name</span> { <span class="tag">color</span>: <span class="str">coral</span>; }
+          </div>
+        </div>
+        <div class="reasons">
+          <div class="reason pop" data-step="show" data-delay="500"><span class="ico">🤖</span><div><div class="t">It's just code</div><div class="d">and AI is great at writing code</div></div></div>
+          <div class="reason pop" data-step="show" data-delay="350"><span class="ico">🔗</span><div><div class="t">Share with one link</div><div class="d">works in any browser, any device</div></div></div>
+          <div class="reason pop" data-step="show" data-delay="350"><span class="ico">🎨</span><div><div class="t">Make it look like anything</div><div class="d">every color, font, and pixel is up to you</div></div></div>
+          <div class="reason pop" data-step="show" data-delay="350"><span class="ico">✨</span><div><div class="t">Anything is possible</div><div class="d">like that meter down there</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="mindblown pop" data-step="show" data-delay="900">You're looking at a <span>website</span> right now. 🤯</div>
+  </section>
+
+  <!-- =====================================================
+       PART 2 · PROMPT: MY STORY
+       ===================================================== -->
+  <section class="slide s-prompt" data-in="20000" data-out="3000" data-model="claude-opus-5-5">
+    <div class="wrap">
+      <div class="kicker reveal">// let's build the deck <b>· part 2</b></div>
+      <h2 class="title reveal" style="--d:.1s">Next prompt: <em>my story.</em></h2>
+    </div>
+    <div class="term reveal" style="--d:.25s">
+      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">claude — ~/Code/hs-cs-talk</span></div>
+      <div class="term-body">
+        <div class="muted" style="font-size:22px;margin-bottom:18px">… earlier: title slide ✓ · about me ✓</div>
+        <div><span class="you">&gt; </span><span data-step="type" data-delay="800" data-speed="24" data-text="Next up: my story. Saratoga High intro CS → AP CS in Java → a high school internship at Valogix → Cornell Engineering → Broadway Technology → Apple. Show it as a timeline first, then one slide per stop."></span></div>
+        <div class="pop muted" data-step="show" data-delay="500" style="margin-top:22px"><span class="spin">✻</span> Thinking…</div>
+        <div class="pop claude" data-step="show" data-delay="1300"><span class="bullet">⏺</span> Got it. A <span class="hl-c">timeline</span> first, then one slide per stop.</div>
+        <div class="pop muted" data-step="show" data-delay="600"><span class="bullet hl-g">⏺</span> Write(index.html) <span class="hl-g">+6 slides</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       PART 2 · TIMELINE
+       ===================================================== -->
+  <section class="slide s-map" data-in="30000" data-out="9000">
+    <div class="wrap">
+      <div class="kicker reveal">// my story <b>· the timeline</b></div>
+      <h2 class="title reveal" style="--d:.1s">How I got <em>here.</em></h2>
+    </div>
+    <div class="map">
+      <svg viewBox="0 0 1640 560" aria-hidden="true">
+        <defs><linearGradient id="roadGrad" x1="0" x2="1"><stop offset="0" stop-color="#3ef0d0"/><stop offset="1" stop-color="#ff7b54"/></linearGradient></defs>
+        <path class="road" d="M80 380 C 250 380 250 150 420 150 C 590 150 630 380 800 380 C 970 380 1010 150 1180 150 C 1350 150 1390 330 1560 330"/>
+        <path class="road-lit" pathLength="1" data-step="show" data-delay="600" d="M80 380 C 250 380 250 150 420 150 C 590 150 630 380 800 380 C 970 380 1010 150 1180 150 C 1350 150 1390 330 1560 330"/>
+      </svg>
+      <div class="traveler" data-step="show" data-delay="0"></div>
+
+      <div class="node reveal" style="left:80px;top:380px;--c:var(--yellow);--d:.3s"></div>
+      <div class="node reveal" style="left:420px;top:150px;--c:var(--cyan);--d:.4s"></div>
+      <div class="node reveal" style="left:800px;top:380px;--c:var(--pink);--d:.5s"></div>
+      <div class="node reveal" style="left:1180px;top:150px;--c:var(--green);--d:.6s"></div>
+      <div class="node reveal" style="left:1560px;top:330px;--c:var(--coral);--d:.7s"></div>
+
+      <div class="lbl reveal" style="left:80px;top:420px;--d:.4s"><div class="e">🏫</div><div class="t">Saratoga High</div><div class="d">intro CS → AP CS</div></div>
+      <div class="lbl reveal" style="left:420px;top:-20px;--d:.5s"><div class="e">🧑‍💻</div><div class="t">Valogix</div><div class="d">high school internship</div></div>
+      <div class="lbl reveal" style="left:800px;top:420px;--d:.6s"><div class="e">🎓</div><div class="t">Cornell</div><div class="d">engineering school</div></div>
+      <div class="lbl reveal" style="left:1180px;top:-20px;--d:.7s"><div class="e">📈</div><div class="t">Broadway Tech</div><div class="d">first job · startup</div></div>
+      <div class="lbl reveal" style="left:1560px;top:380px;--d:.8s"><div class="e">💳</div><div class="t">Apple</div><div class="d">2020 → now</div></div>
+      <div class="here pop" data-step="show" data-delay="3600">📍 you are here</div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       PART 2 · STOP 1: SARATOGA HIGH
+       ===================================================== -->
+  <section class="slide s-hs" data-in="22000" data-out="5000">
+    <div class="wrap">
+      <div class="kicker reveal">// my story <b>· stop 1</b></div>
+      <h2 class="title reveal" style="--d:.1s">It started <em>right here.</em></h2>
+      <div class="hs-grid">
+        <div class="classes">
+          <div class="klass reveal" style="--c:var(--cyan);--d:.2s"><div class="t">🖥️ Intro to CS</div><div class="d">first time writing code</div></div>
+          <div class="klass-arrow reveal" style="--d:.35s">↓</div>
+          <div class="klass reveal" style="--c:var(--yellow);--d:.5s"><div class="t">☕ AP Computer Science</div><div class="d">taught in Java</div></div>
+        </div>
+        <div class="term reveal" style="--d:.3s">
+          <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">Hello.java</span></div>
+          <div class="term-body java">
+<span class="kw">public class</span> <span class="ty">Hello</span> {<br>
+&nbsp;&nbsp;<span class="kw">public static void</span> main(<span class="ty">String</span>[] args) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;System.out.println(<span class="str">"Hello, Saratoga!"</span>);<br>
+&nbsp;&nbsp;}<br>
+}<br>
+<div class="pop" data-step="show" data-delay="1200" style="margin-top:18px"><span class="muted">$ java Hello</span><br><span class="out">Hello, Saratoga!</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="you-here pop" data-step="show" data-delay="700">📍 <span>You are here</span> right now.</div>
+  </section>
+
+  <!-- =====================================================
+       PART 2 · STOP 2: VALOGIX INTERNSHIP
+       ===================================================== -->
+  <section class="slide s-intern" data-in="22000" data-out="4000">
+    <div class="wrap">
+      <div class="kicker reveal">// my story <b>· stop 2</b></div>
+      <h2 class="title reveal" style="--d:.1s">A <em>real</em> internship. In high school.</h2>
+      <div class="intern">
+        <div class="chip pop" data-step="show" data-delay="500"><span class="ico">🏢</span><div class="t">Valogix</div><div class="d">software internship</div></div>
+        <div class="chip pop" data-step="show" data-delay="350"><span class="ico">👀</span><div class="t">A real team</div><div class="d">first look at the job</div></div>
+        <div class="chip pop" data-step="show" data-delay="350"><span class="ico">💡</span><div class="t">“I could do this.”</div><div class="d">the idea stuck</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       PART 2 · STOP 3: CORNELL (hardware vs software)
+       ===================================================== -->
+  <section class="slide s-cornell" data-in="26000" data-out="7000">
+    <div class="wrap">
+      <div class="kicker reveal">// my story <b>· stop 3</b></div>
+      <h2 class="title reveal" style="--d:.1s">Hardware or <em>software?</em></h2>
+    </div>
+    <div class="fork">
+      <div class="trigger pop" data-step="show" data-delay="1200">one intro CS class later… 👉</div>
+      <svg viewBox="0 0 1640 560" aria-hidden="true">
+        <path class="ln lose" data-step="show" data-delay="700" d="M820 270 C 820 295 320 270 320 300"/>
+        <path class="ln win"  data-step="show" data-delay="0"    d="M820 270 C 820 295 1320 270 1320 300"/>
+      </svg>
+      <!-- Photo: "Gates Hall - Cornell University 27" by Robert Gray (At-Hand Guides), CC BY 2.0
+           (https://creativecommons.org/licenses/by/2.0/),
+           https://commons.wikimedia.org/wiki/File:Gates_Hall_-_Cornell_University_27.jpg -->
+      <div class="box top photo reveal" style="--d:.2s">
+        <div class="t">Cornell Engineering</div><div class="d">not sure what I wanted yet</div>
+        <a class="credit" href="https://commons.wikimedia.org/wiki/File:Gates_Hall_-_Cornell_University_27.jpg" target="_blank">Photo: Robert Gray / At-Hand Guides · CC BY 2.0</a>
+      </div>
+      <div class="box left reveal" style="--d:.4s" data-step="show" data-delay="0"><div class="e">🔌</div><div class="t">Hardware</div><div class="d">Electrical &amp; Computer Engineering</div></div>
+      <div class="box right reveal" style="--d:.5s" data-step="show" data-delay="0"><div class="e">💻</div><div class="t">Software</div><div class="d">Computer Science</div></div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       PART 2 · STOP 4: BROADWAY TECHNOLOGY
+       ===================================================== -->
+  <section class="slide s-broadway" data-in="8000" data-out="1500">
+    <div class="callback pop" data-step="show" data-delay="300">
+      <div class="cb-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+      <div class="cb-body"><span class="you">&gt; </span>quick fix: make these subtitles shorter</div>
+    </div>
+    <div class="wrap">
+      <div class="kicker reveal">// my story <b>· stop 4</b></div>
+      <h2 class="title reveal" style="--d:.1s">First job: a <em>startup.</em></h2>
+      <div class="startup">
+        <div class="stat reveal" style="--c:var(--cyan);--d:.2s"><div class="e">👥</div><div class="t">~75 people</div><div class="d">Broadway Technology</div></div>
+        <div class="stat reveal" style="--c:var(--yellow);--d:.3s"><div class="e">⚙️</div><div class="t">C++</div><div class="d">fast, powerful, picky</div></div>
+        <div class="stat reveal" style="--c:var(--pink);--d:.4s"><div class="e">📈</div><div class="t">Trading</div><div class="d">platforms for trading</div></div>
+        <div class="stat reveal" style="--c:var(--green);--d:.5s"><div class="e">⚡</div><div class="t">Fast-paced</div><div class="d">learned a ton, fast</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       PART 2 · STOP 5: APPLE
+       Keep it high-level: team + public products only.
+       ===================================================== -->
+  <section class="slide s-apple" data-in="30000" data-out="8000">
+    <div class="callback pop" data-step="show" data-delay="300">
+      <div class="cb-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+      <div class="cb-body"><span class="you">&gt; </span>this one matters. take your time.</div>
+    </div>
+    <div class="wrap">
+      <div class="kicker reveal">// my story <b>· stop 5</b></div>
+      <h2 class="title reveal" style="--d:.1s">Then: <em>Apple.</em></h2>
+      <div class="apple">
+        <div class="phone reveal" style="--d:.2s">
+          <div class="wcard c1" data-step="show" data-delay="500"><span class="e">💳</span>Apple Pay</div>
+          <div class="wcard c2" data-step="show" data-delay="250"><span class="e">💵</span>Apple Cash</div>
+          <div class="wcard c3" data-step="show" data-delay="250"><span class="e">🪪</span>Digital IDs</div>
+          <div class="wcard c4" data-step="show" data-delay="250"><span class="e">🔑</span>Car keys</div>
+        </div>
+        <div class="apple-facts">
+          <div class="afact pop" data-step="show" data-delay="500"><span class="ico">🗽</span><div><div class="t">2020 → now</div><div class="d">Apple was hiring in NYC, which was pretty new for them</div></div></div>
+          <div class="afact pop" data-step="show" data-delay="350"><span class="ico">💳</span><div><div class="t">Wallet, Payments &amp; Commerce</div><div class="d">my team</div></div></div>
+          <div class="afact pop" data-step="show" data-delay="350"><span class="ico">📱</span><div><div class="t">Anything in Apple Wallet</div><div class="d">if it's in there, our team helps power it</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       BUILD HUD (simulated Claude Code status line)
+       ===================================================== -->
+  <div class="hud hidden" id="hud" aria-label="Simulated AI usage meter">
+    <div class="hud-cell hud-model" id="hudModelCell"><span class="hud-k">model</span><span class="hud-v" id="hudModel">claude-opus-5-5</span></div>
+    <div class="hud-cell"><span class="hud-k">tokens</span><span class="hud-v" id="hudTok">0</span><span class="hud-io" id="hudIO">↑0 in · ↓0 out</span></div>
+    <div class="hud-cell"><span class="hud-k">cost</span><span class="hud-v" id="hudCost">$0.000</span></div>
+    <div class="hud-meter"><div id="hudBar"></div></div>
+    <div class="hud-tag">simulated</div>
+  </div>
+
+</main>
+</div>
+
+<script>
+/* ===========================================
+   CONFIG
+   =========================================== */
+// Set the talk date here (e.g. 'December 12, 2026'). If null, today's date is shown.
+const TALK_DATE = null;
+
+// Per-million-token prices (USD), from https://platform.claude.com/docs/en/about-claude/pricing
+const PRICES = {
+  'claude-opus-5-5':   { in: 4.00, out: 20.00 },
+  'claude-sonnet-5-5': { in: 2.00, out: 10.00 },
+  'claude-haiku-5-5':  { in: 0.10, out: 0.50 },
+};
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, reduceMotion ? 0 : ms));
+
+/* ===========================================
+   DECK CONTROLLER
+   - fixed 1920x1080 stage scaled to the window
+   - keyboard / click / swipe navigation, #hash = slide number
+   - per-slide timeline (data-step) + HUD updates
+   =========================================== */
+class Deck {
+  constructor() {
+    this.stage = document.getElementById('deckStage');
+    this.slides = [...document.querySelectorAll('.slide')];
+    this.current = -1;
+    this.runId = 0;
+    this.hudShown = { tok: 0, cost: 0 };
+    this.finalTokens = this.totalsAt(this.slides.length - 1).total || 1;
+    this.setupScale();
+    this.setupNav();
+    const fromHash = parseInt(location.hash.slice(1), 10);
+    this.go(isNaN(fromHash) ? 0 : fromHash - 1);
+  }
+
+  setupScale() {
+    const fit = () => {
+      const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+      const x = (innerWidth - 1920 * f) / 2, y = (innerHeight - 1080 * f) / 2;
+      this.stage.style.transform = `translate(${x}px, ${y}px) scale(${f})`;
+    };
+    fit(); addEventListener('resize', fit);
+  }
+
+  setupNav() {
+    addEventListener('keydown', e => {
+      if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); this.go(this.current + 1); }
+      else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); this.go(this.current - 1); }
+      else if (e.key === 'Home') this.go(0);
+      else if (e.key === 'End') this.go(this.slides.length - 1);
+      else if (e.key === 'f' || e.key === 'F') {
+        document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+      }
+    });
+    // click: right 2/3 = next, left 1/3 = back (links still work)
+    addEventListener('click', e => {
+      if (e.target.closest('a, button')) return;
+      e.clientX < innerWidth / 3 ? this.go(this.current - 1) : this.go(this.current + 1);
+    });
+    let sx = null;
+    addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    addEventListener('touchend', e => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 50) this.go(this.current + (dx < 0 ? 1 : -1));
+      sx = null;
+    });
+  }
+
+  go(i) {
+    i = Math.max(0, Math.min(i, this.slides.length - 1));
+    if (i === this.current) return;
+    const prev = this.current;
+    this.current = i;
+    this.slides.forEach((s, k) => { s.classList.toggle('active', k === i); s.classList.toggle('visible', k === i); });
+    document.getElementById('progress').style.width = `${(i / (this.slides.length - 1)) * 100}%`;
+    history.replaceState(null, '', '#' + (i + 1));
+    const pad = n => String(n).padStart(2, '0');
+    document.getElementById('slideNum').innerHTML = `<b>${pad(i + 1)}</b> / ${pad(this.slides.length)}`;
+    this.updateHud(prev);
+    this.play(this.slides[i]);
+  }
+
+  /* ---- per-slide timeline: runs [data-step] elements in DOM order ---- */
+  async play(slide) {
+    const run = ++this.runId;
+    const steps = [...slide.querySelectorAll('[data-step]')];
+    // reset
+    steps.forEach(el => {
+      el.classList.remove('on', 'typing');
+      if (el.dataset.step === 'type') el.textContent = '';
+    });
+    slide.classList.remove('split', 'numbers');
+    if (slide.dataset.onenter) await this[slide.dataset.onenter]?.(slide, run);
+
+    for (const el of steps) {
+      await sleep(+el.dataset.delay || 0);
+      if (run !== this.runId) return;
+      if (el.dataset.step === 'type') await this.type(el, run);
+      if (el.dataset.step === 'hud') this.revealHud();
+      el.classList.add('on');
+    }
+  }
+
+  async type(el, run) {
+    const text = el.dataset.text, speed = +el.dataset.speed || 30;
+    if (reduceMotion) { el.textContent = text; return; }
+    el.classList.add('typing');
+    for (let k = 1; k <= text.length; k++) {
+      if (run !== this.runId) return;
+      el.textContent = text.slice(0, k);
+      await new Promise(r => setTimeout(r, speed + (Math.random() * speed * 0.8)));
+    }
+    el.classList.remove('typing');
+  }
+
+  /* ---- HUD: cumulative simulated tokens + cost up to slide i ---- */
+  totalsAt(i) {
+    let model = 'claude-opus-5-5', tin = 0, tout = 0, cost = 0;
+    for (let k = 0; k <= i; k++) {
+      const d = this.slides[k].dataset;
+      if (d.model) model = d.model;
+      const a = +d.in || 0, b = +d.out || 0;
+      tin += a; tout += b;
+      cost += (a * PRICES[model].in + b * PRICES[model].out) / 1e6;
+    }
+    return { model, tin, tout, total: tin + tout, cost };
+  }
+
+  updateHud(prev) {
+    const hud = document.getElementById('hud');
+    const slide = this.slides[this.current];
+    const mode = slide.dataset.hud;
+    hud.classList.toggle('hidden', mode === 'off' || mode === 'late');
+    hud.classList.remove('intro');
+    const t = this.totalsAt(this.current);
+    this.pendingHud = t;
+    const prevModel = prev >= 0 ? this.totalsAt(prev).model : t.model;
+
+    const modelEl = document.getElementById('hudModel');
+    modelEl.textContent = t.model;
+    const cell = document.getElementById('hudModelCell');
+    cell.classList.remove('flash');
+    if (prevModel !== t.model) { void cell.offsetWidth; cell.classList.add('flash'); }
+
+    document.getElementById('hudIO').textContent = `↑${t.tin.toLocaleString()} in · ↓${t.tout.toLocaleString()} out`;
+    document.getElementById('hudBar').style.width = `${(t.total / this.finalTokens) * 100}%`;
+    if (mode === 'late') {
+      // count up from zero when the meter is introduced
+      this.hudShown = { tok: 0, cost: 0 };
+      document.getElementById('hudTok').textContent = '0';
+      document.getElementById('hudCost').textContent = '$0.000';
+      document.getElementById('hudBar').style.width = '0%';
+      return;
+    }
+    this.animateNumbers(t.total, t.cost);
+  }
+
+  /* first appearance of the meter (slide with data-hud="late") */
+  revealHud() {
+    const hud = document.getElementById('hud'), t = this.pendingHud;
+    hud.classList.remove('hidden');
+    void hud.offsetWidth; hud.classList.add('intro');
+    document.getElementById('hudBar').style.width = `${(t.total / this.finalTokens) * 100}%`;
+    setTimeout(() => this.animateNumbers(t.total, t.cost), reduceMotion ? 0 : 500);
+  }
+
+  animateNumbers(tok, cost) {
+    const from = { ...this.hudShown }, t0 = performance.now(), dur = reduceMotion ? 1 : 1100;
+    const tokEl = document.getElementById('hudTok'), costEl = document.getElementById('hudCost');
+    const fmt = c => '$' + (c < 1 ? c.toFixed(3) : c.toFixed(2));
+    const step = now => {
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      const vt = from.tok + (tok - from.tok) * e, vc = from.cost + (cost - from.cost) * e;
+      tokEl.textContent = Math.round(vt).toLocaleString();
+      costEl.textContent = fmt(vc);
+      if (p < 1) requestAnimationFrame(step); else this.hudShown = { tok, cost };
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* ---- custom slide entry hooks (data-onenter="name") ---- */
+  async tokenSplit(slide, run) {
+    await sleep(900); if (run !== this.runId) return;
+    slide.classList.add('split');
+    await sleep(1100); if (run !== this.runId) return;
+    slide.classList.add('numbers');
+  }
+}
+
+/* ===========================================
+   TITLE SLIDE EXTRAS: date + drifting code glyphs
+   =========================================== */
+const dateStr = TALK_DATE || new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+document.getElementById('talkDate').textContent = '📅 ' + dateStr;
+
+(() => {
+  const box = document.getElementById('glyphs');
+  const chars = ['{ }', '</>', ';', '01', '=>', '[ ]', '( )', '&&', '#', '++', '!=', 'fn'];
+  for (let k = 0; k < 34; k++) {
+    const s = document.createElement('span');
+    s.textContent = chars[k % chars.length];
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.fontSize = (18 + Math.random() * 34) + 'px';
+    s.style.animationDuration = (16 + Math.random() * 22) + 's';
+    s.style.animationDelay = (-Math.random() * 38) + 's';
+    box.appendChild(s);
+  }
+})();
+
+// token slide uses a custom entry animation
+document.querySelector('.s-token').dataset.onenter = 'tokenSplit';
+
+new Deck();
+</script>
+</body>
+</html>
