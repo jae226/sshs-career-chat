@@ -188,8 +188,9 @@ h2.title em { font-style: normal; color: var(--cyan); }
    SLIDE: CLAUDE CODE IS A WRAPPER AROUND A MODEL
    my computer (Claude Code + tools + files)  <->  cloud (the model)
    =========================================== */
-.wrapper-diagram { position: absolute; left: 140px; right: 140px; top: 300px; height: 520px; display: flex; align-items: center; }
-.laptop { width: 860px; height: 500px; border: 2px dashed #3a4060; border-radius: 26px; padding: 26px 34px; position: relative; }
+.wrapper-diagram { position: absolute; left: 140px; right: 140px; top: 340px; height: 520px; display: flex; align-items: center; }
+.laptop { width: 860px; height: 500px; border: 2px dashed #3a4060; border-radius: 26px; padding: 26px 34px; position: relative; display: flex; flex-direction: column; }
+.laptop .cc { margin: auto 0; }
 .zone-label { font-size: 22px; color: var(--dim); letter-spacing: .08em; text-transform: uppercase; }
 .cc { margin-top: 16px; background: var(--panel); border: 2px solid var(--coral); border-radius: 20px; padding: 24px 30px; box-shadow: 0 0 50px rgba(255,123,84,.15); }
 .cc-name { font-family: var(--font-display); font-weight: 800; font-size: 46px; }
@@ -197,8 +198,6 @@ h2.title em { font-style: normal; color: var(--cyan); }
 .cc-sub { font-size: 21px; color: var(--dim); margin-top: 2px; }
 .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
 .tool { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; font-size: 24px; }
-.files { margin-top: 18px; font-size: 24px; color: var(--dim); }
-.files b { color: var(--text); font-weight: 600; }
 
 .pipes { width: 260px; display: flex; flex-direction: column; gap: 70px; padding: 0 16px; }
 .pipe { position: relative; height: 4px; background: #262b40; border-radius: 4px; }
@@ -225,19 +224,15 @@ h2.title em { font-style: normal; color: var(--cyan); }
 .mrow .n { font-family: var(--font-display); font-weight: 800; font-size: 44px; }
 .brain .swap { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; font-size: 20px; color: var(--yellow); }
 
-.wrapper-caption { position: absolute; left: 0; right: 0; bottom: 140px; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 52px; z-index: 2; }
-.wrapper-caption .b { color: var(--pink); } .wrapper-caption .h { color: var(--coral); }
 
 /* ===========================================
    SLIDE: WHAT'S A TOKEN?
    =========================================== */
 .tok-row { display: flex; align-items: flex-start; margin-top: 90px; height: 190px; }
-.tok.sp { margin-left: .6em; }
-.s-token.split .tok.sp { margin-left: 0; }
-.tok { position: relative; font-size: 50px; font-weight: 800; padding: 14px 6px; border-radius: 14px;
-  border: 3px solid transparent; transition: all .8s var(--ease); white-space: pre; }
+.tok { position: relative; font-size: 46px; font-weight: 800; padding: 14px 0; border-radius: 14px;
+  border: 3px solid transparent; margin: 0 -3px; transition: all .8s var(--ease); white-space: pre; }
 .tok .id { position: absolute; left: 50%; top: 100px; transform: translateX(-50%); font-size: 21px; font-weight: 400; color: var(--dim); opacity: 0; transition: opacity .6s ease .3s; }
-.s-token.split .tok { margin-right: 18px; padding: 14px 18px; }
+.s-token.split .tok { margin: 0 12px 0 0; padding: 14px 14px; }
 .s-token.split .tok:nth-child(5n+1) { background: rgba(255,123,84,.15); border-color: var(--coral); }
 .s-token.split .tok:nth-child(5n+2) { background: rgba(62,240,208,.13); border-color: var(--cyan); }
 .s-token.split .tok:nth-child(5n+3) { background: rgba(255,79,163,.13); border-color: var(--pink); }
@@ -303,7 +298,6 @@ h2.title em { font-style: normal; color: var(--cyan); }
 .loop .stage { display: flex; align-items: center; gap: 22px; background: var(--panel); border: 2px solid var(--line); border-radius: 18px; padding: 22px 30px; font-family: var(--font-display); font-size: 44px; font-weight: 700; transition: all .5s var(--ease); }
 .loop .stage .n { font-family: var(--font-mono); font-size: 22px; color: var(--dim); width: 36px; }
 .loop .stage.on { border-color: var(--coral); background: rgba(255,123,84,.12); box-shadow: 0 0 40px rgba(255,123,84,.2); transform: translateX(-14px); }
-.loop .again { font-size: 24px; color: var(--dim); text-align: center; }
 
 /* ===========================================
    SLIDE: DRAFTS (v1 = boring, v2 = better)
@@ -422,18 +416,18 @@ h2.title em { font-style: normal; color: var(--cyan); }
 .fork .box .d { font-size: 21px; color: var(--dim); margin-top: 2px; }
 .fork .top { left: 420px; top: -20px; width: 800px; border-color: var(--coral); }
 .fork .top.photo { height: 290px; padding: 0 30px 24px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;
-  background: linear-gradient(180deg, rgba(10,12,20,0) 30%, rgba(10,12,20,.92) 100%), url("assets/cornell-gates-hall.jpg") 40% 40% / cover no-repeat; }
+  background: linear-gradient(180deg, rgba(10,12,20,0) 30%, rgba(10,12,20,.92) 100%), url("assets/cornell-war-memorial.jpg") 50% 45% / cover no-repeat; }
 .fork .top.photo .t { margin-top: 0; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
 .fork .top.photo .d { color: #c9cde0; }
-.fork .credit { position: absolute; right: 12px; top: 10px; font-size: 14px; color: rgba(255,255,255,.75); background: rgba(10,12,20,.55); padding: 2px 8px; border-radius: 6px; text-decoration: none; }
 .fork .left { left: 60px; top: 300px; width: 520px; }
 .fork .right { left: 1060px; top: 300px; width: 520px; }
 .fork .left.on { opacity: .35; transform: scale(.95); }
 .fork .right.on { border-color: var(--cyan); box-shadow: 0 0 60px rgba(62,240,208,.3); transform: scale(1.04); }
-.fork .trigger { position: absolute; left: 820px; top: 360px; transform: translateX(-50%); background: var(--yellow); color: #0a0c14; font-weight: 800; font-size: 24px; padding: 10px 22px; border-radius: 30px; white-space: nowrap; }
+.fork .trigger { position: absolute; left: 0; right: 0; width: max-content; margin: 0 auto; top: 360px; z-index: 3; background: var(--yellow); color: #0a0c14; font-weight: 800; font-size: 24px; padding: 10px 22px; border-radius: 30px; white-space: nowrap; }
 
 /* --- Broadway Technology --- */
-.startup { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 70px; }
+.s-broadway .wrap { display: flex; flex-direction: column; }
+.startup { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: auto 0; }
 .stat { background: var(--panel); border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: 20px; padding: 30px 30px; height: 250px; }
 .stat .e { font-size: 70px; line-height: 1; }
 .stat .t { font-family: var(--font-display); font-weight: 800; font-size: 44px; margin-top: 18px; }
@@ -478,6 +472,95 @@ h2.title em { font-style: normal; color: var(--cyan); }
 .tool-link { position: absolute; left: 140px; top: 935px; font-size: 28px; color: var(--dim); text-decoration: none; }
 .tool-link u { color: var(--coral); text-decoration: none; border-bottom: 2px solid rgba(255,123,84,.5); }
 .tool-link:hover u { border-bottom-color: var(--coral); }
+
+/* ===========================================
+   PART 3: WHAT I DO
+   =========================================== */
+
+/* --- front end vs back end --- */
+.fb { position: absolute; left: 140px; right: 140px; top: 290px; height: 520px; display: flex; align-items: center; }
+.fb .zone { height: 500px; border: 2px dashed #3a4060; border-radius: 26px; padding: 26px 34px; display: flex; flex-direction: column; }
+.fb .zone .zone-label b { color: var(--text); }
+.fb .fe { width: 600px; }
+.fb .be { flex: 1; }
+.phone.mini { width: 300px; height: auto; flex: 1; margin: 22px auto 0; }
+.rack { margin-top: 22px; flex: 1; display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+.srv { display: flex; align-items: center; gap: 16px; background: var(--panel); border: 1px solid var(--line); border-left: 6px solid var(--cyan); border-radius: 12px; padding: 16px 22px; font-size: 22px; color: var(--dim); }
+.srv .led { width: 12px; height: 12px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: led 1.1s steps(1) infinite; }
+.srv .led:nth-of-type(2) { animation-delay: .35s; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+.srv .led:nth-of-type(3) { animation-delay: .7s; }
+.srv span:last-child { margin-left: auto; }
+@keyframes led { 50% { opacity: .25; } }
+.be .where { margin-top: 18px; text-align: center; font-size: 22px; color: var(--dim); }
+.fb .pipes { width: 280px; }
+.fb-caption { position: absolute; left: 0; right: 0; bottom: 140px; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 50px; z-index: 2; }
+.fb-caption .f { color: var(--coral); } .fb-caption .b { color: var(--cyan); }
+.fb-caption small { display: block; font-family: var(--font-mono); font-weight: 400; font-size: 22px; color: var(--dim); margin-top: 8px; }
+
+/* --- scale --- */
+.scale-row { display: flex; align-items: center; justify-content: space-between; margin-top: 60px; }
+.sc { text-align: center; width: 340px; }
+.sc .e { font-size: 70px; line-height: 1; }
+.sc .n { font-family: var(--font-display); font-weight: 800; font-size: 64px; margin-top: 10px; }
+.sc .d { font-size: 21px; color: var(--dim); }
+.sc.hot .n { color: var(--coral); text-shadow: 0 0 40px rgba(255,123,84,.5); }
+.sc-arrow { font-size: 44px; color: var(--dim); }
+.problems { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 60px; }
+.prob { background: var(--panel); border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: 20px; padding: 28px 30px; height: 250px; }
+.prob .e { font-size: 60px; line-height: 1; }
+.prob .t { font-family: var(--font-display); font-weight: 800; font-size: 38px; margin-top: 16px; }
+.prob .d { font-size: 22px; color: var(--dim); margin-top: 6px; }
+.prob .d b { font-size: 30px; }
+.prob sup { font-size: 16px; color: #7d84a3; }
+
+/* --- tap flow --- */
+.flow { position: absolute; left: 140px; right: 140px; top: 290px; height: 330px; }
+.flow .ask, .flow .ans { position: absolute; left: 0; right: 0; text-align: center; font-size: 26px; }
+.flow .ask { top: 0; color: var(--cyan); }
+.flow .ans { top: 286px; color: var(--green); font-weight: 800; }
+.flow .row { position: absolute; left: 0; right: 0; top: 56px; display: flex; align-items: center; }
+.fnode { width: 272px; height: 170px; flex: none; background: var(--panel); border: 2px solid var(--line); border-radius: 20px; text-align: center; padding-top: 22px; transition: border-color .4s, box-shadow .4s, transform .4s var(--ease); }
+.fnode .e { font-size: 58px; line-height: 1; }
+.fnode .t { font-family: var(--font-display); font-weight: 800; font-size: 28px; margin-top: 12px; white-space: nowrap; }
+.fnode .d { font-size: 18px; color: var(--dim); }
+.fnode.on { border-color: var(--cyan); box-shadow: 0 0 40px rgba(62,240,208,.3); transform: translateY(-6px); }
+.fnode.done { border-color: var(--green); box-shadow: 0 0 40px rgba(74,222,128,.35); }
+.fconn { flex: 1; height: 6px; background: #262b40; border-radius: 4px; position: relative; overflow: hidden; }
+.fconn::after { content: ""; position: absolute; inset: 0; background: var(--cyan); box-shadow: 0 0 14px var(--cyan); transform: scaleX(0); transform-origin: left; transition: transform .45s linear; }
+.fconn.on::after { transform: scaleX(1); }
+.flow .back { position: absolute; left: 136px; right: 136px; top: 256px; height: 6px; background: #262b40; border-radius: 4px; overflow: hidden; }
+.flow .back::after { content: ""; position: absolute; inset: 0; background: var(--green); box-shadow: 0 0 14px var(--green); transform: scaleX(0); transform-origin: right; transition: transform 1.2s ease-in-out; }
+.flow .back.on::after { transform: scaleX(1); }
+.tap-stats { position: absolute; left: 140px; right: 140px; top: 680px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.tstat { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 24px 32px; }
+.tstat .big { font-family: var(--font-display); font-weight: 800; font-size: 56px; line-height: 1.05; color: var(--yellow); }
+.tstat .small { font-size: 22px; color: var(--dim); margin-top: 6px; }
+.tstat sup { font-size: 18px; color: #7d84a3; }
+
+/* --- US map: taps flowing to the nearest data center --- */
+.usmap { position: absolute; left: 120px; top: 270px; width: 1060px; height: 655px; }
+.usmap svg { width: 100%; height: 100%; max-width: none; max-height: none; overflow: visible; }
+.usmap .route { fill: none; stroke: #3a4060; stroke-width: 1.2; opacity: 0; transition: opacity .8s ease; }
+.usmap .pkt { fill: none; stroke: var(--cyan); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: .07 1.3; stroke-dashoffset: .07; opacity: 0; filter: drop-shadow(0 0 4px var(--cyan)); }
+.usmap .tap { fill: var(--coral); opacity: 0; transition: opacity .5s ease; }
+.usmap .ring { fill: none; stroke: var(--coral); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.usmap .dc { fill: var(--green); filter: drop-shadow(0 0 8px var(--green)); }
+.usmap .here { fill: var(--yellow); font-family: var(--font-mono); font-size: 15px; font-weight: 800; opacity: 0; transition: opacity .6s ease; }
+.usmap.on .route { opacity: .9; }
+.usmap.on .tap, .usmap.on .here { opacity: 1; }
+.usmap.on .pkt { animation: flowpkt 2.6s linear infinite; animation-delay: var(--dl); }
+.usmap.on .ring { animation: tapring 2.6s ease-out infinite; animation-delay: var(--dl); }
+@keyframes flowpkt { 0% { stroke-dashoffset: .07; opacity: 1; } 55% { stroke-dashoffset: -1; opacity: 1; } 56%, 100% { stroke-dashoffset: -1; opacity: 0; } }
+@keyframes tapring { 0% { transform: scale(.6); opacity: 1; } 35%, 100% { transform: scale(3.2); opacity: 0; } }
+.map-side { position: absolute; left: 1240px; right: 140px; top: 330px; display: flex; flex-direction: column; gap: 24px; }
+.legend { display: flex; align-items: center; gap: 20px; font-size: 26px; }
+.legend .sw { width: 22px; height: 22px; flex: none; }
+.legend .sw.t { border-radius: 50%; background: var(--coral); box-shadow: 0 0 14px var(--coral); }
+.legend .sw.d { border-radius: 5px; background: var(--green); box-shadow: 0 0 14px var(--green); }
+.legend .sw.p { height: 6px; border-radius: 4px; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+.map-msg { margin-top: 26px; font-family: var(--font-display); font-weight: 800; font-size: 46px; line-height: 1.1; }
+.map-msg em { font-style: normal; color: var(--cyan); }
+.map-msg small { display: block; margin-top: 12px; font-family: var(--font-mono); font-weight: 400; font-size: 22px; color: var(--dim); }
 
 </style>
 </head>
@@ -527,9 +610,9 @@ h2.title em { font-style: normal; color: var(--cyan); }
     <div class="others">
       <span class="lbl pop" data-step="show" data-delay="700">Lots of tools out there:</span>
       <span class="tool-pill mine pop" data-step="show" data-delay="200"><b>Claude Code</b> Anthropic <i>← my pick</i></span>
-      <span class="tool-pill pop" data-step="show" data-delay="200"><b>GitHub Copilot</b> GitHub</span>
       <span class="tool-pill pop" data-step="show" data-delay="200"><b>Codex</b> OpenAI</span>
       <span class="tool-pill pop" data-step="show" data-delay="200"><b>Cursor</b> Anysphere</span>
+      <span class="tool-pill pop" data-step="show" data-delay="200"><b>GitHub Copilot</b> GitHub</span>
       <span class="tool-pill pop" data-step="show" data-delay="200"><b>Gemini CLI</b> Google</span>
     </div>
     <a class="tool-link pop" data-step="show" data-delay="400" href="https://claude.com/claude-code" target="_blank">✻ Try it: <u>claude.com/claude-code</u> ↗</a>
@@ -561,7 +644,6 @@ h2.title em { font-style: normal; color: var(--cyan); }
             <div class="tool pop" data-step="show" data-delay="250">🌐 search the web</div>
           </div>
         </div>
-        <div class="files pop" data-step="show" data-delay="250">📁 <b>hs-cs-talk/</b> index.html, …</div>
       </div>
       <div class="pipes">
         <div class="pipe out pop" data-step="show" data-delay="500"><span class="lbl">prompt + files →</span><span class="pkt"></span><span class="pkt"></span><span class="pkt"></span></div>
@@ -580,7 +662,6 @@ h2.title em { font-style: normal; color: var(--cyan); }
         </div>
       </div>
     </div>
-    <div class="wrapper-caption pop" data-step="show" data-delay="900">The <span class="b">model</span> never touches my files. <span class="h">Claude Code</span> does.</div>
   </section>
 
   <!-- =====================================================
@@ -692,7 +773,6 @@ h2.title em { font-style: normal; color: var(--cyan); }
       <div class="stage on reveal" style="--d:.4s"><span class="n">02</span>🗺️ Plan</div>
       <div class="stage reveal" style="--d:.5s"><span class="n">03</span>🔨 Build</div>
       <div class="stage reveal" style="--d:.6s"><span class="n">04</span>🔍 Review</div>
-      <div class="again reveal" style="--d:.7s">↻ then do it again</div>
     </div>
   </section>
 
@@ -773,7 +853,7 @@ h2.title em { font-style: normal; color: var(--cyan); }
 
       <!-- Illustration only: exact token splits vary by model/tokenizer -->
       <div class="tok-row" id="tokRow">
-        <span class="tok">Sar<span class="id">#5821</span></span><span class="tok">atoga<span class="id">#9014</span></span><span class="tok sp">Springs<span class="id">#3307</span></span><span class="tok sp">High<span class="id">#1288</span></span><span class="tok sp">School<span class="id">#4410</span></span><span class="tok sp">Computer<span class="id">#7362</span></span><span class="tok sp">Science<span class="id">#2954</span></span>
+        <span class="tok">Hello<span class="id">#9906</span></span><span class="tok">,<span class="id">#11</span></span><span class="tok"> Sar<span class="id">#5821</span></span><span class="tok">atoga<span class="id">#9014</span></span><span class="tok"> Springs<span class="id">#3307</span></span><span class="tok">!<span class="id">#0</span></span><span class="tok"> Go<span class="id">#2014</span></span><span class="tok"> Blue<span class="id">#8533</span></span><span class="tok"> Stre<span class="id">#6122</span></span><span class="tok">aks<span class="id">#4730</span></span><span class="tok">!<span class="id">#0</span></span>
       </div>
 
       <div class="tok-facts">
@@ -932,16 +1012,16 @@ h2.title em { font-style: normal; color: var(--cyan); }
         <path class="ln lose" data-step="show" data-delay="700" d="M820 270 C 820 295 320 270 320 300"/>
         <path class="ln win"  data-step="show" data-delay="0"    d="M820 270 C 820 295 1320 270 1320 300"/>
       </svg>
-      <!-- Photo: "Gates Hall - Cornell University 27" by Robert Gray (At-Hand Guides), CC BY 2.0
-           (https://creativecommons.org/licenses/by/2.0/),
-           https://commons.wikimedia.org/wiki/File:Gates_Hall_-_Cornell_University_27.jpg -->
+      <!-- Photo: "Cornell University War Memorial, McFaddin Hall and Lyon Hall 20240526" by 颐园居, CC BY-SA 4.0
+           (https://creativecommons.org/licenses/by-sa/4.0/),
+           https://commons.wikimedia.org/wiki/File:Cornell_University_War_Memorial,_McFaddin_Hall_and_Lyon_Hall_20240526.jpg -->
       <div class="box top photo reveal" style="--d:.2s">
         <div class="t">Cornell Engineering</div><div class="d">not sure what I wanted yet</div>
-        <a class="credit" href="https://commons.wikimedia.org/wiki/File:Gates_Hall_-_Cornell_University_27.jpg" target="_blank">Photo: Robert Gray / At-Hand Guides · CC BY 2.0</a>
       </div>
       <div class="box left reveal" style="--d:.4s" data-step="show" data-delay="0"><div class="e">🔌</div><div class="t">Hardware</div><div class="d">Electrical &amp; Computer Engineering</div></div>
       <div class="box right reveal" style="--d:.5s" data-step="show" data-delay="0"><div class="e">💻</div><div class="t">Software</div><div class="d">Computer Science</div></div>
     </div>
+    <div class="src">Photo: Cornell University War Memorial, McFaddin Hall and Lyon Hall, by 颐园居, <a href="https://commons.wikimedia.org/wiki/File:Cornell_University_War_Memorial,_McFaddin_Hall_and_Lyon_Hall_20240526.jpg" target="_blank">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a></div>
   </section>
 
   <!-- =====================================================
@@ -993,6 +1073,169 @@ h2.title em { font-style: normal; color: var(--cyan); }
   </section>
 
   <!-- =====================================================
+       PART 3 · PROMPT: WHAT I DO
+       ===================================================== -->
+  <section class="slide s-prompt" data-in="15000" data-out="2500">
+    <div class="wrap">
+      <div class="kicker reveal">// let's build the deck <b>· part 3</b></div>
+      <h2 class="title reveal" style="--d:.1s">Next prompt: <em>my job.</em></h2>
+    </div>
+    <div class="term reveal" style="--d:.25s">
+      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">claude — ~/Code/hs-cs-talk</span></div>
+      <div class="term-body">
+        <div class="muted" style="font-size:22px;margin-bottom:18px">… earlier: about me ✓ · my story ✓</div>
+        <div><span class="you">&gt; </span><span data-step="type" data-delay="800" data-speed="24" data-text="Part 3: what I do at Apple. Keep it high-level. I build the servers behind things like Apple Pay. Explain what that means and why scale makes it hard."></span></div>
+        <div class="pop muted" data-step="show" data-delay="500" style="margin-top:22px"><span class="spin">✻</span> Thinking…</div>
+        <div class="pop claude" data-step="show" data-delay="1300"><span class="bullet">⏺</span> Got it. First the <span class="hl-c">back end</span>, then <span class="hl-y">scale</span>.</div>
+        <div class="pop muted" data-step="show" data-delay="600"><span class="bullet hl-g">⏺</span> Write(index.html) <span class="hl-g">+2 slides</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       PART 3 · FRONT END vs BACK END
+       Notes: "Wallet on your phone is the front end. Behind it are servers in
+       data centers. That's the back end, and that's what I build. Same idea as
+       Claude Code talking to Anthropic's servers." (Keep it high-level.)
+       ===================================================== -->
+  <section class="slide s-backend" data-in="18000" data-out="5000">
+    <div class="wrap">
+      <div class="kicker reveal">// what I do <b>· the back end</b></div>
+      <h2 class="title reveal" style="--d:.1s">I build what you <em>never see.</em></h2>
+    </div>
+    <div class="fb">
+      <div class="zone fe reveal" style="--d:.2s">
+        <div class="zone-label">📱 <b>front end</b> · what you see</div>
+        <div class="phone mini">
+          <div class="wcard c1" data-step="show" data-delay="500"><span class="e">💳</span>Apple Pay</div>
+          <div class="wcard c2" data-step="show" data-delay="250"><span class="e">💵</span>Apple Cash</div>
+        </div>
+      </div>
+      <div class="pipes">
+        <div class="pipe out pop" data-step="show" data-delay="900"><span class="lbl">requests →</span><span class="pkt"></span><span class="pkt"></span><span class="pkt"></span></div>
+        <div class="pipe back pop" data-step="show" data-delay="600"><span class="lbl">← responses</span><span class="pkt"></span><span class="pkt"></span><span class="pkt"></span></div>
+      </div>
+      <div class="zone be reveal" style="--d:.35s">
+        <div class="zone-label">🗄️ <b>back end</b> · what I build</div>
+        <div class="rack">
+          <div class="srv pop" data-step="show" data-delay="0"><span class="led"></span><span class="led"></span><span class="led"></span><span>server</span></div>
+          <div class="srv pop" data-step="show" data-delay="150"><span class="led"></span><span class="led"></span><span class="led"></span><span>server</span></div>
+          <div class="srv pop" data-step="show" data-delay="150"><span class="led"></span><span class="led"></span><span class="led"></span><span>server</span></div>
+          <div class="srv pop" data-step="show" data-delay="150"><span class="led"></span><span class="led"></span><span class="led"></span><span>server</span></div>
+        </div>
+        <div class="where">in data centers around the world</div>
+      </div>
+    </div>
+    <div class="fb-caption pop" data-step="show" data-delay="900">The app is the <span class="f">front end.</span> I build the <span class="b">back end.</span><small>↺ same idea as slide 3: Claude Code ↔ Anthropic's servers</small></div>
+  </section>
+
+  <!-- =====================================================
+       PART 3 · SCALE
+       Notes: generic distributed-systems problems; nothing product-specific.
+       ===================================================== -->
+  <section class="slide s-scale" data-in="20000" data-out="5000">
+    <div class="wrap">
+      <div class="kicker reveal">// what I do <b>· scale</b></div>
+      <h2 class="title reveal" style="--d:.1s">One request is easy. <em>Billions</em> aren't.</h2>
+      <div class="scale-row">
+        <div class="sc pop" data-step="show" data-delay="500"><div class="e">🙂</div><div class="n">1</div><div class="d">request</div></div>
+        <div class="sc-arrow pop" data-step="show" data-delay="300">→</div>
+        <div class="sc pop" data-step="show" data-delay="100"><div class="e">🙂</div><div class="n">1,000</div><div class="d">requests</div></div>
+        <div class="sc-arrow pop" data-step="show" data-delay="300">→</div>
+        <div class="sc pop" data-step="show" data-delay="100"><div class="e">😬</div><div class="n">1,000,000</div><div class="d">requests</div></div>
+        <div class="sc-arrow pop" data-step="show" data-delay="300">→</div>
+        <div class="sc hot pop" data-step="show" data-delay="100"><div class="e">🔥</div><div class="n">billions</div><div class="d">new problems</div></div>
+      </div>
+      <div class="problems">
+        <div class="prob pop" style="--c:var(--red)" data-step="show" data-delay="900"><div class="e">💥</div><div class="t">Computers break</div><div class="d">with thousands, one is always down</div></div>
+        <div class="prob pop" style="--c:var(--cyan)" data-step="show" data-delay="300"><div class="e">🌍</div><div class="t">The world is big</div><div class="d"><b class="hl-c">0.13 s</b> for light to circle Earth once<sup>1</sup></div></div>
+        <div class="prob pop" style="--c:var(--yellow)" data-step="show" data-delay="300"><div class="e">🔁</div><div class="t">Never charge twice</div><div class="d">retrying has to be safe</div></div>
+        <div class="prob pop" style="--c:var(--pink)" data-step="show" data-delay="300"><div class="e">📈</div><div class="t">Traffic spikes</div><div class="d">everyone shops on the same days</div></div>
+      </div>
+    </div>
+    <div class="src">1. 40,075 km around the equator ÷ 299,792 km/s. Sources: NASA, <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank">Earth Fact Sheet</a> (equatorial radius 6,378.137 km) · NIST, <a href="https://physics.nist.gov/cgi-bin/cuu/Value?c" target="_blank">speed of light in vacuum</a></div>
+  </section>
+
+  <!-- =====================================================
+       PART 4 · PROMPT: THE TAP
+       ===================================================== -->
+  <section class="slide s-prompt" data-in="12000" data-out="2000">
+    <div class="wrap">
+      <div class="kicker reveal">// let's build the deck <b>· part 4</b></div>
+      <h2 class="title reveal" style="--d:.1s">Next prompt: <em>the tap.</em></h2>
+    </div>
+    <div class="term reveal" style="--d:.25s">
+      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">claude — ~/Code/hs-cs-talk</span></div>
+      <div class="term-body">
+        <div class="muted" style="font-size:22px;margin-bottom:18px">… earlier: about me ✓ · my story ✓ · my job ✓</div>
+        <div><span class="you">&gt; </span><span data-step="type" data-delay="800" data-speed="24" data-text="Part 4: what actually happens when you tap a card at a store? Show every step, keep it simple, and only use stats with real sources."></span></div>
+        <div class="pop muted" data-step="show" data-delay="500" style="margin-top:22px"><span class="spin">✻</span> Thinking…</div>
+        <div class="pop claude" data-step="show" data-delay="1300"><span class="bullet">⏺</span> Got it. The <span class="hl-p">tap</span>, step by step, then the <span class="hl-c">whole country</span> at once.</div>
+        <div class="pop muted" data-step="show" data-delay="600"><span class="bullet hl-g">⏺</span> Write(index.html) <span class="hl-g">+2 slides</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       PART 4 · WHAT HAPPENS WHEN YOU TAP (generic industry flow)
+       Notes: request goes out through the store's payment company (processor, working with an acquiring bank) and the card network to
+       your bank, which approves or declines; the answer comes back the same way.
+       Money actually moves later (settlement). ≈8,000/sec = 257.5B ÷ 31,536,000 s.
+       ===================================================== -->
+  <section class="slide s-tap" data-in="35000" data-out="10000">
+    <div class="wrap">
+      <div class="kicker reveal">// how payments work <b>· the tap</b></div>
+      <h2 class="title reveal" style="--d:.1s">What happens when you <em>tap?</em></h2>
+    </div>
+    <div class="flow">
+      <div class="ask pop" data-step="show" data-delay="700">→ "Can this card pay $4.50?"</div>
+      <div class="row">
+        <div class="fnode" data-step="show" data-delay="300"><div class="e">📱</div><div class="t">You tap</div><div class="d">phone or card</div></div>
+        <div class="fconn" data-step="show" data-delay="200"></div>
+        <div class="fnode" data-step="show" data-delay="450"><div class="e">🏪</div><div class="t">Terminal</div><div class="d">at the store</div></div>
+        <div class="fconn" data-step="show" data-delay="200"></div>
+        <div class="fnode" data-step="show" data-delay="450"><div class="e">💳</div><div class="t">Payment company</div></div>
+        <div class="fconn" data-step="show" data-delay="200"></div>
+        <div class="fnode" data-step="show" data-delay="450"><div class="e">🌐</div><div class="t">Card network</div><div class="d">e.g. Visa, Mastercard</div></div>
+        <div class="fconn" data-step="show" data-delay="200"></div>
+        <div class="fnode" data-step="show" data-delay="450"><div class="e">🏦</div><div class="t">Your bank</div><div class="d">the issuer</div></div>
+      </div>
+      <div class="back" data-step="show" data-delay="600"></div>
+      <div class="ans pop" data-step="show" data-delay="1200">← ✓ Approved</div>
+    </div>
+    <div class="tap-stats">
+      <div class="tstat pop" data-step="show" data-delay="700"><div class="big">A few seconds</div><div class="small">at most.<sup>1</sup> Usually much faster.</div></div>
+      <div class="tstat pop" data-step="show" data-delay="400"><div class="big">257.5 billion</div><div class="small">Visa transactions in one year<sup>2</sup></div></div>
+      <div class="tstat pop" data-step="show" data-delay="400"><div class="big">≈ 8,000</div><div class="small">every second, on average<sup>3</sup></div></div>
+    </div>
+    <div class="src">1. Stripe, <a href="https://stripe.com/resources/more/credit-card-payment-authorization-and-transaction-settlement-process" target="_blank">How card payment processing and settlement works</a> (“usually … within a few seconds”) · 2. Visa, <a href="https://s29.q4cdn.com/385744025/files/doc_downloads/2025/Visa-Fiscal-2025-Annual-Report.pdf" target="_blank">Fiscal 2025 Annual Report</a> (processed transactions, FY ended Sept 30, 2025) · 3. 257.5 billion ÷ seconds in a year</div>
+  </section>
+
+  <!-- =====================================================
+       PART 4 · MAP: taps all over the country, each going to the closest data center
+       Illustration only: data center spots are generic, not any company's real sites.
+       Map: "Blank US Map (states only)" by Heitordp, CC0, Wikimedia Commons (recolored).
+       ===================================================== -->
+  <section class="slide s-usmap" data-in="24000" data-out="7000">
+    <div class="wrap">
+      <div class="kicker reveal">// how payments work <b>· everywhere at once</b></div>
+      <h2 class="title reveal" style="--d:.1s">Taps come from <em>everywhere.</em></h2>
+    </div>
+    <div class="usmap reveal" style="--d:.2s" data-step="show" data-delay="700">
+      <svg viewBox="0 0 959 593" id="usmapSvg" aria-hidden="true">
+        <image href="assets/us-map.svg" x="0" y="0" width="959" height="593"/>
+      </svg>
+    </div>
+    <div class="map-side">
+      <div class="legend pop" data-step="show" data-delay="300"><span class="sw t"></span>someone taps</div>
+      <div class="legend pop" data-step="show" data-delay="250"><span class="sw p"></span>request travels</div>
+      <div class="legend pop" data-step="show" data-delay="250"><span class="sw d"></span>data center</div>
+      <div class="map-msg pop" data-step="show" data-delay="900">Go to the <em>closest</em> one.<small>closer = faster</small></div>
+    </div>
+    <div class="src">Illustration: data center spots are examples, not real sites. Map: Heitordp, <a href="https://commons.wikimedia.org/wiki/File:Blank_US_Map_(states_only).svg" target="_blank">Wikimedia Commons</a>, CC0.</div>
+  </section>
+
+  <!-- =====================================================
        BUILD HUD (simulated Claude Code status line)
        ===================================================== -->
   <div class="hud hidden" id="hud" aria-label="Simulated AI usage meter">
@@ -1011,7 +1254,7 @@ h2.title em { font-style: normal; color: var(--cyan); }
    CONFIG
    =========================================== */
 // Set the talk date here (e.g. 'December 12, 2026'). If null, today's date is shown.
-const TALK_DATE = null;
+const TALK_DATE = 'November 2026';
 
 // Per-million-token prices (USD), from https://platform.claude.com/docs/en/about-claude/pricing
 const PRICES = {
@@ -1216,6 +1459,36 @@ document.getElementById('talkDate').textContent = '📅 ' + dateStr;
     s.style.animationDelay = (-Math.random() * 38) + 's';
     box.appendChild(s);
   }
+})();
+
+
+/* ===========================================
+   US MAP: draw taps, routes to nearest data center, and moving packets
+   Coordinates are in the map's own 959x593 space.
+   =========================================== */
+(() => {
+  const svg = document.getElementById('usmapSvg');
+  if (!svg) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const DCS = [[105, 110], [62, 235], [420, 430], [700, 235], [790, 268]];   // OR, N. CA, TX, OH, VA (generic)
+  const TAPS = [
+    [95, 32], [96, 342], [188, 372], [212, 212], [322, 262], [520, 132], [602, 214], [512, 276],
+    [690, 386], [765, 552], [856, 200], [888, 150], [833, 147, 'Saratoga Springs'], [652, 334], [445, 505], [300, 140], [560, 420],
+  ];
+  const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+  const layers = ['route', 'pkt', 'ring', 'tap'].map(() => svg.appendChild(el('g', {})));
+  TAPS.forEach(([x, y, name], i) => {
+    const [dx, dy] = DCS.reduce((b, d) => Math.hypot(d[0] - x, d[1] - y) < Math.hypot(b[0] - x, b[1] - y) ? d : b);
+    const mx = (x + dx) / 2, my = (y + dy) / 2 - Math.max(18, Math.hypot(dx - x, dy - y) * .25);
+    const d = `M${x} ${y} Q${mx} ${my} ${dx} ${dy}`;
+    const delay = `${(i * 0.37) % 2.6}s`;
+    layers[0].appendChild(el('path', { class: 'route', d, pathLength: 1 }));
+    layers[1].appendChild(el('path', { class: 'pkt', d, pathLength: 1, style: `--dl:${delay}` }));
+    layers[2].appendChild(el('circle', { class: 'ring', cx: x, cy: y, r: 6, style: `--dl:${delay}` }));
+    layers[3].appendChild(el('circle', { class: 'tap', cx: x, cy: y, r: 5 }));
+    if (name) { const t = el('text', { class: 'here', x, y: y - 14, 'text-anchor': 'middle' }); t.textContent = name; layers[3].appendChild(t); }
+  });
+  DCS.forEach(([x, y]) => svg.appendChild(el('rect', { class: 'dc', x: x - 9, y: y - 9, width: 18, height: 18, rx: 4 })));
 })();
 
 // token slide uses a custom entry animation
