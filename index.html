@@ -183,6 +183,8 @@ h2.title em { font-style: normal; color: var(--cyan); }
    SLIDE: THE PROMPT
    =========================================== */
 .s-prompt .term { position: absolute; left: 140px; right: 140px; top: 300px; height: 590px; }
+.welcome .wmodel { color: var(--coral); font-weight: 800; font-size: 24px; }
+.model-tag { display: inline-block; margin-left: 28px; color: var(--yellow); font-size: 26px; }
 
 /* ===========================================
    SLIDE: CLAUDE CODE IS A WRAPPER AROUND A MODEL
@@ -270,20 +272,34 @@ h2.title em { font-style: normal; color: var(--cyan); }
 /* ===========================================
    SLIDE: PICKING A MODEL
    =========================================== */
-.models { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; margin-top: 64px; }
-.model { position: relative; background: var(--panel); border: 2px solid var(--line); border-radius: 24px; padding: 36px 40px 32px; transition: border-color .5s, box-shadow .5s, transform .5s var(--ease); }
-.model .emoji { font-size: 76px; line-height: 1; }
-.model .name { font-family: var(--font-display); font-weight: 800; font-size: 60px; margin-top: 22px; }
-.model .role { font-size: 27px; color: var(--dim); margin-top: 8px; }
+.models { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; margin-top: 64px; }
+.model { position: relative; background: var(--panel); border: 2px solid var(--line); border-radius: 24px; padding: 34px 28px 28px; transition: opacity .7s var(--ease) var(--d, 0s), transform .7s var(--ease) var(--d, 0s), border-color .6s, box-shadow .6s; }
+.model .emoji { font-size: 64px; line-height: 1; }
+.model .name { font-family: var(--font-display); font-weight: 800; font-size: 52px; margin-top: 18px; }
+.model .role { font-size: 22px; color: var(--dim); margin-top: 8px; }
 .model .meters { margin-top: 24px; display: flex; flex-direction: column; gap: 16px; font-size: 21px; color: var(--dim); }
 .model .bar { height: 14px; background: #1d2236; border-radius: 8px; overflow: hidden; margin-top: 8px; }
 .model .bar i { display: block; height: 100%; width: 0; border-radius: 8px; transition: width 1.2s var(--ease) .4s; }
 .slide.visible .model .bar i { width: var(--w); }
 .model .bar.smart i { background: var(--pink); }
 .model .bar.fast i { background: var(--cyan); }
-.model .price { margin-top: 20px; font-size: 22px; color: var(--green); }
-.model.pick { border-color: var(--coral); box-shadow: 0 0 60px rgba(255,123,84,.25); transform: translateY(-12px); }
-.model .badge { position: absolute; top: -22px; right: 30px; background: var(--coral); color: #0a0c14; font-weight: 800; font-size: 20px; padding: 6px 16px; border-radius: 30px; }
+.model .price { margin-top: 24px; font-family: var(--font-display); font-weight: 800; font-size: 48px; letter-spacing: .06em; line-height: 1; }
+.model .price b { color: var(--green); }
+.model .price i { font-style: normal; color: #2a2f45; }
+/* badges hidden until the card's timeline step fires (.on) */
+.model .badge { position: absolute; top: -22px; right: 30px; background: var(--coral); color: #0a0c14; font-weight: 800; font-size: 20px; padding: 6px 16px; border-radius: 30px;
+  opacity: 0; transform: scale(.5); transition: opacity .4s ease, transform .5s cubic-bezier(.34,1.56,.64,1); }
+.model.on .badge { opacity: 1; transform: none; }
+/* step 1: Opus lights up for planning */
+.model.pick.on { border-color: var(--coral); box-shadow: 0 0 60px rgba(255,123,84,.3); }
+/* step 2: Mythos grays out (real model, not open to the public) */
+.model.locked::after { content: ""; position: absolute; inset: 0; border-radius: 22px; pointer-events: none; opacity: 0; transition: opacity .8s ease;
+  background: repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 14px, transparent 14px 28px); }
+.model.locked > :not(.badge) { transition: opacity .8s ease, filter .8s ease; }
+.model.locked.on { border-style: dashed; border-color: #4a5070; }
+.model.locked.on::after { opacity: 1; }
+.model.locked.on > :not(.badge) { opacity: .35; filter: grayscale(1); }
+.model .badge.lock { left: 0; right: 0; width: max-content; margin: 0 auto; background: #2a2f45; color: var(--text); border: 1px solid #4a5070; }
 .analogy { margin-top: 36px; font-size: 32px; color: var(--dim); text-align: center; }
 .analogy b { color: var(--text); }
 
@@ -345,27 +361,24 @@ h2.title em { font-style: normal; color: var(--cyan); }
 /* ===========================================
    SLIDE: WHY HTML?
    =========================================== */
-.html-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; margin-top: 60px; }
+.html-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; margin-top: 44px; }
 .code { font-size: 28px; line-height: 1.6; font-variant-ligatures: none; }
 .code .tag { color: var(--pink); } .code .attr { color: var(--yellow); } .code .str { color: var(--green); } .code .cm { color: #5d6380; }
-.reasons { display: flex; flex-direction: column; gap: 24px; }
+.reasons { display: flex; flex-direction: column; gap: 16px; }
 .reason { display: flex; align-items: center; gap: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 28px; }
 .reason .ico { font-size: 52px; width: 70px; text-align: center; }
 .reason .t { font-family: var(--font-display); font-size: 40px; font-weight: 700; }
 .reason .d { font-size: 22px; color: var(--dim); }
-.mindblown { position: absolute; left: 0; right: 0; bottom: 140px; text-align: center; font-family: var(--font-display); font-size: 56px; font-weight: 800; z-index: 2; }
+.mindblown { position: absolute; left: 0; right: 0; bottom: 142px; line-height: 1.1; text-align: center; font-family: var(--font-display); font-size: 56px; font-weight: 800; z-index: 2; }
 .mindblown span { color: var(--cyan); }
+.mindblown .site-link { display: block; margin-top: 8px; font-family: var(--font-mono); font-weight: 400; font-size: 26px; color: var(--dim); text-decoration: none; }
+.mindblown .site-link u { color: var(--coral); text-decoration: none; border-bottom: 2px solid rgba(255,123,84,.5); }
+.mindblown .site-link:hover u { border-bottom-color: var(--coral); }
 
 /* ===========================================
    PART 2: MY STORY
    =========================================== */
 
-/* --- callback: mini terminal pop-in (top-right) showing the prompt behind a slide --- */
-.callback { position: absolute; top: 96px; right: 140px; width: 600px; z-index: 6; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.5); font-size: 21px; }
-.callback .cb-bar { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
-.callback .cb-bar .dot { width: 11px; height: 11px; }
-.callback .cb-body { padding: 14px 20px; line-height: 1.5; }
-.callback .cb-model { display: inline-block; margin-top: 8px; font-size: 18px; color: var(--yellow); border: 1px solid var(--yellow); border-radius: 8px; padding: 2px 10px; }
 
 /* --- timeline --- */
 .map { position: absolute; left: 140px; top: 300px; width: 1640px; height: 560px; }
@@ -414,7 +427,7 @@ h2.title em { font-style: normal; color: var(--cyan); }
 .fork .box .e { font-size: 50px; line-height: 1; }
 .fork .box .t { font-family: var(--font-display); font-weight: 800; font-size: 38px; margin-top: 8px; }
 .fork .box .d { font-size: 21px; color: var(--dim); margin-top: 2px; }
-.fork .top { left: 420px; top: -20px; width: 800px; border-color: var(--coral); }
+.fork .top { left: 500px; top: 96px; width: 640px; border-color: var(--coral); }
 .fork .top.photo { height: 290px; padding: 0 30px 24px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;
   background: linear-gradient(180deg, rgba(10,12,20,0) 30%, rgba(10,12,20,.92) 100%), url("assets/cornell-war-memorial.jpg") 50% 45% / cover no-repeat; }
 .fork .top.photo .t { margin-top: 0; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
@@ -424,6 +437,36 @@ h2.title em { font-style: normal; color: var(--cyan); }
 .fork .left.on { opacity: .35; transform: scale(.95); }
 .fork .right.on { border-color: var(--cyan); box-shadow: 0 0 60px rgba(62,240,208,.3); transform: scale(1.04); }
 .fork .trigger { position: absolute; left: 0; right: 0; width: max-content; margin: 0 auto; top: 360px; z-index: 3; background: var(--yellow); color: #0a0c14; font-weight: 800; font-size: 24px; padding: 10px 22px; border-radius: 30px; white-space: nowrap; }
+
+/* --- Cornell Engineering intro --- */
+.cu-photo { position: absolute; left: 140px; top: 300px; width: 760px; height: 560px; border-radius: 24px; border: 2px solid var(--coral);
+  background: url("assets/cornell-war-memorial.jpg") 50% 45% / cover no-repeat; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.cu-side { position: absolute; left: 980px; right: 140px; top: 300px; display: flex; flex-direction: column; gap: 44px; }
+.cu-head { font-family: var(--font-display); font-weight: 800; font-size: 60px; line-height: 1.08; }
+.cu-head em { font-style: normal; color: var(--cyan); }
+.cu-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cu-tile { background: var(--panel); border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: 18px; padding: 22px 20px; font-family: var(--font-display); font-weight: 800; font-size: 30px; }
+.cu-tile .e { display: block; font-size: 52px; line-height: 1; margin-bottom: 12px; }
+.cu-time { font-size: 28px; color: var(--dim); }
+.cu-time b { color: var(--text); }
+.cu-time .arr { color: var(--coral); }
+.cu-time em { font-style: normal; color: var(--yellow); font-weight: 800; }
+
+/* --- CS at Cornell is math-heavy --- */
+.cm-sub { margin-top: 20px; font-size: 28px; color: var(--dim); }
+.cm-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 40px; }
+.cm-card { position: relative; height: 290px; background: var(--panel); border: 2px solid var(--line); border-radius: 22px; padding: 30px 28px;
+  transition: opacity .7s var(--ease) var(--d, 0s), transform .7s var(--ease) var(--d, 0s), border-color .5s, box-shadow .5s; }
+.cm-card .e { font-size: 60px; line-height: 1; }
+.cm-card .t { font-family: var(--font-display); font-weight: 800; font-size: 36px; line-height: 1.1; margin-top: 20px; }
+.cm-card .d { font-size: 20px; color: var(--dim); margin-top: 10px; }
+.cm-card .tag { position: absolute; top: -18px; right: 24px; background: var(--yellow); color: #0a0c14; font-weight: 800; font-size: 19px; letter-spacing: .1em; text-transform: uppercase; padding: 5px 14px; border-radius: 30px;
+  opacity: 0; transform: scale(.5); transition: opacity .4s ease, transform .5s cubic-bezier(.34,1.56,.64,1); }
+.cm-card.math.on { border-color: var(--yellow); box-shadow: 0 0 50px rgba(255,209,102,.22); }
+.cm-card.math.on .tag { opacity: 1; transform: none; }
+.cm-stat { margin-top: 50px; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 64px; }
+.cm-stat b { color: var(--yellow); }
+.cm-stat small { display: block; margin-top: 10px; font-family: var(--font-mono); font-weight: 400; font-size: 28px; color: var(--dim); }
 
 /* --- Broadway Technology --- */
 .s-broadway .wrap { display: flex; flex-direction: column; }
@@ -469,6 +512,16 @@ h2.title em { font-style: normal; color: var(--cyan); }
 .tool-pill.mine { border: 2px solid var(--coral); box-shadow: 0 0 30px rgba(255,123,84,.25); }
 .tool-pill.mine i { font-style: normal; color: var(--coral); }
 
+.slide.visible .others .tool-pill.dim { opacity: .35; }
+
+/* --- the menu of tools (slide before "my pick") --- */
+.tool-menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px; margin-top: 90px; }
+.tcard { width: 500px; background: var(--panel); border: 2px solid var(--line); border-radius: 24px; padding: 38px 40px; text-align: center; }
+.tcard .t { font-family: var(--font-display); font-weight: 800; font-size: 58px; line-height: 1.05; }
+.tcard .d { font-size: 26px; color: var(--dim); margin-top: 10px; }
+.tool-q { margin-top: 70px; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 50px; }
+.tool-q span { color: var(--coral); }
+
 .tool-link { position: absolute; left: 140px; top: 935px; font-size: 28px; color: var(--dim); text-decoration: none; }
 .tool-link u { color: var(--coral); text-decoration: none; border-bottom: 2px solid rgba(255,123,84,.5); }
 .tool-link:hover u { border-bottom-color: var(--coral); }
@@ -512,6 +565,20 @@ h2.title em { font-style: normal; color: var(--cyan); }
 .prob .d { font-size: 22px; color: var(--dim); margin-top: 6px; }
 .prob .d b { font-size: 30px; }
 .prob sup { font-size: 16px; color: #7d84a3; }
+
+/* --- how I use AI at work --- */
+.ai-sub { margin-top: 14px; font-size: 30px; color: var(--dim); }
+.ai-term { position: absolute; left: 140px; width: 900px; top: 340px; height: 240px; }
+.ai-term .term-body { font-size: 29px; line-height: 1.55; }
+.ai-loop { position: absolute; left: 140px; width: 900px; top: 612px; display: flex; align-items: center; gap: 12px; }
+.ai-step { flex: 1; text-align: center; background: var(--panel); border: 2px solid var(--line); border-radius: 16px; padding: 16px 8px; font-family: var(--font-display); font-weight: 800; font-size: 27px; }
+.ai-step .e { display: block; font-size: 40px; line-height: 1; margin-bottom: 8px; }
+.ai-arr { color: var(--dim); font-size: 30px; }
+.ai-side { position: absolute; left: 1100px; right: 140px; top: 340px; height: 388px; display: flex; flex-direction: column; justify-content: center; }
+.pe { border: 3px solid var(--yellow); border-radius: 22px; padding: 26px 30px; background: rgba(255,209,102,.07); box-shadow: 0 0 70px rgba(255,209,102,.18); }
+.pe .t { font-family: var(--font-display); font-weight: 800; font-size: 58px; line-height: 1; color: var(--yellow); text-shadow: 0 0 40px rgba(255,209,102,.4); }
+.pe .eq { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 27px; }
+.pe .eq span { color: var(--dim); }
 
 /* --- tap flow --- */
 .flow { position: absolute; left: 140px; right: 140px; top: 290px; height: 330px; }
@@ -590,10 +657,28 @@ h2.title em { font-style: normal; color: var(--cyan); }
        Notes: "Before any prompt, you need a tool. Mine is Claude Code, an AI
        coding assistant made by Anthropic that runs in the terminal on my computer."
        ===================================================== -->
-  <section class="slide s-tool" data-hud="off">
+  <section class="slide s-tools" data-hud="off">
     <div class="wrap">
       <div class="kicker reveal">// let's build the deck <b>· step 1</b></div>
       <h2 class="title reveal" style="--d:.1s">It starts with a <em>tool.</em></h2>
+      <div class="tool-menu">
+        <div class="tcard pop" data-step="show" data-delay="600"><div class="t">Claude Code</div><div class="d">Anthropic</div></div>
+        <div class="tcard pop" data-step="show" data-delay="250"><div class="t">Codex</div><div class="d">OpenAI</div></div>
+        <div class="tcard pop" data-step="show" data-delay="250"><div class="t">Cursor</div><div class="d">Anysphere</div></div>
+        <div class="tcard pop" data-step="show" data-delay="250"><div class="t">GitHub Copilot</div><div class="d">GitHub</div></div>
+        <div class="tcard pop" data-step="show" data-delay="250"><div class="t">Gemini CLI</div><div class="d">Google</div></div>
+      </div>
+      <div class="tool-q pop" data-step="show" data-delay="900">Lots of AI coding assistants. <span>Pick one.</span></div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       SLIDE: MY PICK: CLAUDE CODE
+       ===================================================== -->
+  <section class="slide s-tool" data-hud="off">
+    <div class="wrap">
+      <div class="kicker reveal">// let's build the deck <b>· step 1 · my pick</b></div>
+      <h2 class="title reveal" style="--d:.1s">My pick: <em>Claude Code.</em></h2>
     </div>
     <div class="term reveal" style="--d:.25s">
       <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">Terminal — ~/Code/hs-cs-talk</span></div>
@@ -608,12 +693,11 @@ h2.title em { font-style: normal; color: var(--cyan); }
       <div class="tfact pop" data-step="show" data-delay="300"><span class="ico">💬</span><div><div class="t">I talk, it builds</div><div class="d">plain English in, code out</div></div></div>
     </div>
     <div class="others">
-      <span class="lbl pop" data-step="show" data-delay="700">Lots of tools out there:</span>
-      <span class="tool-pill mine pop" data-step="show" data-delay="200"><b>Claude Code</b> Anthropic <i>← my pick</i></span>
-      <span class="tool-pill pop" data-step="show" data-delay="200"><b>Codex</b> OpenAI</span>
-      <span class="tool-pill pop" data-step="show" data-delay="200"><b>Cursor</b> Anysphere</span>
-      <span class="tool-pill pop" data-step="show" data-delay="200"><b>GitHub Copilot</b> GitHub</span>
-      <span class="tool-pill pop" data-step="show" data-delay="200"><b>Gemini CLI</b> Google</span>
+      <span class="tool-pill mine reveal" style="--d:.3s"><b>Claude Code</b> Anthropic <i>← my pick</i></span>
+      <span class="tool-pill dim reveal" style="--d:.3s"><b>Codex</b> OpenAI</span>
+      <span class="tool-pill dim reveal" style="--d:.3s"><b>Cursor</b> Anysphere</span>
+      <span class="tool-pill dim reveal" style="--d:.3s"><b>GitHub Copilot</b> GitHub</span>
+      <span class="tool-pill dim reveal" style="--d:.3s"><b>Gemini CLI</b> Google</span>
     </div>
     <a class="tool-link pop" data-step="show" data-delay="400" href="https://claude.com/claude-code" target="_blank">✻ Try it: <u>claude.com/claude-code</u> ↗</a>
   </section>
@@ -672,26 +756,37 @@ h2.title em { font-style: normal; color: var(--cyan); }
       <div class="kicker reveal">// let's build the deck <b>· step 2</b></div>
       <h2 class="title reveal" style="--d:.1s">Pick the right <em>model.</em></h2>
       <div class="models">
-        <div class="model pick reveal" style="--d:.2s">
-          <span class="badge">planning</span>
-          <div class="emoji">🧠</div><div class="name">Opus</div><div class="role">The deep thinker</div>
-          <div class="meters"><div>smarts<div class="bar smart"><i style="--w:96%"></i></div></div><div>speed<div class="bar fast"><i style="--w:45%"></i></div></div></div>
-          <div class="price">$20 / million tokens out</div>
+        <div class="model reveal" style="--d:.2s">
+          <div class="emoji">⚡</div><div class="name">Haiku</div><div class="role">Speedy helper</div>
+          <div class="meters"><div>smarts<div class="bar smart"><i style="--w:58%"></i></div></div><div>speed<div class="bar fast"><i style="--w:96%"></i></div></div></div>
+          <div class="price" aria-label="cost 1 of 4"><b>$</b><i>$$$</i></div>
         </div>
-        <div class="model reveal" style="--d:.35s">
-          <div class="emoji">🛠️</div><div class="name">Sonnet</div><div class="role">The everyday builder</div>
+        <div class="model reveal" style="--d:.3s">
+          <div class="emoji">🛠️</div><div class="name">Sonnet</div><div class="role">Everyday builder</div>
           <div class="meters"><div>smarts<div class="bar smart"><i style="--w:80%"></i></div></div><div>speed<div class="bar fast"><i style="--w:70%"></i></div></div></div>
-          <div class="price">$10 / million tokens out</div>
+          <div class="price" aria-label="cost 2 of 4"><b>$$</b><i>$$</i></div>
+        </div>
+        <div class="model pick reveal" style="--d:.4s" data-step="show" data-delay="1800">
+          <span class="badge">planning</span>
+          <div class="emoji">🧠</div><div class="name">Opus</div><div class="role">Deep thinker</div>
+          <div class="meters"><div>smarts<div class="bar smart"><i style="--w:92%"></i></div></div><div>speed<div class="bar fast"><i style="--w:50%"></i></div></div></div>
+          <div class="price" aria-label="cost 3 of 4"><b>$$$</b><i>$</i></div>
         </div>
         <div class="model reveal" style="--d:.5s">
-          <div class="emoji">⚡</div><div class="name">Haiku</div><div class="role">The speedy helper</div>
-          <div class="meters"><div>smarts<div class="bar smart"><i style="--w:58%"></i></div></div><div>speed<div class="bar fast"><i style="--w:96%"></i></div></div></div>
-          <div class="price">$0.50 / million tokens out</div>
+          <div class="emoji">🚀</div><div class="name">Fable</div><div class="role">Heavyweight</div>
+          <div class="meters"><div>smarts<div class="bar smart"><i style="--w:98%"></i></div></div><div>speed<div class="bar fast"><i style="--w:35%"></i></div></div></div>
+          <div class="price" aria-label="cost 4 of 4"><b>$$$$</b><i></i></div>
+        </div>
+        <div class="model locked reveal" style="--d:.6s" data-step="show" data-delay="1600">
+          <span class="badge lock">🔒 limited access</span>
+          <div class="emoji">🔮</div><div class="name">Mythos</div><div class="role">Invite only</div>
+          <div class="meters"><div>smarts<div class="bar smart"><i style="--w:99%"></i></div></div><div>speed<div class="bar fast"><i style="--w:35%"></i></div></div></div>
+          <div class="price" aria-label="cost 4 of 4"><b>$$$$</b><i></i></div>
         </div>
       </div>
-      <div class="analogy reveal" style="--d:.8s">Like picking a tool: <b>big job → big tool. Quick fix → fast tool.</b></div>
+      <div class="analogy reveal" style="--d:.8s">Like picking a tool: <b>quick fix → fast tool. Big job → big tool.</b></div>
     </div>
-    <div class="src">Prices: Anthropic, <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank">platform.claude.com/docs/en/about-claude/pricing</a> (Claude Opus 5.5, Sonnet 5.5, Haiku 5.5). Smarts/speed bars are a rough illustration, not benchmarks.</div>
+    <div class="src">Cost ($ = cheapest, $$$$ = priciest) based on Anthropic, <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank">platform.claude.com/docs/en/about-claude/pricing</a> (Claude Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.2, Mythos 5.2). Mythos is “limited availability”: only for organizations verified through Anthropic’s programs. Smarts/speed bars are a rough illustration, not benchmarks.</div>
   </section>
 
   <!-- =====================================================
@@ -706,8 +801,8 @@ h2.title em { font-style: normal; color: var(--cyan); }
     <div class="term reveal" style="--d:.25s">
       <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">claude — ~/Code/hs-cs-talk</span></div>
       <div class="term-body">
-        <div class="welcome"><span class="star">✻</span> Welcome to Claude Code<br><span class="cwd">cwd: ~/Code/hs-cs-talk</span></div>
-        <div><span class="you">&gt; </span><span data-step="type" data-delay="900" data-speed="28" data-text="I'm visiting a high school CS class. Help me build a fun, visual slide deck about how I became a software engineer. Make it a website, not a PowerPoint. Fewer words, more animations."></span></div>
+        <div class="welcome"><span class="star">✻</span> Welcome to Claude Code<br><span class="wmodel">🧠 Opus 5.5</span> <span class="cwd">· cwd: ~/Code/hs-cs-talk</span></div><span class="model-tag pop" data-step="show" data-delay="600">← the deep thinker</span>
+        <div><span class="you">&gt; </span><span data-step="type" data-delay="700" data-speed="28" data-text="I'm visiting a high school CS class. Help me build a fun, visual slide deck about how I became a software engineer. Make it a website, not a PowerPoint. Fewer words, more animations."></span></div>
         <div class="pop muted" data-step="show" data-delay="500" style="margin-top:22px"><span class="spin">✻</span> Thinking…</div>
         <div class="pop claude" data-step="show" data-delay="1400"><span class="bullet">⏺</span> Fun idea! Before I build anything, let's make a <span class="hl-c">plan</span>.</div>
       </div>
@@ -794,7 +889,7 @@ h2.title em { font-style: normal; color: var(--cyan); }
             <li>I grew up in Saratoga Springs and attended Saratoga Springs High School where I took Introduction to Computer Science and then AP Computer Science, which was taught in the Java programming language.</li>
             <li>During high school I had a software engineering internship at a company called Valogix, after which I attended Cornell University's College of Engineering and minored in Operations Research.</li>
             <li>After graduating I worked at a startup called Broadway Technology writing trading platforms in C++ before joining Apple in 2020.</li>
-            <li>In my free time I enjoy traveling, eating at restaurants, watching the New York Yankees, and playing tennis.</li>
+            <li>In my free time I enjoy traveling, eating at restaurants, watching the New York Yankees, and scuba diving.</li>
           </ul>
           <div class="foot">Slide 2 of 47</div>
         </div>
@@ -832,11 +927,11 @@ h2.title em { font-style: normal; color: var(--cyan); }
         </div>
         <div class="tiles">
           <div class="tile pop" style="--c:var(--coral)" data-step="show" data-delay="500"><div class="e">💻</div><div class="t">Software engineer</div><div class="d">at Apple</div></div>
-          <div class="tile pop" style="--c:var(--cyan)" data-step="show" data-delay="200"><div class="e">🏠</div><div class="t">Saratoga Springs</div><div class="d">home again after 8 years in NYC</div></div>
-          <div class="tile pop" style="--c:var(--pink)" data-step="show" data-delay="200"><div class="e">⚾</div><div class="t">Yankees fan</div><div class="d">always</div></div>
+          <div class="tile pop" style="--c:var(--cyan)" data-step="show" data-delay="200"><div class="e">🏠</div><div class="t">Saratoga Springs</div><div class="d">raised here</div></div>
+          <div class="tile pop" style="--c:var(--pink)" data-step="show" data-delay="200"><div class="e">⚾</div><div class="t">Yankees</div><div class="d">always</div></div>
           <div class="tile pop" style="--c:var(--yellow)" data-step="show" data-delay="200"><div class="e">✈️</div><div class="t">Traveling</div><div class="d">new places, every chance I get</div></div>
           <div class="tile pop" style="--c:var(--green)" data-step="show" data-delay="200"><div class="e">🍜</div><div class="t">Cool restaurants</div><div class="d">always hunting for the next one</div></div>
-          <div class="tile pop" style="--c:var(--coral)" data-step="show" data-delay="200"><div class="e">🎾</div><div class="t">Tennis</div><div class="d">play as much as I can</div></div>
+          <div class="tile pop" style="--c:var(--coral)" data-step="show" data-delay="200"><div class="e">🤿</div><div class="t">Scuba diving</div><div class="d">exploring underwater</div></div>
         </div>
       </div>
     </div>
@@ -900,7 +995,7 @@ h2.title em { font-style: normal; color: var(--cyan); }
         </div>
       </div>
     </div>
-    <div class="mindblown pop" data-step="show" data-delay="900">You're looking at a <span>website</span> right now. 🤯</div>
+    <div class="mindblown pop" data-step="show" data-delay="900">You're looking at a <span>website</span> right now. 🤯<a class="site-link" href="https://jae226.github.io/sshs-career-chat/" target="_blank">🔗 <u>jae226.github.io/sshs-career-chat</u> ↗</a></div>
   </section>
 
   <!-- =====================================================
@@ -999,11 +1094,37 @@ h2.title em { font-style: normal; color: var(--cyan); }
   </section>
 
   <!-- =====================================================
-       PART 2 · STOP 3: CORNELL (hardware vs software)
+       PART 2 · STOP 3a: CORNELL ENGINEERING (you start undeclared)
+       Sources: Duffield "Exploring Majors" (first-years enter unaffiliated/undeclared)
+       and the Cornell catalog (Common Curriculum for most of the first two years).
        ===================================================== -->
-  <section class="slide s-cornell" data-in="26000" data-out="7000">
+  <section class="slide s-cu" data-in="14000" data-out="4000">
     <div class="wrap">
       <div class="kicker reveal">// my story <b>· stop 3</b></div>
+      <h2 class="title reveal" style="--d:.1s">Cornell <em>Engineering.</em></h2>
+    </div>
+    <!-- Photo: "Cornell University War Memorial, McFaddin Hall and Lyon Hall 20240526" by 颐园居, CC BY-SA 4.0
+         (https://creativecommons.org/licenses/by-sa/4.0/),
+         https://commons.wikimedia.org/wiki/File:Cornell_University_War_Memorial,_McFaddin_Hall_and_Lyon_Hall_20240526.jpg -->
+    <div class="cu-photo reveal" style="--d:.2s"></div>
+    <div class="cu-side">
+      <div class="cu-head pop" data-step="show" data-delay="600">You come in as an <em>engineer.</em><br>Not a major.</div>
+      <div class="cu-tiles">
+        <div class="cu-tile pop" style="--c:var(--cyan)" data-step="show" data-delay="700"><span class="e">📐</span>Math</div>
+        <div class="cu-tile pop" style="--c:var(--pink)" data-step="show" data-delay="250"><span class="e">⚛️</span>Physics &amp; chem</div>
+        <div class="cu-tile pop" style="--c:var(--yellow)" data-step="show" data-delay="250"><span class="e">💻</span>Programming</div>
+      </div>
+      <div class="cu-time pop" data-step="show" data-delay="800"><b>Years 1–2:</b> try everything <span class="arr">→</span> <em>pick a major</em></div>
+    </div>
+    <div class="src">Cornell Duffield Engineering, <a href="https://www.duffield.cornell.edu/advising/choose-your-academic-pathway/" target="_blank">Exploring Majors</a> (“all first-year students enter as unaffiliated (undeclared) students”) · Cornell catalog, <a href="https://catalog.cornell.edu/programs/computer-science-bs/" target="_blank">Common Curriculum</a> · Photo: 颐园居, <a href="https://commons.wikimedia.org/wiki/File:Cornell_University_War_Memorial,_McFaddin_Hall_and_Lyon_Hall_20240526.jpg" target="_blank">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a></div>
+  </section>
+
+  <!-- =====================================================
+       PART 2 · STOP 3b: CORNELL (hardware vs software)
+       ===================================================== -->
+  <section class="slide s-cornell" data-in="12000" data-out="3000">
+    <div class="wrap">
+      <div class="kicker reveal">// my story <b>· stop 3 · pick a major</b></div>
       <h2 class="title reveal" style="--d:.1s">Hardware or <em>software?</em></h2>
     </div>
     <div class="fork">
@@ -1012,26 +1133,38 @@ h2.title em { font-style: normal; color: var(--cyan); }
         <path class="ln lose" data-step="show" data-delay="700" d="M820 270 C 820 295 320 270 320 300"/>
         <path class="ln win"  data-step="show" data-delay="0"    d="M820 270 C 820 295 1320 270 1320 300"/>
       </svg>
-      <!-- Photo: "Cornell University War Memorial, McFaddin Hall and Lyon Hall 20240526" by 颐园居, CC BY-SA 4.0
-           (https://creativecommons.org/licenses/by-sa/4.0/),
-           https://commons.wikimedia.org/wiki/File:Cornell_University_War_Memorial,_McFaddin_Hall_and_Lyon_Hall_20240526.jpg -->
-      <div class="box top photo reveal" style="--d:.2s">
-        <div class="t">Cornell Engineering</div><div class="d">not sure what I wanted yet</div>
-      </div>
+      <div class="box top reveal" style="--d:.2s"><div class="e">🎓</div><div class="t">Time to pick a major</div><div class="d">not sure what I wanted yet</div></div>
       <div class="box left reveal" style="--d:.4s" data-step="show" data-delay="0"><div class="e">🔌</div><div class="t">Hardware</div><div class="d">Electrical &amp; Computer Engineering</div></div>
       <div class="box right reveal" style="--d:.5s" data-step="show" data-delay="0"><div class="e">💻</div><div class="t">Software</div><div class="d">Computer Science</div></div>
     </div>
-    <div class="src">Photo: Cornell University War Memorial, McFaddin Hall and Lyon Hall, by 颐园居, <a href="https://commons.wikimedia.org/wiki/File:Cornell_University_War_Memorial,_McFaddin_Hall_and_Lyon_Hall_20240526.jpg" target="_blank">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a></div>
+  </section>
+
+  <!-- =====================================================
+       PART 2 · STOP 3c: CS AT CORNELL IS MATH-HEAVY
+       Source: Cornell catalog, Computer Science (BS), affiliation criteria:
+       avg GPA in CS 2110/2112 + CS 2800/2802, and avg GPA in MATH 1120/1920 + MATH 2940.
+       "3 of 4" is our own count of those four courses.
+       ===================================================== -->
+  <section class="slide s-cumath" data-in="10000" data-out="3000">
+    <div class="wrap">
+      <div class="kicker reveal">// my story <b>· stop 3 · the math</b></div>
+      <h2 class="title reveal" style="--d:.1s">CS is secretly a <em>math</em> major.</h2>
+      <div class="cm-sub reveal" style="--d:.2s">The 4 classes that decide if you get into CS at Cornell:</div>
+      <div class="cm-cards">
+        <div class="cm-card math reveal" style="--d:.3s" data-step="show" data-delay="1300"><span class="tag">math</span><div class="e">📈</div><div class="t">Multivariable Calculus</div><div class="d">MATH 1920</div></div>
+        <div class="cm-card math reveal" style="--d:.4s" data-step="show" data-delay="350"><span class="tag">math</span><div class="e">🧮</div><div class="t">Linear Algebra</div><div class="d">MATH 2940</div></div>
+        <div class="cm-card math reveal" style="--d:.5s" data-step="show" data-delay="350"><span class="tag">math</span><div class="e">🔢</div><div class="t">Mathematical Foundations of Computing</div><div class="d">CS 2800</div></div>
+        <div class="cm-card reveal" style="--d:.6s"><div class="e">💻</div><div class="t">Programming &amp; Data Structures</div><div class="d">CS 2110</div></div>
+      </div>
+      <div class="cm-stat pop" data-step="show" data-delay="700"><b>3 of 4</b> are math.<small>Strong foundation → the language doesn't matter.</small></div>
+    </div>
+    <div class="src">Cornell University catalog, <a href="https://catalog.cornell.edu/programs/computer-science-bs/" target="_blank">Computer Science (BS)</a>, affiliation criteria (GPA in CS 2110 + CS 2800, and in MATH 1920 + MATH 2940). “3 of 4” is our count of those courses; current requirements.</div>
   </section>
 
   <!-- =====================================================
        PART 2 · STOP 4: BROADWAY TECHNOLOGY
        ===================================================== -->
   <section class="slide s-broadway" data-in="8000" data-out="1500">
-    <div class="callback pop" data-step="show" data-delay="300">
-      <div class="cb-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-      <div class="cb-body"><span class="you">&gt; </span>quick fix: make these subtitles shorter</div>
-    </div>
     <div class="wrap">
       <div class="kicker reveal">// my story <b>· stop 4</b></div>
       <h2 class="title reveal" style="--d:.1s">First job: a <em>startup.</em></h2>
@@ -1049,10 +1182,6 @@ h2.title em { font-style: normal; color: var(--cyan); }
        Keep it high-level: team + public products only.
        ===================================================== -->
   <section class="slide s-apple" data-in="30000" data-out="8000">
-    <div class="callback pop" data-step="show" data-delay="300">
-      <div class="cb-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
-      <div class="cb-body"><span class="you">&gt; </span>this one matters. take your time.</div>
-    </div>
     <div class="wrap">
       <div class="kicker reveal">// my story <b>· stop 5</b></div>
       <h2 class="title reveal" style="--d:.1s">Then: <em>Apple.</em></h2>
@@ -1064,7 +1193,7 @@ h2.title em { font-style: normal; color: var(--cyan); }
           <div class="wcard c4" data-step="show" data-delay="250"><span class="e">🔑</span>Car keys</div>
         </div>
         <div class="apple-facts">
-          <div class="afact pop" data-step="show" data-delay="500"><span class="ico">🗽</span><div><div class="t">2020 → now</div><div class="d">Apple was hiring in NYC, which was pretty new for them</div></div></div>
+          <div class="afact pop" data-step="show" data-delay="500"><span class="ico">🗽</span><div><div class="t">New York City</div><div class="d">Apple was pretty new here</div></div></div>
           <div class="afact pop" data-step="show" data-delay="350"><span class="ico">💳</span><div><div class="t">Wallet, Payments &amp; Commerce</div><div class="d">my team</div></div></div>
           <div class="afact pop" data-step="show" data-delay="350"><span class="ico">📱</span><div><div class="t">Anything in Apple Wallet</div><div class="d">if it's in there, our team helps power it</div></div></div>
         </div>
@@ -1126,7 +1255,7 @@ h2.title em { font-style: normal; color: var(--cyan); }
         <div class="where">in data centers around the world</div>
       </div>
     </div>
-    <div class="fb-caption pop" data-step="show" data-delay="900">The app is the <span class="f">front end.</span> I build the <span class="b">back end.</span><small>↺ same idea as slide 3: Claude Code ↔ Anthropic's servers</small></div>
+    <div class="fb-caption pop" data-step="show" data-delay="900">The app is the <span class="f">front end.</span> I build the <span class="b">back end.</span><small>↺ same idea as slide 4: Claude Code ↔ Anthropic's servers</small></div>
   </section>
 
   <!-- =====================================================
@@ -1157,18 +1286,49 @@ h2.title em { font-style: normal; color: var(--cyan); }
   </section>
 
   <!-- =====================================================
+       PART 3 · HOW I USE AI AT WORK (same loop as building this deck)
+       Generic on purpose: no Apple tools, policies, or projects.
+       ===================================================== -->
+  <section class="slide s-aiwork" data-in="16000" data-out="4000">
+    <div class="wrap">
+      <div class="kicker reveal">// what I do <b>· AI at work</b></div>
+      <h2 class="title reveal" style="--d:.1s">How I use AI <em>at work.</em></h2>
+      <div class="ai-sub reveal" style="--d:.2s">↺ just like we've been building this presentation</div>
+    </div>
+    <div class="term ai-term reveal" style="--d:.2s">
+      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">claude · example prompt</span></div>
+      <div class="term-body"><span class="you">&gt; </span>Add a safe retry to the payment server so a customer is <span class="hl-y">never charged twice</span>. <span class="hl-c">Plan first</span>, <span class="hl-p">write tests</span>, and <span class="hl-g">don't change anything else</span>.</div>
+    </div>
+    <div class="ai-loop">
+      <div class="ai-step pop" data-step="show" data-delay="500"><span class="e">✍️</span>Prompt</div>
+      <span class="ai-arr pop" data-step="show" data-delay="150">→</span>
+      <div class="ai-step pop" data-step="show" data-delay="150"><span class="e">🛡️</span>Guardrails</div>
+      <span class="ai-arr pop" data-step="show" data-delay="150">→</span>
+      <div class="ai-step pop" data-step="show" data-delay="150"><span class="e">🔁</span>Iterate</div>
+      <span class="ai-arr pop" data-step="show" data-delay="150">→</span>
+      <div class="ai-step pop" data-step="show" data-delay="150"><span class="e">✅</span>Solution</div>
+    </div>
+    <div class="ai-side">
+      <div class="pe pop" data-step="show" data-delay="900">
+        <div class="t">Prompt engineering</div>
+        <div class="eq"><div>✍️ a really good prompt</div><div><span>+</span> 🛡️ really good guardrails</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
        PART 4 · PROMPT: THE TAP
        ===================================================== -->
   <section class="slide s-prompt" data-in="12000" data-out="2000">
     <div class="wrap">
-      <div class="kicker reveal">// let's build the deck <b>· part 4</b></div>
-      <h2 class="title reveal" style="--d:.1s">Next prompt: <em>the tap.</em></h2>
+      <div class="kicker reveal">// let's build the deck <b>· part 4 · case study</b></div>
+      <h2 class="title reveal" style="--d:.1s">Case study: <em>the tap.</em></h2>
     </div>
     <div class="term reveal" style="--d:.25s">
       <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">claude — ~/Code/hs-cs-talk</span></div>
       <div class="term-body">
         <div class="muted" style="font-size:22px;margin-bottom:18px">… earlier: about me ✓ · my story ✓ · my job ✓</div>
-        <div><span class="you">&gt; </span><span data-step="type" data-delay="800" data-speed="24" data-text="Part 4: what actually happens when you tap a card at a store? Show every step, keep it simple, and only use stats with real sources."></span></div>
+        <div><span class="you">&gt; </span><span data-step="type" data-delay="800" data-speed="24" data-text="Part 4 is a case study: what actually happens when you tap a card at a store? Show every step, keep it simple, and only use stats with real sources."></span></div>
         <div class="pop muted" data-step="show" data-delay="500" style="margin-top:22px"><span class="spin">✻</span> Thinking…</div>
         <div class="pop claude" data-step="show" data-delay="1300"><span class="bullet">⏺</span> Got it. The <span class="hl-p">tap</span>, step by step, then the <span class="hl-c">whole country</span> at once.</div>
         <div class="pop muted" data-step="show" data-delay="600"><span class="bullet hl-g">⏺</span> Write(index.html) <span class="hl-g">+2 slides</span></div>
@@ -1184,7 +1344,7 @@ h2.title em { font-style: normal; color: var(--cyan); }
        ===================================================== -->
   <section class="slide s-tap" data-in="35000" data-out="10000">
     <div class="wrap">
-      <div class="kicker reveal">// how payments work <b>· the tap</b></div>
+      <div class="kicker reveal">// case study <b>· the tap</b></div>
       <h2 class="title reveal" style="--d:.1s">What happens when you <em>tap?</em></h2>
     </div>
     <div class="flow">
@@ -1218,7 +1378,7 @@ h2.title em { font-style: normal; color: var(--cyan); }
        ===================================================== -->
   <section class="slide s-usmap" data-in="24000" data-out="7000">
     <div class="wrap">
-      <div class="kicker reveal">// how payments work <b>· everywhere at once</b></div>
+      <div class="kicker reveal">// case study <b>· everywhere at once</b></div>
       <h2 class="title reveal" style="--d:.1s">Taps come from <em>everywhere.</em></h2>
     </div>
     <div class="usmap reveal" style="--d:.2s" data-step="show" data-delay="700">
