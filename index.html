@@ -153,6 +153,11 @@ h2.title em { font-style: normal; color: var(--cyan); }
 @keyframes blink { 50% { opacity: 0; } }
 
 /* spinner glyph used for "Thinking…" */
+/* once Claude's reply (.claude.on) appears right after it, the spinner stops and reads "Thought for 4s" */
+.done { display: none; }
+:has(> .spin):has(+ .claude.on) > .live { display: none; }
+:has(> .spin):has(+ .claude.on) > .done { display: inline; }
+:has(> .spin):has(+ .claude.on) > .spin { animation: none; }
 .spin { display: inline-block; color: var(--coral); animation: spin 1.4s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -175,6 +180,8 @@ h2.title em { font-style: normal; color: var(--cyan); }
 .s-title .sub { margin-top: 48px; font-size: 34px; color: var(--text); display: flex; gap: 22px; align-items: center; }
 .s-title .sub .sep { color: var(--coral); }
 .s-title .date { margin-top: 22px; font-size: 26px; color: var(--dim); }
+.s-qa .wrap { display: flex; align-items: center; justify-content: center; }
+.s-qa h1 { font-family: var(--font-display); font-weight: 800; font-size: 220px; letter-spacing: -0.035em; color: var(--coral); text-shadow: 0 0 60px rgba(255,123,84,.35); }
 .glyphs { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .glyphs span { position: absolute; font-family: var(--font-mono); color: rgba(62,240,208,.16); animation: drift linear infinite; }
 @keyframes drift { from { transform: translateY(1150px); } to { transform: translateY(-120px); } }
@@ -183,6 +190,17 @@ h2.title em { font-style: normal; color: var(--cyan); }
    SLIDE: THE PROMPT
    =========================================== */
 .s-prompt .term { position: absolute; left: 140px; right: 140px; top: 300px; height: 590px; }
+.s-first .term { top: 280px; height: 700px; }
+.s-pg .term { left: 140px; right: auto; width: 1010px; top: 280px; height: 620px; overflow: visible; }
+.s-pg .term-bar { border-radius: 18px 18px 0 0; }
+.s-pg .term-body { font-size: 24px; line-height: 1.5; padding: 26px 36px; }
+.s-pg .welcome { margin-bottom: 16px; }
+.pg-rails { margin-top: 14px; white-space: pre-line; }
+.s-pg .callout { position: absolute; left: 1060px; width: 570px; padding: 12px 24px; gap: 20px; white-space: normal; line-height: 1.2; }
+.s-pg .callout .ico { font-size: 40px; }
+.s-pg .callout .t { display: block; font-family: var(--font-display); font-weight: 700; font-size: 32px; }
+.s-pg .callout .d { display: block; font-size: 21px; color: var(--dim); margin-top: 4px; }
+.plan-mini { margin-top: 6px; padding-left: 46px; font-size: 26px; line-height: 1.55; }
 .welcome .wmodel { color: var(--coral); font-weight: 800; font-size: 24px; }
 .model-tag { display: inline-block; margin-left: 28px; color: var(--yellow); font-size: 26px; }
 
@@ -342,6 +360,9 @@ h2.title em { font-style: normal; color: var(--cyan); }
 .crit-term { position: absolute; left: 1060px; right: 140px; top: 290px; height: 600px; }
 .crit-term .term-body { font-size: 25px; padding: 28px 34px; }
 .check { color: var(--green); }
+.payoff { margin-top: 28px; }
+.payoff .bullet { color: var(--green); }
+.payoff .go { display: inline-block; margin-left: 6px; padding: 2px 14px; border: 2px solid var(--green); border-radius: 10px; color: var(--green); font-weight: 800; box-shadow: 0 0 24px rgba(74,222,128,.3); }
 
 /* ===========================================
    SLIDE: ABOUT ME (draft v2)
@@ -468,6 +489,25 @@ h2.title em { font-style: normal; color: var(--cyan); }
 .cm-stat b { color: var(--yellow); }
 .cm-stat small { display: block; margin-top: 10px; font-family: var(--font-mono); font-weight: 400; font-size: 28px; color: var(--dim); }
 
+/* --- about me (slide 2): small tiles left, photo right --- */
+.s-about .about-area { display: flex; align-items: center; gap: 40px; height: auto; margin-top: 60px; }
+.s-about .tiles { flex: 0 0 960px; gap: 24px; }
+.s-about .tile { height: 240px; padding: 30px 30px; }
+.s-about .tile .e { font-size: 70px; }
+.s-about .tile .t { font-size: 36px; margin-top: 22px; }
+/* photo-booth shot; sized/positioned so the monogram in its top-left corner is cropped out */
+.me-photo { position: relative; flex: 0 0 640px; height: 504px; border-radius: 22px; border: 2px solid var(--line); overflow: hidden;
+  background: url("assets/me-and-my-wife.jpg") 80% 40% / 810px auto no-repeat; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+
+/* --- agenda --- */
+.agenda { margin-top: 44px; display: flex; flex-direction: column; gap: 16px; width: 1240px; }
+.ag { display: flex; align-items: center; gap: 26px; background: var(--panel); border: 1px solid var(--line); border-left: 8px solid var(--c); border-radius: 16px; padding: 14px 28px; }
+.ag .n { font-family: var(--font-display); font-weight: 800; font-size: 40px; color: var(--c); width: 30px; }
+.ag .t { font-family: var(--font-display); font-weight: 800; font-size: 36px; }
+.ag .d { font-size: 21px; color: var(--dim); margin-top: 2px; }
+.ag.now { box-shadow: 0 0 40px rgba(255,123,84,.2); }
+.ag .here { margin-left: auto; color: var(--coral); font-weight: 800; font-size: 24px; }
+
 /* --- Broadway Technology --- */
 .s-broadway .wrap { display: flex; flex-direction: column; }
 .startup { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: auto 0; }
@@ -475,6 +515,11 @@ h2.title em { font-style: normal; color: var(--cyan); }
 .stat .e { font-size: 70px; line-height: 1; }
 .stat .t { font-family: var(--font-display); font-weight: 800; font-size: 44px; margin-top: 18px; }
 .stat .d { font-size: 22px; color: var(--dim); margin-top: 6px; }
+.bw-area { display: flex; align-items: center; gap: 40px; margin: auto 0; }
+.s-broadway .startup { flex: 0 0 960px; grid-template-columns: repeat(2, 1fr); gap: 28px; margin: 0; }
+.trade-photo { position: relative; flex: 0 0 640px; height: 528px; border-radius: 22px; border: 2px solid var(--line); overflow: hidden;
+  background: url("assets/trading-floor.jpg") center / cover no-repeat; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.trade-photo .cap { position: absolute; left: 18px; bottom: 16px; background: rgba(10,12,20,.85); color: var(--text); font-size: 22px; padding: 6px 16px; border-radius: 20px; }
 .friends { margin-top: 40px; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 44px; }
 .friends span { color: var(--coral); }
 
@@ -580,6 +625,47 @@ h2.title em { font-style: normal; color: var(--cyan); }
 .pe .eq { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 27px; }
 .pe .eq span { color: var(--dim); }
 
+/* --- the tap itself: card + terminal animation --- */
+.tx { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.tx-dev { position: absolute; left: 720px; top: 300px; width: 270px; height: 470px; border-radius: 30px; background: linear-gradient(180deg, #1c2133, #12151f); border: 2px solid #3a4060; box-shadow: 0 30px 80px rgba(0,0,0,.6); z-index: 3; }
+.tx-screen { position: relative; margin: 28px 24px 0; height: 150px; border-radius: 14px; background: #0b0d16; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
+.tx-screen .amt { font-family: var(--font-display); font-weight: 800; font-size: 48px; transition: opacity .3s; }
+.tx-ok { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #0f2a1c; color: var(--green); font-size: 90px; font-weight: 800; opacity: 0; transform: scale(.6); transition: opacity .4s, transform .5s cubic-bezier(.34,1.56,.64,1); }
+.tx-ok.on { opacity: 1; transform: none; }
+.tx-keys { margin: 30px 34px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.tx-keys i { height: 46px; border-radius: 10px; background: #232840; }
+/* radio field: rings spreading out from the terminal's left edge */
+.tx-waves { position: absolute; left: 720px; top: 535px; z-index: 2; }
+.tx-waves i { position: absolute; left: -70px; top: -70px; width: 140px; height: 140px; border-radius: 50%; border: 4px solid var(--cyan); opacity: 0; box-shadow: 0 0 18px rgba(62,240,208,.5); }
+.tx-waves.on i { animation: field 2.1s ease-out infinite; }
+.tx-waves.on i:nth-child(2) { animation-delay: .7s; } .tx-waves.on i:nth-child(3) { animation-delay: 1.4s; }
+@keyframes field { 0% { transform: scale(.3); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
+/* the card: starts tilted and far away, slides in to "tap" */
+.tx-card { position: absolute; left: 160px; top: 430px; width: 340px; height: 214px; border-radius: 20px; z-index: 4;
+  background: linear-gradient(135deg, #ff7b54, #ff4fa3 60%, #8b5cf6); box-shadow: 0 30px 70px rgba(0,0,0,.55);
+  transition: opacity .7s var(--ease) var(--d, 0s), transform 1.1s cubic-bezier(.45,0,.2,1); }
+.slide.visible .tx-card.reveal { transform: translateX(-40px) rotate(-12deg); }
+.slide.visible .tx-card.reveal.on { transform: translateX(195px) rotate(-3deg); }
+.tx-chip { position: absolute; left: 34px; top: 70px; width: 62px; height: 48px; border-radius: 9px; background: linear-gradient(135deg, #f6d27a, #b98a2e); transition: box-shadow .5s, filter .5s; }
+.tx-chip.on { box-shadow: 0 0 0 4px rgba(255,209,102,.6), 0 0 40px 10px rgba(255,209,102,.8); filter: brightness(1.25); }
+.tx-coil { position: absolute; inset: 14px; border: 2px solid rgba(255,255,255,.16); border-radius: 12px; transition: border-color .5s, box-shadow .5s; }
+.tx-coil.c2 { inset: 24px; border-radius: 8px; }
+.tx-chip.on ~ .tx-coil { border-color: rgba(62,240,208,.9); box-shadow: 0 0 14px rgba(62,240,208,.6); }
+.tx-num { position: absolute; left: 34px; bottom: 26px; font-size: 24px; font-weight: 800; color: rgba(10,12,20,.75); letter-spacing: .08em; }
+.tx-zap { position: absolute; left: 104px; top: 66px; font-size: 44px; opacity: 0; transform: scale(.4); transition: opacity .3s, transform .5s cubic-bezier(.34,1.56,.64,1); }
+.tx-chip.on ~ .tx-zap { opacity: 1; transform: none; }
+/* the one-time code travelling from the card to the terminal */
+.tx-code { position: absolute; left: 470px; top: 430px; z-index: 5; background: var(--panel); border: 2px solid var(--yellow); color: var(--yellow); font-weight: 800; font-size: 22px; padding: 8px 16px; border-radius: 30px; white-space: nowrap; opacity: 0; }
+.tx-code.on { animation: codefly 1.3s ease-in-out forwards; }
+@keyframes codefly { 0% { opacity: 0; transform: translate(0, 30px) scale(.7); } 25% { opacity: 1; transform: translate(0, 0) scale(1); } 80% { opacity: 1; transform: translate(300px, -60px) scale(.9); } 100% { opacity: 0; transform: translate(330px, -64px) scale(.6); } }
+/* facts on the right */
+.tx-fact { position: absolute; left: 1080px; right: 140px; margin-top: 300px; display: flex; gap: 24px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px 28px; }
+.tx-fact .ico { font-size: 50px; }
+.tx-fact .t { font-family: var(--font-display); font-weight: 800; font-size: 34px; }
+.tx-fact .d { font-size: 22px; color: var(--dim); margin-top: 2px; }
+.s-tapq .tx { transform: translateX(400px); }
+.s-tapq h2.title { font-size: 84px; white-space: nowrap; }
+
 /* --- tap flow --- */
 .flow { position: absolute; left: 140px; right: 140px; top: 290px; height: 330px; }
 .flow .ask, .flow .ans { position: absolute; left: 0; right: 0; text-align: center; font-size: 26px; }
@@ -651,6 +737,45 @@ h2.title em { font-style: normal; color: var(--cyan); }
       <div class="date reveal caret" style="--d:.7s" id="talkDate"></div>
     </div>
   </section>
+
+  <!-- =====================================================
+       SLIDE 2: ABOUT ME (the finished "draft v2" tiles; the v1 → critique story comes later)
+       ===================================================== -->
+  <section class="slide s-about" data-hud="off" data-in="40000" data-out="16000">
+    <div class="wrap">
+      <div class="kicker reveal">// about me</div>
+      <h2 class="title reveal" style="--d:.1s">Hi, I'm <em>James.</em></h2>
+      <div class="about-area">
+        <div class="tiles">
+          <div class="tile pop" style="--c:var(--coral)" data-step="show" data-delay="500"><div class="e">💻</div><div class="t">Software engineer</div></div>
+          <div class="tile pop" style="--c:var(--cyan)" data-step="show" data-delay="200"><div class="e">🏠</div><div class="t">Saratoga Springs</div></div>
+          <div class="tile pop" style="--c:var(--pink)" data-step="show" data-delay="200"><div class="e">⚾</div><div class="t">Yankees</div></div>
+          <div class="tile pop" style="--c:var(--yellow)" data-step="show" data-delay="200"><div class="e">✈️</div><div class="t">Traveling</div></div>
+          <div class="tile pop" style="--c:var(--green)" data-step="show" data-delay="200"><div class="e">🍜</div><div class="t">Food</div></div>
+          <div class="tile pop" style="--c:var(--coral)" data-step="show" data-delay="200"><div class="e">🤿</div><div class="t">Scuba diving</div></div>
+        </div>
+        <div class="me-photo reveal" style="--d:.3s"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       SLIDE 3: AGENDA
+       ===================================================== -->
+  <section class="slide s-agenda" data-hud="off">
+    <div class="wrap">
+      <div class="kicker reveal">// today</div>
+      <h2 class="title reveal" style="--d:.1s">What we'll <em>cover.</em></h2>
+      <div class="agenda">
+        <div class="ag now pop" style="--c:var(--coral)" data-step="show" data-delay="500"><span class="n">1</span><div><div class="t">Build this deck with AI</div><div class="d">how I made these slides with Claude Code</div></div><span class="here">← starting here</span></div>
+        <div class="ag pop" style="--c:var(--cyan)" data-step="show" data-delay="300"><span class="n">2</span><div><div class="t">My story</div><div class="d">Saratoga High → Cornell → Apple</div></div></div>
+        <div class="ag pop" style="--c:var(--pink)" data-step="show" data-delay="300"><span class="n">3</span><div><div class="t">My job</div><div class="d">the servers behind payments</div></div></div>
+        <div class="ag pop" style="--c:var(--yellow)" data-step="show" data-delay="300"><span class="n">4</span><div><div class="t">Case study: the tap</div><div class="d">what happens when you pay with a card</div></div></div>
+        <div class="ag pop" style="--c:var(--green)" data-step="show" data-delay="300"><span class="n">5</span><div><div class="t">Your questions</div><div class="d">ask me anything</div></div></div>
+      </div>
+    </div>
+  </section>
+
 
   <!-- =====================================================
        SLIDE: IT STARTS WITH A TOOL (Claude Code)
@@ -793,7 +918,7 @@ h2.title em { font-style: normal; color: var(--cyan); }
        SLIDE: IT STARTS WITH A PROMPT
        Notes: "Let's build this presentation together with an AI coding tool called Claude Code."
        ===================================================== -->
-  <section class="slide s-prompt" data-hud="off" data-in="2400" data-out="600" data-model="claude-opus-5-5">
+  <section class="slide s-prompt s-first s-pg" data-hud="off" data-in="5900" data-out="1100" data-model="claude-opus-5-5">
     <div class="wrap">
       <div class="kicker reveal">// let's build the deck <b>· step 3</b></div>
       <h2 class="title reveal" style="--d:.1s">Then I give it a <em>prompt.</em></h2>
@@ -802,38 +927,14 @@ h2.title em { font-style: normal; color: var(--cyan); }
       <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">claude — ~/Code/hs-cs-talk</span></div>
       <div class="term-body">
         <div class="welcome"><span class="star">✻</span> Welcome to Claude Code<br><span class="wmodel">🧠 Opus 5.5</span> <span class="cwd">· cwd: ~/Code/hs-cs-talk</span></div><span class="model-tag pop" data-step="show" data-delay="600">← the deep thinker</span>
-        <div><span class="you">&gt; </span><span data-step="type" data-delay="700" data-speed="28" data-text="I'm visiting a high school CS class. Help me build a fun, visual slide deck about how I became a software engineer. Make it a website, not a PowerPoint. Fewer words, more animations."></span></div>
-        <div class="pop muted" data-step="show" data-delay="500" style="margin-top:22px"><span class="spin">✻</span> Thinking…</div>
+        <div><span class="you">&gt; </span><span data-step="type" data-delay="700" data-speed="24" data-text="I'm visiting a high school CS class. Help me build a fun, visual slide deck about how I became a software engineer. Make it a website, not a PowerPoint."></span></div>
+        <div class="pg-rails pop" data-step="show" data-delay="500">The audience is <span class="rail c1" data-step="show" data-delay="700">high school students</span>.<span class="callout pop" style="--c:var(--coral);top:40px" data-step="show" data-delay="150"><span class="ico">🎯</span><span><span class="t">Who's it for?</span><span class="d">changes everything it writes</span></span></span>
+Only use images that are <span class="rail c2" data-step="show" data-delay="700">free to use</span>.<span class="callout pop" style="--c:var(--cyan);top:162px" data-step="show" data-delay="150"><span class="ico">🖼️</span><span><span class="t">No stolen pictures</span><span class="d">respect copyright</span></span></span>
+<span class="rail c3" data-step="show" data-delay="700">Cite sources</span> for any facts.<span class="callout pop" style="--c:var(--pink);top:284px" data-step="show" data-delay="150"><span class="ico">📚</span><span><span class="t">Show your work</span><span class="d">AI can be confidently wrong</span></span></span>
+<span class="rail c4" data-step="show" data-delay="700">Fewer words, more visuals</span>.<span class="callout pop" style="--c:var(--yellow);top:406px" data-step="show" data-delay="150"><span class="ico">✂️</span><span><span class="t">Keep it short</span><span class="d">nobody likes a wall of text</span></span></span>
+<span class="rail c5" data-step="show" data-delay="700">Nothing confidential</span> about my job.<span class="callout pop" style="--c:var(--green);top:528px" data-step="show" data-delay="150"><span class="ico">🔒</span><span><span class="t">Stay safe</span><span class="d">no secrets in, no secrets out</span></span></span></div>
+        <div class="pop muted" data-step="show" data-delay="700" style="margin-top:18px"><span class="spin">✻</span> <span class="live">Thinking…</span><span class="done">Thought for 4s</span></div>
         <div class="pop claude" data-step="show" data-delay="1400"><span class="bullet">⏺</span> Fun idea! Before I build anything, let's make a <span class="hl-c">plan</span>.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =====================================================
-       SLIDE: GUARDRAILS
-       ===================================================== -->
-  <section class="slide s-guard" data-hud="off" data-in="3500" data-out="500">
-    <div class="wrap">
-      <div class="kicker reveal">// let's build the deck <b>· step 4</b></div>
-      <h2 class="title reveal" style="--d:.1s">Give it <em>guardrails.</em></h2>
-      <div class="guard">
-        <div class="term reveal" style="--d:.2s">
-          <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">my prompt (the important bits)</span></div>
-          <div class="term-body">
-            <span class="you">&gt; </span>The audience is <span class="rail c1" data-step="show" data-delay="700">high school students</span>.
-            Only use images that are <span class="rail c2" data-step="show" data-delay="900">free to use</span>.
-            <span class="rail c3" data-step="show" data-delay="900">Cite sources</span> for any facts.
-            <span class="rail c4" data-step="show" data-delay="900">Fewer words, more visuals</span>.
-            <span class="rail c5" data-step="show" data-delay="900">Nothing confidential</span> about my job.
-          </div>
-        </div>
-        <div class="callouts">
-          <div class="callout pop" style="--c:var(--coral)" data-step="show" data-delay="0"><span class="ico">🎯</span><div><div class="t">Who's it for?</div><div class="d">changes everything it writes</div></div></div>
-          <div class="callout pop" style="--c:var(--cyan)" data-step="show" data-delay="300"><span class="ico">🖼️</span><div><div class="t">No stolen pictures</div><div class="d">respect copyright</div></div></div>
-          <div class="callout pop" style="--c:var(--pink)" data-step="show" data-delay="300"><span class="ico">📚</span><div><div class="t">Show your work</div><div class="d">AI can be confidently wrong</div></div></div>
-          <div class="callout pop" style="--c:var(--yellow)" data-step="show" data-delay="300"><span class="ico">✂️</span><div><div class="t">Keep it short</div><div class="d">nobody likes a wall of text</div></div></div>
-          <div class="callout pop" style="--c:var(--green)" data-step="show" data-delay="300"><span class="ico">🔒</span><div><div class="t">Stay safe</div><div class="d">no secrets in, no secrets out</div></div></div>
-        </div>
       </div>
     </div>
   </section>
@@ -843,7 +944,7 @@ h2.title em { font-style: normal; color: var(--cyan); }
        ===================================================== -->
   <section class="slide s-plan" data-hud="off" data-in="18000" data-out="6000">
     <div class="wrap">
-      <div class="kicker reveal">// let's build the deck <b>· step 5</b></div>
+      <div class="kicker reveal">// let's build the deck <b>· step 4</b></div>
       <h2 class="title reveal" style="--d:.1s">Plan <em>before</em> you build.</h2>
     </div>
     <div class="term reveal" style="--d:.2s">
@@ -876,11 +977,11 @@ h2.title em { font-style: normal; color: var(--cyan); }
        ===================================================== -->
   <section class="slide s-v1" data-hud="off" data-in="55000" data-out="15200">
     <div class="wrap">
-      <div class="kicker reveal">// let's build the deck <b>· step 6</b></div>
+      <div class="kicker reveal">// let's build the deck <b>· step 5</b></div>
       <h2 class="title reveal" style="--d:.1s">First draft? <em>Critique it.</em></h2>
     </div>
     <div class="browser reveal" style="--d:.25s">
-      <div class="browser-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><div class="url">index.html · slide 2 (about me) · draft v1</div></div>
+      <div class="browser-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><div class="url">index.html · about me · draft v1</div></div>
       <div class="content">
         <div class="v1">
           <h3>Slide 2: About Me</h3>
@@ -910,12 +1011,12 @@ h2.title em { font-style: normal; color: var(--cyan); }
   </section>
 
   <!-- =====================================================
-       SLIDE: v2 = THE REAL "ABOUT ME" SLIDE
-       The v1 wall of text dissolves and the tiles build in.
+       SLIDE: v2 = THE REAL "ABOUT ME" SLIDE (same as slide 2,
+       shown again as the result of the critique)
        ===================================================== -->
   <section class="slide s-about" data-hud="off" data-in="40000" data-out="16000">
     <div class="wrap">
-      <div class="kicker reveal">// let's build the deck <b>· step 7 · draft v2</b></div>
+      <div class="kicker reveal">// let's build the deck <b>· step 6 · draft v2</b></div>
       <h2 class="title reveal" style="--d:.1s">Hi, I'm <em>James.</em></h2>
       <div class="about-area">
         <div class="v1 dissolve" data-step="show" data-delay="1100">
@@ -926,13 +1027,14 @@ h2.title em { font-style: normal; color: var(--cyan); }
           </ul>
         </div>
         <div class="tiles">
-          <div class="tile pop" style="--c:var(--coral)" data-step="show" data-delay="500"><div class="e">💻</div><div class="t">Software engineer</div><div class="d">at Apple</div></div>
-          <div class="tile pop" style="--c:var(--cyan)" data-step="show" data-delay="200"><div class="e">🏠</div><div class="t">Saratoga Springs</div><div class="d">raised here</div></div>
-          <div class="tile pop" style="--c:var(--pink)" data-step="show" data-delay="200"><div class="e">⚾</div><div class="t">Yankees</div><div class="d">always</div></div>
-          <div class="tile pop" style="--c:var(--yellow)" data-step="show" data-delay="200"><div class="e">✈️</div><div class="t">Traveling</div><div class="d">new places, every chance I get</div></div>
-          <div class="tile pop" style="--c:var(--green)" data-step="show" data-delay="200"><div class="e">🍜</div><div class="t">Cool restaurants</div><div class="d">always hunting for the next one</div></div>
-          <div class="tile pop" style="--c:var(--coral)" data-step="show" data-delay="200"><div class="e">🤿</div><div class="t">Scuba diving</div><div class="d">exploring underwater</div></div>
+          <div class="tile pop" style="--c:var(--coral)" data-step="show" data-delay="500"><div class="e">💻</div><div class="t">Software engineer</div></div>
+          <div class="tile pop" style="--c:var(--cyan)" data-step="show" data-delay="200"><div class="e">🏠</div><div class="t">Saratoga Springs</div></div>
+          <div class="tile pop" style="--c:var(--pink)" data-step="show" data-delay="200"><div class="e">⚾</div><div class="t">Yankees</div></div>
+          <div class="tile pop" style="--c:var(--yellow)" data-step="show" data-delay="200"><div class="e">✈️</div><div class="t">Traveling</div></div>
+          <div class="tile pop" style="--c:var(--green)" data-step="show" data-delay="200"><div class="e">🍜</div><div class="t">Food</div></div>
+          <div class="tile pop" style="--c:var(--coral)" data-step="show" data-delay="200"><div class="e">🤿</div><div class="t">Scuba diving</div></div>
         </div>
+        <div class="me-photo pop" data-step="show" data-delay="300"></div>
       </div>
     </div>
     <div class="draft-stamp stamp-good about-stamp pop" data-step="show" data-delay="400">v2 ✓</div>
@@ -1011,7 +1113,7 @@ h2.title em { font-style: normal; color: var(--cyan); }
       <div class="term-body">
         <div class="muted" style="font-size:22px;margin-bottom:18px">… earlier: title slide ✓ · about me ✓</div>
         <div><span class="you">&gt; </span><span data-step="type" data-delay="800" data-speed="24" data-text="Next up: my story. Saratoga High intro CS → AP CS in Java → a high school internship at Valogix → Cornell Engineering → Broadway Technology → Apple. Show it as a timeline first, then one slide per stop."></span></div>
-        <div class="pop muted" data-step="show" data-delay="500" style="margin-top:22px"><span class="spin">✻</span> Thinking…</div>
+        <div class="pop muted" data-step="show" data-delay="500" style="margin-top:22px"><span class="spin">✻</span> <span class="live">Thinking…</span><span class="done">Thought for 4s</span></div>
         <div class="pop claude" data-step="show" data-delay="1300"><span class="bullet">⏺</span> Got it. A <span class="hl-c">timeline</span> first, then one slide per stop.</div>
         <div class="pop muted" data-step="show" data-delay="600"><span class="bullet hl-g">⏺</span> Write(index.html) <span class="hl-g">+6 slides</span></div>
       </div>
@@ -1168,13 +1270,17 @@ h2.title em { font-style: normal; color: var(--cyan); }
     <div class="wrap">
       <div class="kicker reveal">// my story <b>· stop 4</b></div>
       <h2 class="title reveal" style="--d:.1s">First job: a <em>startup.</em></h2>
+      <div class="bw-area">
       <div class="startup">
         <div class="stat reveal" style="--c:var(--cyan);--d:.2s"><div class="e">👥</div><div class="t">~75 people</div><div class="d">Broadway Technology</div></div>
         <div class="stat reveal" style="--c:var(--yellow);--d:.3s"><div class="e">⚙️</div><div class="t">C++</div><div class="d">fast, powerful, picky</div></div>
         <div class="stat reveal" style="--c:var(--pink);--d:.4s"><div class="e">📈</div><div class="t">Trading</div><div class="d">platforms for trading</div></div>
         <div class="stat reveal" style="--c:var(--green);--d:.5s"><div class="e">⚡</div><div class="t">Fast-paced</div><div class="d">learned a ton, fast</div></div>
       </div>
+      <div class="trade-photo reveal" style="--d:.6s"><span class="cap">an example trading floor</span></div>
+      </div>
     </div>
+    <div class="src">Photo: <a href="https://commons.wikimedia.org/wiki/File:A1_Houston_Office_Oil_Traders_on_Monday.jpg" target="_blank">Wikimedia Commons</a>, public domain</div>
   </section>
 
   <!-- =====================================================
@@ -1214,7 +1320,7 @@ h2.title em { font-style: normal; color: var(--cyan); }
       <div class="term-body">
         <div class="muted" style="font-size:22px;margin-bottom:18px">… earlier: about me ✓ · my story ✓</div>
         <div><span class="you">&gt; </span><span data-step="type" data-delay="800" data-speed="24" data-text="Part 3: what I do at Apple. Keep it high-level. I build the servers behind things like Apple Pay. Explain what that means and why scale makes it hard."></span></div>
-        <div class="pop muted" data-step="show" data-delay="500" style="margin-top:22px"><span class="spin">✻</span> Thinking…</div>
+        <div class="pop muted" data-step="show" data-delay="500" style="margin-top:22px"><span class="spin">✻</span> <span class="live">Thinking…</span><span class="done">Thought for 4s</span></div>
         <div class="pop claude" data-step="show" data-delay="1300"><span class="bullet">⏺</span> Got it. First the <span class="hl-c">back end</span>, then <span class="hl-y">scale</span>.</div>
         <div class="pop muted" data-step="show" data-delay="600"><span class="bullet hl-g">⏺</span> Write(index.html) <span class="hl-g">+2 slides</span></div>
       </div>
@@ -1255,7 +1361,7 @@ h2.title em { font-style: normal; color: var(--cyan); }
         <div class="where">in data centers around the world</div>
       </div>
     </div>
-    <div class="fb-caption pop" data-step="show" data-delay="900">The app is the <span class="f">front end.</span> I build the <span class="b">back end.</span><small>↺ same idea as slide 4: Claude Code ↔ Anthropic's servers</small></div>
+    <div class="fb-caption pop" data-step="show" data-delay="900">The app is the <span class="f">front end.</span> I build the <span class="b">back end.</span><small>↺ same idea as slide 6: Claude Code ↔ Anthropic's servers</small></div>
   </section>
 
   <!-- =====================================================
@@ -1265,15 +1371,13 @@ h2.title em { font-style: normal; color: var(--cyan); }
   <section class="slide s-scale" data-in="20000" data-out="5000">
     <div class="wrap">
       <div class="kicker reveal">// what I do <b>· scale</b></div>
-      <h2 class="title reveal" style="--d:.1s">One request is easy. <em>Billions</em> aren't.</h2>
+      <h2 class="title reveal" style="--d:.1s">One request is easy. <em>A million</em> aren't.</h2>
       <div class="scale-row">
         <div class="sc pop" data-step="show" data-delay="500"><div class="e">🙂</div><div class="n">1</div><div class="d">request</div></div>
         <div class="sc-arrow pop" data-step="show" data-delay="300">→</div>
         <div class="sc pop" data-step="show" data-delay="100"><div class="e">🙂</div><div class="n">1,000</div><div class="d">requests</div></div>
         <div class="sc-arrow pop" data-step="show" data-delay="300">→</div>
-        <div class="sc pop" data-step="show" data-delay="100"><div class="e">😬</div><div class="n">1,000,000</div><div class="d">requests</div></div>
-        <div class="sc-arrow pop" data-step="show" data-delay="300">→</div>
-        <div class="sc hot pop" data-step="show" data-delay="100"><div class="e">🔥</div><div class="n">billions</div><div class="d">new problems</div></div>
+        <div class="sc hot pop" data-step="show" data-delay="100"><div class="e">🔥</div><div class="n">1,000,000</div><div class="d">new problems</div></div>
       </div>
       <div class="problems">
         <div class="prob pop" style="--c:var(--red)" data-step="show" data-delay="900"><div class="e">💥</div><div class="t">Computers break</div><div class="d">with thousands, one is always down</div></div>
@@ -1329,11 +1433,64 @@ h2.title em { font-style: normal; color: var(--cyan); }
       <div class="term-body">
         <div class="muted" style="font-size:22px;margin-bottom:18px">… earlier: about me ✓ · my story ✓ · my job ✓</div>
         <div><span class="you">&gt; </span><span data-step="type" data-delay="800" data-speed="24" data-text="Part 4 is a case study: what actually happens when you tap a card at a store? Show every step, keep it simple, and only use stats with real sources."></span></div>
-        <div class="pop muted" data-step="show" data-delay="500" style="margin-top:22px"><span class="spin">✻</span> Thinking…</div>
-        <div class="pop claude" data-step="show" data-delay="1300"><span class="bullet">⏺</span> Got it. The <span class="hl-p">tap</span>, step by step, then the <span class="hl-c">whole country</span> at once.</div>
-        <div class="pop muted" data-step="show" data-delay="600"><span class="bullet hl-g">⏺</span> Write(index.html) <span class="hl-g">+2 slides</span></div>
+        <div class="pop muted" data-step="show" data-delay="500" style="margin-top:22px"><span class="spin">✻</span> <span class="live">Thinking…</span><span class="done">Thought for 4s</span></div>
+        <div class="pop claude" data-step="show" data-delay="1300"><span class="bullet">⏺</span> Got it. How the <span class="hl-p">tap</span> works, where the request <span class="hl-y">goes</span>, then why <span class="hl-c">closer is faster</span>.</div>
+        <div class="pop muted" data-step="show" data-delay="600"><span class="bullet hl-g">⏺</span> Write(index.html) <span class="hl-g">+4 slides</span></div>
       </div>
     </div>
+  </section>
+
+  <!-- =====================================================
+       PART 4 · THE TAP ITSELF: terminal's radio field powers the card's chip,
+       chip answers with a one-time code. Animated card tapping a terminal.
+       Sources: Rohde & Schwarz NFC/RFID fundamentals (passive target draws power from reader field,
+       no battery; 13.56 MHz) · U.S. Payments Forum Contactless ATM Guidelines 2019 (within 4 cm) ·
+       EMVCo EMV Contactless Chip ("A one-time use security code is generated for every transaction").
+       ===================================================== -->
+  <section class="slide s-tapx s-tapq" data-in="3000" data-out="800">
+    <div class="wrap">
+      <div class="kicker reveal">// case study <b>· the tap itself</b></div>
+      <h2 class="title reveal" style="--d:.1s">How does the chip <em>send the card number?</em></h2>
+    </div>
+    <div class="tx">
+      <div class="tx-waves" data-step="show" data-delay="700"><i></i><i></i><i></i></div>
+      <div class="tx-card reveal" style="--d:.3s" data-step="show" data-delay="900">
+        <div class="tx-chip"></div>
+        <div class="tx-coil"></div><div class="tx-coil c2"></div>
+        <div class="tx-num">•••• 4242</div>
+      </div>
+      <div class="tx-dev reveal" style="--d:.2s">
+        <div class="tx-screen"><span class="amt">$4.50</span><span class="tx-ok" data-step="show" data-delay="1200">✓</span></div>
+        <div class="tx-keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       SLIDE: THE TAP, EXPLAINED (answer to the question above)
+       ===================================================== -->
+  <section class="slide s-tapx" data-in="14000" data-out="4000">
+    <div class="wrap">
+      <div class="kicker reveal">// case study <b>· the tap itself</b></div>
+    </div>
+    <div class="tx">
+      <div class="tx-waves" data-step="show" data-delay="700"><i></i><i></i><i></i></div>
+      <div class="tx-fact pop" style="top:0" data-step="show" data-delay="200"><span class="ico">📡</span><div><div class="t">The terminal makes a radio field</div><div class="d">it only reaches about 4 cm</div></div></div>
+      <div class="tx-card reveal" style="--d:.3s" data-step="show" data-delay="900">
+        <div class="tx-chip" data-step="show" data-delay="1000"></div>
+        <div class="tx-coil"></div><div class="tx-coil c2"></div>
+        <div class="tx-num">•••• 4242</div>
+        <div class="tx-zap">⚡</div>
+      </div>
+      <div class="tx-fact pop" style="top:150px" data-step="show" data-delay="200"><span class="ico">⚡</span><div><div class="t">The field powers the chip</div><div class="d">no battery needed</div></div></div>
+      <div class="tx-code" data-step="show" data-delay="900">🔐 one-time code</div>
+      <div class="tx-fact pop" style="top:300px" data-step="show" data-delay="600"><span class="ico">🔐</span><div><div class="t">The chip makes a one-time code</div><div class="d">a copied code is useless next time</div></div></div>
+      <div class="tx-dev reveal" style="--d:.2s">
+        <div class="tx-screen"><span class="amt">$4.50</span><span class="tx-ok" data-step="show" data-delay="450">✓</span></div>
+        <div class="tx-keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="src">Rohde &amp; Schwarz, <a href="https://www.rohde-schwarz.com/us/_55704.html" target="_blank">NFC/RFID fundamentals</a> (a passive device “draws its operating power from the RF field… no battery is required”) · U.S. Payments Forum, <a href="https://www.uspaymentsforum.org/wp-content/uploads/2019/08/Contactless-ATM-Guidelines-FinalV2-July-2019.pdf" target="_blank">Contactless ATM Guidelines</a> (2019) (“within 4 cm”) · EMVCo, <a href="https://www.emvco.com/emv-technologies/emv-contactless-chip/" target="_blank">EMV Contactless Chip</a> (“A one-time use security code is generated for every transaction”)</div>
   </section>
 
   <!-- =====================================================
@@ -1393,6 +1550,15 @@ h2.title em { font-style: normal; color: var(--cyan); }
       <div class="map-msg pop" data-step="show" data-delay="900">Go to the <em>closest</em> one.<small>closer = faster</small></div>
     </div>
     <div class="src">Illustration: data center spots are examples, not real sites. Map: Heitordp, <a href="https://commons.wikimedia.org/wiki/File:Blank_US_Map_(states_only).svg" target="_blank">Wikimedia Commons</a>, CC0.</div>
+  </section>
+
+  <!-- =====================================================
+       SLIDE: QUESTIONS (closing filler)
+       ===================================================== -->
+  <section class="slide s-qa" data-hud="off">
+    <div class="wrap">
+      <h1 class="reveal" style="--d:.1s">Questions?</h1>
+    </div>
   </section>
 
   <!-- =====================================================
