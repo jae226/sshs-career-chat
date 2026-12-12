@@ -244,7 +244,6 @@ h2.title em { font-style: normal; color: var(--cyan); }
 .mrow .n { font-family: var(--font-display); font-weight: 800; font-size: 44px; }
 .brain .swap { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; font-size: 20px; color: var(--yellow); }
 
-
 /* ===========================================
    SLIDE: WHAT'S A TOKEN?
    =========================================== */
@@ -399,7 +398,6 @@ h2.title em { font-style: normal; color: var(--cyan); }
 /* ===========================================
    PART 2: MY STORY
    =========================================== */
-
 
 /* --- timeline --- */
 .map { position: absolute; left: 140px; top: 300px; width: 1640px; height: 560px; }
@@ -567,6 +565,43 @@ h2.title em { font-style: normal; color: var(--cyan); }
 .tool-q { margin-top: 70px; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 50px; }
 .tool-q span { color: var(--coral); }
 
+.tx-chip-ico { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 30px; line-height: 1; }
+.refs { columns: 2; column-gap: 70px; margin-top: 34px; font-size: 20px; line-height: 1.3; color: var(--dim); list-style: none; padding: 0; }
+.refs li { break-inside: avoid; margin-bottom: 10px; }
+.refs a { color: var(--text); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.2); }
+.refs .u { color: #7d84a3; font-size: 17px; }
+.tok-src { display: inline-block; margin-top: 34px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 24px; }
+.tok-src-bar { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: #161a2a; border-bottom: 1px solid var(--line); }
+.tok-src-bar .dot { width: 11px; height: 11px; }
+.tok-src-bar .t { margin-left: 10px; font-size: 17px; color: var(--dim); }
+.tok-src-body { padding: 14px 20px; white-space: nowrap; }
+.tok-src mark { background: rgba(62,240,208,.16); color: var(--text); border-bottom: 2px solid var(--cyan); padding: 0 4px; border-radius: 4px; }
+.tok-src .rest { color: var(--dim); }
+.s-token .tok-row { margin-top: 44px; height: 160px; }
+.s-token .tok-facts { margin-top: 24px; }
+.s-tokq .wrap { display: flex; flex-direction: column; justify-content: center; }
+.s-tokq h2.title { font-size: 180px; }
+.tokq-def { position: absolute; left: 140px; right: 240px; top: 660px; border-left: 6px solid var(--cyan); padding: 6px 0 6px 36px; }
+.tokq-def .q { font-family: var(--font-display); font-weight: 700; font-size: 46px; line-height: 1.2; color: var(--text); }
+.tokq-def .by { margin-top: 18px; font-size: 24px; color: var(--dim); }
+.bigp-term { position: absolute; left: 140px; top: 290px; width: 1160px; height: 640px; }
+.bigp-view { height: 586px; overflow: hidden; padding: 0 36px;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 86%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 86%, transparent 100%); }
+.bigp-text { white-space: pre-wrap; font-size: 19px; line-height: 1.55; color: var(--text); padding: 30px 0 80px; }
+.bigp-text .h { color: var(--coral); }
+.slide.visible .bigp-text { animation: bigp-scroll 60s linear 2s forwards; }
+@keyframes bigp-scroll { to { transform: translateY(calc(-100% + 586px)); } }
+.bigp-stats { position: absolute; left: 1360px; right: 140px; top: 330px; display: flex; flex-direction: column; gap: 34px; }
+.bigp-stat { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 26px 30px; }
+.bigp-stat .k { font-size: 22px; color: var(--dim); }
+.bigp-stat .n { font-family: var(--font-display); font-weight: 800; font-size: 54px; margin-top: 6px; }
+.bigp-stat.big { border-color: var(--coral); box-shadow: 0 0 50px rgba(255,123,84,.2); }
+.bigp-stat.big .n { color: var(--coral); }
+.bigp-stat .bar { height: 14px; background: #1d2236; border-radius: 8px; overflow: hidden; margin-top: 16px; }
+.bigp-stat .bar i { display: block; height: 100%; width: 0; background: var(--cyan); border-radius: 8px; transition: width 1.2s var(--ease) .3s; }
+.bigp-stat.big .bar i { background: var(--coral); }
+.bigp-stat.on .bar i { width: var(--w); }
+.bigp-note { font-size: 22px; line-height: 1.4; color: var(--yellow); border: 1px dashed rgba(255,209,102,.5); border-radius: 16px; padding: 16px 20px; }
 .tool-link { position: absolute; left: 140px; top: 935px; font-size: 28px; color: var(--dim); text-decoration: none; }
 .tool-link u { color: var(--coral); text-decoration: none; border-bottom: 2px solid rgba(255,123,84,.5); }
 .tool-link:hover u { border-bottom-color: var(--coral); }
@@ -747,11 +782,11 @@ h2.title em { font-style: normal; color: var(--cyan); }
       <h2 class="title reveal" style="--d:.1s">Hi, I'm <em>James.</em></h2>
       <div class="about-area">
         <div class="tiles">
-          <div class="tile pop" style="--c:var(--coral)" data-step="show" data-delay="500"><div class="e">💻</div><div class="t">Software engineer</div></div>
-          <div class="tile pop" style="--c:var(--cyan)" data-step="show" data-delay="200"><div class="e">🏠</div><div class="t">Saratoga Springs</div></div>
-          <div class="tile pop" style="--c:var(--pink)" data-step="show" data-delay="200"><div class="e">⚾</div><div class="t">Yankees</div></div>
-          <div class="tile pop" style="--c:var(--yellow)" data-step="show" data-delay="200"><div class="e">✈️</div><div class="t">Traveling</div></div>
-          <div class="tile pop" style="--c:var(--green)" data-step="show" data-delay="200"><div class="e">🍜</div><div class="t">Food</div></div>
+          <div class="tile pop" style="--c:var(--coral)" data-step="show" data-delay="500"><div class="e">🏠</div><div class="t">Saratoga Springs</div></div>
+          <div class="tile pop" style="--c:var(--cyan)" data-step="show" data-delay="200"><div class="e">🎓</div><div class="t">Cornell</div></div>
+          <div class="tile pop" style="--c:var(--pink)" data-step="show" data-delay="200"><div class="e">💻</div><div class="t">Software engineer</div></div>
+          <div class="tile pop" style="--c:var(--yellow)" data-step="show" data-delay="200"><div class="e">⚾</div><div class="t">Yankees</div></div>
+          <div class="tile pop" style="--c:var(--green)" data-step="show" data-delay="200"><div class="e">✈️</div><div class="t">Traveling</div></div>
           <div class="tile pop" style="--c:var(--coral)" data-step="show" data-delay="200"><div class="e">🤿</div><div class="t">Scuba diving</div></div>
         </div>
         <div class="me-photo reveal" style="--d:.3s"></div>
@@ -776,7 +811,6 @@ h2.title em { font-style: normal; color: var(--cyan); }
     </div>
   </section>
 
-
   <!-- =====================================================
        SLIDE: IT STARTS WITH A TOOL (Claude Code)
        Notes: "Before any prompt, you need a tool. Mine is Claude Code, an AI
@@ -789,9 +823,10 @@ h2.title em { font-style: normal; color: var(--cyan); }
       <div class="tool-menu">
         <div class="tcard pop" data-step="show" data-delay="600"><div class="t">Claude Code</div><div class="d">Anthropic</div></div>
         <div class="tcard pop" data-step="show" data-delay="250"><div class="t">Codex</div><div class="d">OpenAI</div></div>
-        <div class="tcard pop" data-step="show" data-delay="250"><div class="t">Cursor</div><div class="d">Anysphere</div></div>
+        <div class="tcard pop" data-step="show" data-delay="250"><div class="t">Cursor</div><div class="d">Anysphere (now SpaceX)</div></div>
         <div class="tcard pop" data-step="show" data-delay="250"><div class="t">GitHub Copilot</div><div class="d">GitHub</div></div>
-        <div class="tcard pop" data-step="show" data-delay="250"><div class="t">Gemini CLI</div><div class="d">Google</div></div>
+        <div class="tcard pop" data-step="show" data-delay="250"><div class="t">Antigravity CLI</div><div class="d">Google</div></div>
+        <div class="tcard pop" data-step="show" data-delay="250"><div class="t">Grok Build</div><div class="d">xAI</div></div>
       </div>
       <div class="tool-q pop" data-step="show" data-delay="900">Lots of AI coding assistants. <span>Pick one.</span></div>
     </div>
@@ -820,9 +855,10 @@ h2.title em { font-style: normal; color: var(--cyan); }
     <div class="others">
       <span class="tool-pill mine reveal" style="--d:.3s"><b>Claude Code</b> Anthropic <i>← my pick</i></span>
       <span class="tool-pill dim reveal" style="--d:.3s"><b>Codex</b> OpenAI</span>
-      <span class="tool-pill dim reveal" style="--d:.3s"><b>Cursor</b> Anysphere</span>
+      <span class="tool-pill dim reveal" style="--d:.3s"><b>Cursor</b> Anysphere (now SpaceX)</span>
       <span class="tool-pill dim reveal" style="--d:.3s"><b>GitHub Copilot</b> GitHub</span>
-      <span class="tool-pill dim reveal" style="--d:.3s"><b>Gemini CLI</b> Google</span>
+      <span class="tool-pill dim reveal" style="--d:.3s"><b>Antigravity CLI</b> Google</span>
+      <span class="tool-pill dim reveal" style="--d:.3s"><b>Grok Build</b> xAI</span>
     </div>
     <a class="tool-link pop" data-step="show" data-delay="400" href="https://claude.com/claude-code" target="_blank">✻ Try it: <u>claude.com/claude-code</u> ↗</a>
   </section>
@@ -1027,17 +1063,43 @@ Only use images that are <span class="rail c2" data-step="show" data-delay="700"
           </ul>
         </div>
         <div class="tiles">
-          <div class="tile pop" style="--c:var(--coral)" data-step="show" data-delay="500"><div class="e">💻</div><div class="t">Software engineer</div></div>
-          <div class="tile pop" style="--c:var(--cyan)" data-step="show" data-delay="200"><div class="e">🏠</div><div class="t">Saratoga Springs</div></div>
-          <div class="tile pop" style="--c:var(--pink)" data-step="show" data-delay="200"><div class="e">⚾</div><div class="t">Yankees</div></div>
-          <div class="tile pop" style="--c:var(--yellow)" data-step="show" data-delay="200"><div class="e">✈️</div><div class="t">Traveling</div></div>
-          <div class="tile pop" style="--c:var(--green)" data-step="show" data-delay="200"><div class="e">🍜</div><div class="t">Food</div></div>
+          <div class="tile pop" style="--c:var(--coral)" data-step="show" data-delay="500"><div class="e">🏠</div><div class="t">Saratoga Springs</div></div>
+          <div class="tile pop" style="--c:var(--cyan)" data-step="show" data-delay="200"><div class="e">🎓</div><div class="t">Cornell</div></div>
+          <div class="tile pop" style="--c:var(--pink)" data-step="show" data-delay="200"><div class="e">💻</div><div class="t">Software engineer</div></div>
+          <div class="tile pop" style="--c:var(--yellow)" data-step="show" data-delay="200"><div class="e">⚾</div><div class="t">Yankees</div></div>
+          <div class="tile pop" style="--c:var(--green)" data-step="show" data-delay="200"><div class="e">✈️</div><div class="t">Traveling</div></div>
           <div class="tile pop" style="--c:var(--coral)" data-step="show" data-delay="200"><div class="e">🤿</div><div class="t">Scuba diving</div></div>
         </div>
         <div class="me-photo pop" data-step="show" data-delay="300"></div>
       </div>
     </div>
     <div class="draft-stamp stamp-good about-stamp pop" data-step="show" data-delay="400">v2 ✓</div>
+  </section>
+
+  <!-- =====================================================
+       SLIDE: WHAT'S A TOKEN? (question; ask the class before advancing)
+       ===================================================== -->
+  <section class="slide s-tokq" data-hud="off">
+    <div class="wrap">
+      <div class="kicker reveal">// quick detour <b>· tokens</b></div>
+      <h2 class="title reveal" style="--d:.1s">What is a <em>token?</em></h2>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       SLIDE: WHAT'S A TOKEN? (answer: same title, definition appears under it)
+       Quote: Anthropic glossary, "Tokens" entry (verbatim, trailing "(in the case of Unicode)" omitted).
+       ===================================================== -->
+  <section class="slide s-tokq" data-hud="off">
+    <div class="wrap">
+      <div class="kicker">// quick detour <b>· tokens</b></div>
+      <h2 class="title">What is a <em>token?</em></h2>
+    </div>
+    <div class="tokq-def pop" data-step="show" data-delay="500">
+      <div class="q">“Tokens are the smallest individual units of a language model, and can correspond to words, subwords, characters, or even bytes…”</div>
+      <div class="by">— Anthropic, Claude glossary</div>
+    </div>
+    <div class="src">Anthropic, <a href="https://platform.claude.com/docs/en/about-claude/glossary" target="_blank">Glossary: Tokens</a></div>
   </section>
 
   <!-- =====================================================
@@ -1048,9 +1110,13 @@ Only use images that are <span class="rail c2" data-step="show" data-delay="700"
       <div class="kicker reveal">// quick detour <b>· tokens</b></div>
       <h2 class="title reveal" style="--d:.1s">AI doesn't read words. It reads <em>tokens.</em></h2>
 
-      <!-- Illustration only: exact token splits vary by model/tokenizer -->
+      <div class="tok-src reveal" style="--d:.2s">
+        <div class="tok-src-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="t">my prompt</span></div>
+        <div class="tok-src-body"><span class="you">&gt; </span><mark>I'm visiting a high school CS class.</mark> <span class="rest">Help me build a fun, visual slide deck…</span></div>
+      </div>
+      <!-- Illustration only: exact token splits and IDs vary by model/tokenizer -->
       <div class="tok-row" id="tokRow">
-        <span class="tok">Hello<span class="id">#9906</span></span><span class="tok">,<span class="id">#11</span></span><span class="tok"> Sar<span class="id">#5821</span></span><span class="tok">atoga<span class="id">#9014</span></span><span class="tok"> Springs<span class="id">#3307</span></span><span class="tok">!<span class="id">#0</span></span><span class="tok"> Go<span class="id">#2014</span></span><span class="tok"> Blue<span class="id">#8533</span></span><span class="tok"> Stre<span class="id">#6122</span></span><span class="tok">aks<span class="id">#4730</span></span><span class="tok">!<span class="id">#0</span></span>
+        <span class="tok">I<span class="id">#40</span></span><span class="tok">'m<span class="id">#2846</span></span><span class="tok"> vis<span class="id">#1490</span></span><span class="tok">iting<span class="id">#1780</span></span><span class="tok"> a<span class="id">#264</span></span><span class="tok"> high<span class="id">#1579</span></span><span class="tok"> sch<span class="id">#5513</span></span><span class="tok">ool<span class="id">#970</span></span><span class="tok"> CS<span class="id">#10071</span></span><span class="tok"> cl<span class="id">#537</span></span><span class="tok">ass<span class="id">#562</span></span><span class="tok">.<span class="id">#13</span></span>
       </div>
 
       <div class="tok-facts">
@@ -1066,7 +1132,7 @@ Only use images that are <span class="rail c2" data-step="show" data-delay="700"
     </div>
     <i data-step="hud" data-delay="900" hidden></i>
     <div class="point-down pop" data-step="show" data-delay="900">watch this meter <span class="arrow">👇</span></div>
-    <div class="src">Illustrative split; real splits vary by model. Sources: Anthropic, <a href="https://platform.claude.com/docs/en/about-claude/glossary" target="_blank">Glossary: Tokens</a> (≈3.5 English characters/token on earlier Claude models; newer models use ~30% more tokens) · <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank">Pricing</a></div>
+    <div class="src">Illustrative split and numbers; real ones vary by model. Sources: Anthropic, <a href="https://platform.claude.com/docs/en/about-claude/glossary" target="_blank">Glossary: Tokens</a> (≈3.5 English characters/token on earlier Claude models; newer models use ~30% more tokens) · <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank">Pricing</a></div>
   </section>
 
   <!-- =====================================================
@@ -1190,7 +1256,7 @@ Only use images that are <span class="rail c2" data-step="show" data-delay="700"
       <div class="intern">
         <div class="chip pop" data-step="show" data-delay="500"><span class="ico">🏢</span><div class="t">Valogix</div><div class="d">software internship</div></div>
         <div class="chip pop" data-step="show" data-delay="350"><span class="ico">👀</span><div class="t">A real team</div><div class="d">first look at the job</div></div>
-        <div class="chip pop" data-step="show" data-delay="350"><span class="ico">💡</span><div class="t">“I could do this.”</div><div class="d">the idea stuck</div></div>
+        <div class="chip pop" data-step="show" data-delay="350"><span class="ico">💡</span><div class="t">“Is this right for me?”</div><div class="d">the idea stuck</div></div>
       </div>
     </div>
   </section>
@@ -1277,7 +1343,7 @@ Only use images that are <span class="rail c2" data-step="show" data-delay="700"
         <div class="stat reveal" style="--c:var(--pink);--d:.4s"><div class="e">📈</div><div class="t">Trading</div><div class="d">platforms for trading</div></div>
         <div class="stat reveal" style="--c:var(--green);--d:.5s"><div class="e">⚡</div><div class="t">Fast-paced</div><div class="d">learned a ton, fast</div></div>
       </div>
-      <div class="trade-photo reveal" style="--d:.6s"><span class="cap">an example trading floor</span></div>
+      <div class="trade-photo reveal" style="--d:.6s"><span class="cap">trading floor</span></div>
       </div>
     </div>
     <div class="src">Photo: <a href="https://commons.wikimedia.org/wiki/File:A1_Houston_Office_Oil_Traders_on_Monday.jpg" target="_blank">Wikimedia Commons</a>, public domain</div>
@@ -1319,9 +1385,9 @@ Only use images that are <span class="rail c2" data-step="show" data-delay="700"
       <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">claude — ~/Code/hs-cs-talk</span></div>
       <div class="term-body">
         <div class="muted" style="font-size:22px;margin-bottom:18px">… earlier: about me ✓ · my story ✓</div>
-        <div><span class="you">&gt; </span><span data-step="type" data-delay="800" data-speed="24" data-text="Part 3: what I do at Apple. Keep it high-level. I build the servers behind things like Apple Pay. Explain what that means and why scale makes it hard."></span></div>
+        <div><span class="you">&gt; </span><span data-step="type" data-delay="800" data-speed="24" data-text="Part 3: what I do at Apple. Keep it high-level. I build the servers behind things like Apple Pay. Explain what that means and how I use AI at work."></span></div>
         <div class="pop muted" data-step="show" data-delay="500" style="margin-top:22px"><span class="spin">✻</span> <span class="live">Thinking…</span><span class="done">Thought for 4s</span></div>
-        <div class="pop claude" data-step="show" data-delay="1300"><span class="bullet">⏺</span> Got it. First the <span class="hl-c">back end</span>, then <span class="hl-y">scale</span>.</div>
+        <div class="pop claude" data-step="show" data-delay="1300"><span class="bullet">⏺</span> Got it. First the <span class="hl-c">back end</span>, then <span class="hl-y">AI at work</span>.</div>
         <div class="pop muted" data-step="show" data-delay="600"><span class="bullet hl-g">⏺</span> Write(index.html) <span class="hl-g">+2 slides</span></div>
       </div>
     </div>
@@ -1365,31 +1431,6 @@ Only use images that are <span class="rail c2" data-step="show" data-delay="700"
   </section>
 
   <!-- =====================================================
-       PART 3 · SCALE
-       Notes: generic distributed-systems problems; nothing product-specific.
-       ===================================================== -->
-  <section class="slide s-scale" data-in="20000" data-out="5000">
-    <div class="wrap">
-      <div class="kicker reveal">// what I do <b>· scale</b></div>
-      <h2 class="title reveal" style="--d:.1s">One request is easy. <em>A million</em> aren't.</h2>
-      <div class="scale-row">
-        <div class="sc pop" data-step="show" data-delay="500"><div class="e">🙂</div><div class="n">1</div><div class="d">request</div></div>
-        <div class="sc-arrow pop" data-step="show" data-delay="300">→</div>
-        <div class="sc pop" data-step="show" data-delay="100"><div class="e">🙂</div><div class="n">1,000</div><div class="d">requests</div></div>
-        <div class="sc-arrow pop" data-step="show" data-delay="300">→</div>
-        <div class="sc hot pop" data-step="show" data-delay="100"><div class="e">🔥</div><div class="n">1,000,000</div><div class="d">new problems</div></div>
-      </div>
-      <div class="problems">
-        <div class="prob pop" style="--c:var(--red)" data-step="show" data-delay="900"><div class="e">💥</div><div class="t">Computers break</div><div class="d">with thousands, one is always down</div></div>
-        <div class="prob pop" style="--c:var(--cyan)" data-step="show" data-delay="300"><div class="e">🌍</div><div class="t">The world is big</div><div class="d"><b class="hl-c">0.13 s</b> for light to circle Earth once<sup>1</sup></div></div>
-        <div class="prob pop" style="--c:var(--yellow)" data-step="show" data-delay="300"><div class="e">🔁</div><div class="t">Never charge twice</div><div class="d">retrying has to be safe</div></div>
-        <div class="prob pop" style="--c:var(--pink)" data-step="show" data-delay="300"><div class="e">📈</div><div class="t">Traffic spikes</div><div class="d">everyone shops on the same days</div></div>
-      </div>
-    </div>
-    <div class="src">1. 40,075 km around the equator ÷ 299,792 km/s. Sources: NASA, <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank">Earth Fact Sheet</a> (equatorial radius 6,378.137 km) · NIST, <a href="https://physics.nist.gov/cgi-bin/cuu/Value?c" target="_blank">speed of light in vacuum</a></div>
-  </section>
-
-  <!-- =====================================================
        PART 3 · HOW I USE AI AT WORK (same loop as building this deck)
        Generic on purpose: no Apple tools, policies, or projects.
        ===================================================== -->
@@ -1421,6 +1462,79 @@ Only use images that are <span class="rail c2" data-step="show" data-delay="700"
   </section>
 
   <!-- =====================================================
+       SLIDE: A REAL-SIZE PROMPT (not walked through; the point is size)
+       "High-Five Split" is a MADE-UP feature for this talk: not a real or planned product.
+       Word counts computed from the text: this prompt 513 words.
+       ===================================================== -->
+  <section class="slide s-bigp">
+    <div class="wrap">
+      <div class="kicker reveal">// prompting <b>· a real-size one</b></div>
+      <h2 class="title reveal" style="--d:.1s">Prompts can get <em>big.</em></h2>
+    </div>
+    <div class="term bigp-term reveal" style="--d:.25s">
+      <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">claude — High-Five Split (a made-up feature)</span></div>
+      <div class="bigp-view"><div class="bigp-text"><span class="you">&gt; </span>I'm a software engineer on a payments team. I want to design a new, made-up feature for Apple Pay called High-Five Split. Help me think it through before anyone writes code.
+
+<b class="h">THE IDEA</b>
+Two friends finish lunch. One of them paid. They high-five, both wearing their watches, and the bill splits between them automatically. No typing amounts, no "I'll pay you back later."
+
+<b class="h">WHO IT'S FOR</b>
+- Friends splitting food, tickets, or rides.
+- People who hate doing math at the table.
+- Assume most users have never split a bill in an app before.
+
+<b class="h">HOW IT SHOULD WORK</b>
+1. The person who paid opens the receipt and taps "Split with a high-five."
+2. Both watches listen for a high-five for 30 seconds.
+3. When both watches feel the same hit at the same moment, they check that they're within arm's reach of each other.
+4. Both people see the amount (half, by default) and confirm with a double-tap.
+5. The money moves. Both get a receipt.
+
+<b class="h">RULES THAT CAN NEVER BREAK</b>
+- Never charge anyone twice. If the network drops and the phone retries, the split still happens only once.
+- Nobody pays without confirming. A high-five alone is never enough.
+- The amounts must add up to the exact bill, down to the cent. Decide who gets the extra penny on an odd total.
+- If anything fails halfway, nobody loses money.
+
+<b class="h">EDGE CASES TO THINK ABOUT</b>
+- A "high-five" that's really a clap, a fist bump, or a fall.
+- Three friends at once. A table of twelve.
+- One watch has no signal. One battery dies mid-split.
+- Someone high-fives a stranger at a game.
+- One person wants to pay 70/30 instead of half.
+- A refund comes in a week later.
+
+<b class="h">PRIVACY AND SAFETY</b>
+- Share the least information possible between the two people: a first name and an amount, nothing else.
+- No one should be able to trigger a split from across the room.
+- Assume someone will try to abuse this, and tell me how they would.
+
+<b class="h">SCALE</b>
+- Plan for a million high-fives in the same hour, like the end of a big game.
+- Users could be anywhere in the world, and every split should still feel instant.
+- Tell me what breaks first, and what we'd watch to know it's breaking.
+
+<b class="h">WHAT I WANT FROM YOU</b>
+1. Ask me your top five questions before you design anything.
+2. Write a one-page plan: the steps, the pieces involved, and the riskiest part.
+3. List the tests that would prove the rules above never break.
+4. Only then, sketch the code in small pieces, and explain each one like I'm new to the team.
+
+<b class="h">DON'T</b>
+- Don't guess about laws or bank rules; flag them as questions for a human.
+- Don't use real customer data, even as an example.
+- Don't add features I didn't ask for.
+
+<b class="h">DONE MEANS</b>
+A plan a teammate could read in five minutes, a list of open questions, and tests for every rule that can never break.</div></div>
+    </div>
+    <div class="bigp-stats">
+      <div class="bigp-stat big pop" data-step="show" data-delay="500"><div class="k">this prompt</div><div class="n">513 words</div></div>
+      <div class="bigp-note pop" data-step="show" data-delay="400">🙋 Made up for this talk. Not a real or planned feature.</div>
+    </div>
+  </section>
+
+  <!-- =====================================================
        PART 4 · PROMPT: THE TAP
        ===================================================== -->
   <section class="slide s-prompt" data-in="12000" data-out="2000">
@@ -1432,10 +1546,10 @@ Only use images that are <span class="rail c2" data-step="show" data-delay="700"
       <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">claude — ~/Code/hs-cs-talk</span></div>
       <div class="term-body">
         <div class="muted" style="font-size:22px;margin-bottom:18px">… earlier: about me ✓ · my story ✓ · my job ✓</div>
-        <div><span class="you">&gt; </span><span data-step="type" data-delay="800" data-speed="24" data-text="Part 4 is a case study: what actually happens when you tap a card at a store? Show every step, keep it simple, and only use stats with real sources."></span></div>
+        <div><span class="you">&gt; </span><span data-step="type" data-delay="800" data-speed="24" data-text="Part 4 is a case study: what actually happens when you tap a card at a store? Show every step and why it gets hard at scale. Keep it simple, and only use stats with real sources."></span></div>
         <div class="pop muted" data-step="show" data-delay="500" style="margin-top:22px"><span class="spin">✻</span> <span class="live">Thinking…</span><span class="done">Thought for 4s</span></div>
-        <div class="pop claude" data-step="show" data-delay="1300"><span class="bullet">⏺</span> Got it. How the <span class="hl-p">tap</span> works, where the request <span class="hl-y">goes</span>, then why <span class="hl-c">closer is faster</span>.</div>
-        <div class="pop muted" data-step="show" data-delay="600"><span class="bullet hl-g">⏺</span> Write(index.html) <span class="hl-g">+4 slides</span></div>
+        <div class="pop claude" data-step="show" data-delay="1300"><span class="bullet">⏺</span> Got it. How the <span class="hl-p">tap</span> works, where the request <span class="hl-y">goes</span>, why <span class="hl-g">a million</span> is hard, then why <span class="hl-c">closer is faster</span>.</div>
+        <div class="pop muted" data-step="show" data-delay="600"><span class="bullet hl-g">⏺</span> Write(index.html) <span class="hl-g">+5 slides</span></div>
       </div>
     </div>
   </section>
@@ -1477,7 +1591,7 @@ Only use images that are <span class="rail c2" data-step="show" data-delay="700"
       <div class="tx-waves" data-step="show" data-delay="700"><i></i><i></i><i></i></div>
       <div class="tx-fact pop" style="top:0" data-step="show" data-delay="200"><span class="ico">📡</span><div><div class="t">The terminal makes a radio field</div><div class="d">it only reaches about 4 cm</div></div></div>
       <div class="tx-card reveal" style="--d:.3s" data-step="show" data-delay="900">
-        <div class="tx-chip" data-step="show" data-delay="1000"></div>
+        <div class="tx-chip" data-step="show" data-delay="1000"><span class="tx-chip-ico">💻</span></div>
         <div class="tx-coil"></div><div class="tx-coil c2"></div>
         <div class="tx-num">•••• 4242</div>
         <div class="tx-zap">⚡</div>
@@ -1485,12 +1599,13 @@ Only use images that are <span class="rail c2" data-step="show" data-delay="700"
       <div class="tx-fact pop" style="top:150px" data-step="show" data-delay="200"><span class="ico">⚡</span><div><div class="t">The field powers the chip</div><div class="d">no battery needed</div></div></div>
       <div class="tx-code" data-step="show" data-delay="900">🔐 one-time code</div>
       <div class="tx-fact pop" style="top:300px" data-step="show" data-delay="600"><span class="ico">🔐</span><div><div class="t">The chip makes a one-time code</div><div class="d">a copied code is useless next time</div></div></div>
+      <div class="tx-fact pop" style="top:450px" data-step="show" data-delay="900"><span class="ico">💻</span><div><div class="t">The chip is a computer itself</div><div class="d">a tiny one, with its own memory</div></div></div>
       <div class="tx-dev reveal" style="--d:.2s">
         <div class="tx-screen"><span class="amt">$4.50</span><span class="tx-ok" data-step="show" data-delay="450">✓</span></div>
         <div class="tx-keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
     </div>
-    <div class="src">Rohde &amp; Schwarz, <a href="https://www.rohde-schwarz.com/us/_55704.html" target="_blank">NFC/RFID fundamentals</a> (a passive device “draws its operating power from the RF field… no battery is required”) · U.S. Payments Forum, <a href="https://www.uspaymentsforum.org/wp-content/uploads/2019/08/Contactless-ATM-Guidelines-FinalV2-July-2019.pdf" target="_blank">Contactless ATM Guidelines</a> (2019) (“within 4 cm”) · EMVCo, <a href="https://www.emvco.com/emv-technologies/emv-contactless-chip/" target="_blank">EMV Contactless Chip</a> (“A one-time use security code is generated for every transaction”)</div>
+    <div class="src">Rohde &amp; Schwarz, <a href="https://www.rohde-schwarz.com/us/_55704.html" target="_blank">NFC/RFID fundamentals</a> (a passive device “draws its operating power from the RF field… no battery is required”) · U.S. Payments Forum, <a href="https://www.uspaymentsforum.org/wp-content/uploads/2019/08/Contactless-ATM-Guidelines-FinalV2-July-2019.pdf" target="_blank">Contactless ATM Guidelines</a> (2019) (“within 4 cm”) · EMVCo, <a href="https://www.emvco.com/emv-technologies/emv-contactless-chip/" target="_blank">EMV Contactless Chip</a> (“A one-time use security code is generated for every transaction”) · Capital One, <a href="https://www.capitalone.com/tech/software-engineering/how-emv-chips-in-credit-cards-work" target="_blank">How EMV chips in credit cards work</a> (“a fully operating computer system”)</div>
   </section>
 
   <!-- =====================================================
@@ -1529,6 +1644,31 @@ Only use images that are <span class="rail c2" data-step="show" data-delay="700"
   </section>
 
   <!-- =====================================================
+       PART 3 · SCALE
+       Notes: generic distributed-systems problems; nothing product-specific.
+       ===================================================== -->
+  <section class="slide s-scale" data-in="20000" data-out="5000">
+    <div class="wrap">
+      <div class="kicker reveal">// case study <b>· scale</b></div>
+      <h2 class="title reveal" style="--d:.1s">One request is easy. <em>A million</em> aren't.</h2>
+      <div class="scale-row">
+        <div class="sc pop" data-step="show" data-delay="500"><div class="e">🙂</div><div class="n">1</div><div class="d">request</div></div>
+        <div class="sc-arrow pop" data-step="show" data-delay="300">→</div>
+        <div class="sc pop" data-step="show" data-delay="100"><div class="e">🙂</div><div class="n">1,000</div><div class="d">requests</div></div>
+        <div class="sc-arrow pop" data-step="show" data-delay="300">→</div>
+        <div class="sc hot pop" data-step="show" data-delay="100"><div class="e">🔥</div><div class="n">1,000,000</div><div class="d">new problems</div></div>
+      </div>
+      <div class="problems">
+        <div class="prob pop" style="--c:var(--red)" data-step="show" data-delay="900"><div class="e">💥</div><div class="t">Computers break</div><div class="d">with thousands, one is always down</div></div>
+        <div class="prob pop" style="--c:var(--cyan)" data-step="show" data-delay="300"><div class="e">🌍</div><div class="t">The world is big</div><div class="d"><b class="hl-c">0.13 s</b> for light to circle Earth once<sup>1</sup></div></div>
+        <div class="prob pop" style="--c:var(--yellow)" data-step="show" data-delay="300"><div class="e">🔁</div><div class="t">Never charge twice</div><div class="d">retrying has to be safe</div></div>
+        <div class="prob pop" style="--c:var(--pink)" data-step="show" data-delay="300"><div class="e">📈</div><div class="t">Traffic spikes</div><div class="d">everyone shops on the same days</div></div>
+      </div>
+    </div>
+    <div class="src">1. 40,075 km around the equator ÷ 299,792 km/s. Sources: NASA, <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank">Earth Fact Sheet</a> (equatorial radius 6,378.137 km) · NIST, <a href="https://physics.nist.gov/cgi-bin/cuu/Value?c" target="_blank">speed of light in vacuum</a></div>
+  </section>
+
+  <!-- =====================================================
        PART 4 · MAP: taps all over the country, each going to the closest data center
        Illustration only: data center spots are generic, not any company's real sites.
        Map: "Blank US Map (states only)" by Heitordp, CC0, Wikimedia Commons (recolored).
@@ -1558,6 +1698,35 @@ Only use images that are <span class="rail c2" data-step="show" data-delay="700"
   <section class="slide s-qa" data-hud="off">
     <div class="wrap">
       <h1 class="reveal" style="--d:.1s">Questions?</h1>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       SLIDE: REFERENCES (last slide)
+       Photos: Cornell War Memorial by 颐园居, CC BY-SA 4.0 (Wikimedia Commons);
+       trading floor, public domain (Wikimedia Commons); US map "Blank US Map (states only)" by Heitordp, CC0 (Wikimedia Commons).
+       ===================================================== -->
+  <section class="slide s-refs" data-hud="off">
+    <div class="wrap">
+      <div class="kicker reveal">// the end <b>· references</b></div>
+      <h2 class="title reveal" style="--d:.1s">References</h2>
+      <ul class="refs reveal" style="--d:.2s">
+        <li><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank">Anthropic, Claude API pricing</a><br><span class="u">platform.claude.com/docs/en/about-claude/pricing</span></li>
+        <li><a href="https://platform.claude.com/docs/en/about-claude/glossary" target="_blank">Anthropic, Glossary: Tokens</a><br><span class="u">platform.claude.com/docs/en/about-claude/glossary</span></li>
+        <li><a href="https://stripe.com/resources/more/credit-card-payment-authorization-and-transaction-settlement-process" target="_blank">Stripe, How card payment processing and settlement works</a><br><span class="u">stripe.com/resources/more/credit-card-payment-authorization-and-transaction-settlement-process</span></li>
+        <li><a href="https://s29.q4cdn.com/385744025/files/doc_downloads/2025/Visa-Fiscal-2025-Annual-Report.pdf" target="_blank">Visa, Fiscal 2025 Annual Report (PDF)</a><br><span class="u">s29.q4cdn.com/385744025/files/doc_downloads/2025/Visa-Fiscal-2025-Annual-Report.pdf</span></li>
+        <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank">NASA, Earth Fact Sheet</a><br><span class="u">nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</span></li>
+        <li><a href="https://physics.nist.gov/cgi-bin/cuu/Value?c" target="_blank">NIST, Speed of light in vacuum</a><br><span class="u">physics.nist.gov/cgi-bin/cuu/Value?c</span></li>
+        <li><a href="https://www.duffield.cornell.edu/advising/choose-your-academic-pathway/" target="_blank">Cornell Duffield, Exploring Majors</a><br><span class="u">www.duffield.cornell.edu/advising/choose-your-academic-pathway/</span></li>
+        <li><a href="https://catalog.cornell.edu/programs/computer-science-bs/" target="_blank">Cornell catalog, Computer Science (BS)</a><br><span class="u">catalog.cornell.edu/programs/computer-science-bs/</span></li>
+        <li><a href="https://www.rohde-schwarz.com/us/_55704.html" target="_blank">Rohde & Schwarz, NFC/RFID fundamentals</a><br><span class="u">www.rohde-schwarz.com/us/_55704.html</span></li>
+        <li><a href="https://www.uspaymentsforum.org/wp-content/uploads/2019/08/Contactless-ATM-Guidelines-FinalV2-July-2019.pdf" target="_blank">U.S. Payments Forum, Contactless ATM Guidelines (2019, PDF)</a><br><span class="u">www.uspaymentsforum.org/wp-content/uploads/2019/08/Contactless-ATM-Guidelines-FinalV2-July-2019.pdf</span></li>
+        <li><a href="https://www.emvco.com/emv-technologies/emv-contactless-chip/" target="_blank">EMVCo, EMV Contactless Chip</a><br><span class="u">www.emvco.com/emv-technologies/emv-contactless-chip/</span></li>
+        <li><a href="https://www.capitalone.com/tech/software-engineering/how-emv-chips-in-credit-cards-work" target="_blank">Capital One, How EMV chips in credit cards work</a><br><span class="u">www.capitalone.com/tech/software-engineering/how-emv-chips-in-credit-cards-work</span></li>
+        <li><a href="https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/" target="_blank">Google, Gemini CLI moves to Antigravity CLI</a><br><span class="u">developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/</span></li>
+        <li><a href="https://www.techspot.com/news/112784-spacex-acquires-ai-coding-startup-cursor-60-billion.html" target="_blank">TechSpot, SpaceX acquires Cursor (Anysphere)</a><br><span class="u">www.techspot.com/news/112784-spacex-acquires-ai-coding-startup-cursor-60-billion.html</span></li>
+        <li>Photos: Cornell War Memorial by 颐园居, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Cornell_University_War_Memorial,_McFaddin_Hall_and_Lyon_Hall_20240526.jpg" target="_blank">Wikimedia Commons</a> · trading floor, <a href="https://commons.wikimedia.org/wiki/File:A1_Houston_Office_Oil_Traders_on_Monday.jpg" target="_blank">Wikimedia Commons</a>, public domain · US map by Heitordp, <a href="https://commons.wikimedia.org/wiki/File:Blank_US_Map_(states_only).svg" target="_blank">Wikimedia Commons</a>, CC0</li>
+      </ul>
     </div>
   </section>
 
@@ -1786,7 +1955,6 @@ document.getElementById('talkDate').textContent = '📅 ' + dateStr;
     box.appendChild(s);
   }
 })();
-
 
 /* ===========================================
    US MAP: draw taps, routes to nearest data center, and moving packets
